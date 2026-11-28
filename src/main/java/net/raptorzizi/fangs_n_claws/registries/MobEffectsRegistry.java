@@ -7,6 +7,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.raptorzizi.fangs_n_claws.FangsClawsMod;
+import net.raptorzizi.fangs_n_claws.effect.EternalVampirismEffect;
 import net.raptorzizi.fangs_n_claws.effect.AcidEffect;
 import net.raptorzizi.fangs_n_claws.effect.BleedingEffect;
 import net.raptorzizi.fangs_n_claws.effect.FlamebrandEffect;
@@ -15,6 +16,7 @@ import net.raptorzizi.fangs_n_claws.effect.FrozenEffect;
 import net.raptorzizi.fangs_n_claws.effect.HellFlamebrandEffect;
 import net.raptorzizi.fangs_n_claws.effect.MithridaticEffect;
 import net.raptorzizi.fangs_n_claws.effect.StunnedEffect;
+import net.raptorzizi.fangs_n_claws.effect.VampirismEffect;
 import net.raptorzizi.fangs_n_claws.effect.VenomEffect;
 
 public class MobEffectsRegistry {
@@ -48,6 +50,12 @@ public class MobEffectsRegistry {
 
     public static final DeferredHolder<MobEffect, ForestBlessingEffect> FOREST_BLESSING =
             MOB_EFFECTS.register("forest_blessing", ForestBlessingEffect::new);
+
+    public static final DeferredHolder<MobEffect, VampirismEffect> VAMPIRISM =
+            MOB_EFFECTS.register("vampirism", VampirismEffect::new);
+
+    public static final DeferredHolder<MobEffect, EternalVampirismEffect> ETERNAL_VAMPIRISM =
+            MOB_EFFECTS.register("eternal_vampirism", EternalVampirismEffect::new);
 
     public static void register(IEventBus eventBus) {
         MOB_EFFECTS.register(eventBus);

@@ -8,6 +8,7 @@ import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.raptorzizi.fangs_n_claws.FangsClawsMod;
 import net.raptorzizi.fangs_n_claws.entity.ent.EntEntity;
 import net.raptorzizi.fangs_n_claws.entity.scorpion.ScorpionEntity;
+import net.raptorzizi.fangs_n_claws.entity.vampire.VampireEntity;
 import net.raptorzizi.fangs_n_claws.registries.EntityRegistry;
 import net.raptorzizi.fangs_n_claws.util.SpawnUtils;
 
@@ -200,6 +201,12 @@ public class SpawnSetup {
                 SpawnPlacementTypes.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 SpawnUtils::checkUndeadHorseSpawnRules,
+                RegisterSpawnPlacementsEvent.Operation.REPLACE);
+
+        event.register(EntityRegistry.VAMPIRE.get(),
+                SpawnPlacementTypes.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                VampireEntity::checkVampireSpawnRules,
                 RegisterSpawnPlacementsEvent.Operation.REPLACE);
     }
 }

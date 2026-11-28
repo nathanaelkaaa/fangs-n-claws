@@ -1,5 +1,13 @@
 package net.raptorzizi.fangs_n_claws;
 
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.item.ItemStack;
+import net.raptorzizi.fangs_n_claws.item.BloodCovenantItem;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.raptorzizi.fangs_n_claws.util.AcidImmunity;
 import net.minecraft.world.entity.Entity;
@@ -330,6 +338,28 @@ public class FangsClawsModClient {
         });
     }
 
+    // Blood Covenant
+    private static final float COVENANT_SHAKE = 0.012F;
+
+    private static void applyBloodCovenantTransform(PoseStack poseStack, LocalPlayer player, HumanoidArm arm, ItemStack stack,
+                                                    float partialTick, float equipProcess) {
+        int side = arm == HumanoidArm.RIGHT ? 1 : -1;
+        poseStack.translate(side * 0.56F, -0.52F + equipProcess * -0.6F, -0.72F);
+        poseStack.translate(side * -0.2785682F, 0.18344387F, 0.15731531F);
+        poseStack.mulPose(Axis.XP.rotationDegrees(-13.935F));
+        poseStack.mulPose(Axis.YP.rotationDegrees(side * 35.3F));
+        poseStack.mulPose(Axis.ZP.rotationDegrees(side * -9.785F));
+
+        float used = stack.getUseDuration(player) - (player.getUseItemRemainingTicks() - partialTick + 1.0F);
+        float charge = BloodCovenantItem.getChargeProgress((int) used);
+        if (charge >= 1.0F) {
+            poseStack.translate(Mth.sin(used * 2.7F) * COVENANT_SHAKE, Mth.cos(used * 3.3F) * COVENANT_SHAKE, 0.0F);
+        }
+        poseStack.translate(0.0F, 0.0F, charge * 0.04F);
+        poseStack.scale(1.0F, 1.0F, 1.0F + charge * 0.2F);
+        poseStack.mulPose(Axis.YN.rotationDegrees(side * 45.0F));
+    }
+
     @SubscribeEvent
     static void registerClientExtensions(RegisterClientExtensionsEvent event) {
         event.registerItem(new IClientItemExtensions() {
@@ -361,6 +391,17 @@ public class FangsClawsModClient {
                 return this.renderer;
             }
         }, ItemsRegistry.HELLFIRE_PITCHFORK.get());
+
+        event.registerItem(new IClientItemExtensions() {
+            @Override
+            public boolean applyForgeHandTransform(PoseStack poseStack, LocalPlayer player, HumanoidArm arm, ItemStack stack,
+                                                   float partialTick, float equipProcess, float swingProcess) {
+                boolean usingHand = (player.getUsedItemHand() == InteractionHand.MAIN_HAND) == (arm == player.getMainArm());
+                if (!player.isUsingItem() || player.getUseItemRemainingTicks() <= 0 || !usingHand) return false;
+                applyBloodCovenantTransform(poseStack, player, arm, stack, partialTick, equipProcess);
+                return true;
+            }
+        }, ItemsRegistry.BLOOD_COVENANT.get());
 
         event.registerFluidType(new IClientFluidTypeExtensions() {
             @Override

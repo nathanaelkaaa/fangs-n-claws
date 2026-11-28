@@ -63,6 +63,8 @@ import net.raptorzizi.fangs_n_claws.entity.ogre.OgreEntity;
 import net.raptorzizi.fangs_n_claws.entity.owlbear.BabyOwlbearEntity;
 import net.raptorzizi.fangs_n_claws.entity.scorpion.BabyScorpionEntity;
 import net.raptorzizi.fangs_n_claws.entity.silver_skeleton.SilverSkeletonEntity;
+import net.raptorzizi.fangs_n_claws.entity.vampire.VampireEntity;
+import net.raptorzizi.fangs_n_claws.entity.vampire.VampireBatEntity;
 import net.raptorzizi.fangs_n_claws.entity.werewolf.WerewolfEntity;
 import net.raptorzizi.fangs_n_claws.entity.hell_ogre.HellOgreEntity;
 import net.raptorzizi.fangs_n_claws.entity.horse_bat.HorseBatEntity;
@@ -400,6 +402,8 @@ public class CommonSetup {
         event.put(EntityRegistry.BABY_SHRIKE.get(),    BabyOwlbearEntity.prepareAttributes().build());
         event.put(EntityRegistry.BABY_SCORPION.get(),  BabyScorpionEntity.prepareAttributes().build());
         event.put(EntityRegistry.SILVER_SKELETON.get(), SilverSkeletonEntity.prepareAttributes().build());
+        event.put(EntityRegistry.VAMPIRE.get(), VampireEntity.prepareAttributes().build());
+        event.put(EntityRegistry.VAMPIRE_BAT.get(), VampireBatEntity.prepareAttributes().build());
         event.put(EntityRegistry.GOLEM.get(),           GolemEntity.prepareAttributes().build());
         event.put(EntityRegistry.ENT.get(),             EntEntity.prepareAttributes().build());
         event.put(EntityRegistry.BIRCH_ENT.get(),       EntEntity.prepareAttributes().build());

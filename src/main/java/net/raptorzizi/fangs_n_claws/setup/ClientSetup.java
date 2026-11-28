@@ -10,6 +10,7 @@ import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.event.RenderLivingEvent;
+import net.raptorzizi.fangs_n_claws.block.coffin.CoffinRenderer;
 import net.raptorzizi.fangs_n_claws.entity.horse.HorseArmorScreen;
 import net.raptorzizi.fangs_n_claws.registries.MenuTypeRegistry;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
@@ -51,6 +52,8 @@ import net.raptorzizi.fangs_n_claws.entity.wild_wolf.WildWolfRenderer;
 import net.raptorzizi.fangs_n_claws.entity.wild_wolf.BabyWildWolfRenderer;
 import net.raptorzizi.fangs_n_claws.entity.scorpion.ScorpionRenderer;
 import net.raptorzizi.fangs_n_claws.entity.silver_skeleton.SilverSkeletonRenderer;
+import net.raptorzizi.fangs_n_claws.entity.vampire.VampireRenderer;
+import net.raptorzizi.fangs_n_claws.entity.vampire.VampireBatRenderer;
 import net.raptorzizi.fangs_n_claws.entity.werewolf.WerewolfRenderer;
 import net.raptorzizi.fangs_n_claws.entity.werevillager.WerevillagerRenderer;
 import net.raptorzizi.fangs_n_claws.block.GhostBlockRenderer;
@@ -154,6 +157,8 @@ public class ClientSetup {
         event.registerEntityRenderer(EntityRegistry.SHRIKE.get(),          OwlbearRenderer::new);
         event.registerEntityRenderer(EntityRegistry.BABY_SHRIKE.get(),     BabyOwlbearRenderer::new);
         event.registerEntityRenderer(EntityRegistry.SILVER_SKELETON.get(), SilverSkeletonRenderer::new);
+        event.registerEntityRenderer(EntityRegistry.VAMPIRE.get(), VampireRenderer::new);
+        event.registerEntityRenderer(EntityRegistry.VAMPIRE_BAT.get(), VampireBatRenderer::new);
         event.registerEntityRenderer(EntityRegistry.SCORPION.get(),         ScorpionRenderer::new);
         event.registerEntityRenderer(EntityRegistry.DESERT_SCORPION.get(),  ScorpionRenderer::new);
         event.registerEntityRenderer(EntityRegistry.FROST_SCORPION.get(),   ScorpionRenderer::new);
@@ -179,6 +184,7 @@ public class ClientSetup {
         event.registerEntityRenderer(EntityRegistry.ACID_CLOUD.get(),
                 NoopRenderer::new);
         event.registerBlockEntityRenderer(BlockEntityRegistry.GHOST_BLOCK_ENTITY.get(), GhostBlockRenderer::new);
+        event.registerBlockEntityRenderer(BlockEntityRegistry.COFFIN.get(), CoffinRenderer::new);
     }
 
     @SubscribeEvent

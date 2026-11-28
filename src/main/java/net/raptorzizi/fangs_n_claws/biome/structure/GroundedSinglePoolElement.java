@@ -23,7 +23,7 @@ public class GroundedSinglePoolElement extends SinglePoolElement {
             processorsCodec(),
             projectionCodec(),
             overrideLiquidSettingsCodec(),
-            Codec.intRange(0, 64).fieldOf("ground_y").forGetter(element -> element.groundY)
+            Codec.intRange(-1, 64).fieldOf("ground_y").forGetter(element -> element.groundY)
     ).apply(instance, GroundedSinglePoolElement::new));
 
     private final int groundY;

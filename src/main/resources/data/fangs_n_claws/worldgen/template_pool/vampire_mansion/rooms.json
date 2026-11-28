@@ -1,0 +1,155 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "element": {
+        "element_type": "fangs_n_claws:grounded_single_pool_element",
+        "location": "fangs_n_claws:vampire_mansion/room/01",
+        "processors": "fangs_n_claws:vampire_mansion",
+        "projection": "rigid",
+        "ground_y": -1
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "fangs_n_claws:grounded_single_pool_element",
+        "location": "fangs_n_claws:vampire_mansion/room/02",
+        "processors": "fangs_n_claws:vampire_mansion",
+        "projection": "rigid",
+        "ground_y": -1
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "fangs_n_claws:grounded_single_pool_element",
+        "location": "fangs_n_claws:vampire_mansion/room/03",
+        "processors": "fangs_n_claws:vampire_mansion",
+        "projection": "rigid",
+        "ground_y": -1
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "fangs_n_claws:grounded_single_pool_element",
+        "location": "fangs_n_claws:vampire_mansion/room/04",
+        "processors": "fangs_n_claws:vampire_mansion",
+        "projection": "rigid",
+        "ground_y": -1
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "fangs_n_claws:grounded_single_pool_element",
+        "location": "fangs_n_claws:vampire_mansion/room/05",
+        "processors": "fangs_n_claws:vampire_mansion",
+        "projection": "rigid",
+        "ground_y": -1
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "fangs_n_claws:grounded_single_pool_element",
+        "location": "fangs_n_claws:vampire_mansion/room/06",
+        "processors": "fangs_n_claws:vampire_mansion",
+        "projection": "rigid",
+        "ground_y": -1
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "fangs_n_claws:grounded_single_pool_element",
+        "location": "fangs_n_claws:vampire_mansion/room/07",
+        "processors": "fangs_n_claws:vampire_mansion",
+        "projection": "rigid",
+        "ground_y": -1
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "fangs_n_claws:grounded_single_pool_element",
+        "location": "fangs_n_claws:vampire_mansion/room/08",
+        "processors": "fangs_n_claws:vampire_mansion",
+        "projection": "rigid",
+        "ground_y": -1
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "fangs_n_claws:grounded_single_pool_element",
+        "location": "fangs_n_claws:vampire_mansion/room/09",
+        "processors": "fangs_n_claws:vampire_mansion",
+        "projection": "rigid",
+        "ground_y": -1
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "fangs_n_claws:grounded_single_pool_element",
+        "location": "fangs_n_claws:vampire_mansion/room/10",
+        "processors": "fangs_n_claws:vampire_mansion",
+        "projection": "rigid",
+        "ground_y": -1
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "fangs_n_claws:grounded_single_pool_element",
+        "location": "fangs_n_claws:vampire_mansion/room/11",
+        "processors": "fangs_n_claws:vampire_mansion",
+        "projection": "rigid",
+        "ground_y": -1
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "fangs_n_claws:grounded_single_pool_element",
+        "location": "fangs_n_claws:vampire_mansion/room/12",
+        "processors": "fangs_n_claws:vampire_mansion",
+        "projection": "rigid",
+        "ground_y": -1
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "fangs_n_claws:grounded_single_pool_element",
+        "location": "fangs_n_claws:vampire_mansion/room/13",
+        "processors": "fangs_n_claws:vampire_mansion",
+        "projection": "rigid",
+        "ground_y": -1
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "fangs_n_claws:grounded_single_pool_element",
+        "location": "fangs_n_claws:vampire_mansion/room/14",
+        "processors": "fangs_n_claws:vampire_mansion",
+        "projection": "rigid",
+        "ground_y": -1
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "fangs_n_claws:grounded_single_pool_element",
+        "location": "fangs_n_claws:vampire_mansion/room/15",
+        "processors": "fangs_n_claws:vampire_mansion",
+        "projection": "rigid",
+        "ground_y": -1
+      },
+      "weight": 1
+    }
+  ]
+}

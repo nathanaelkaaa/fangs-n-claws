@@ -57,6 +57,8 @@ import net.raptorzizi.fangs_n_claws.entity.wild_wolf.WildWolfEntity;
 import net.raptorzizi.fangs_n_claws.entity.scorpion.ScorpionEntity;
 import net.raptorzizi.fangs_n_claws.entity.scorpion.BabyScorpionEntity;
 import net.raptorzizi.fangs_n_claws.entity.silver_skeleton.SilverSkeletonEntity;
+import net.raptorzizi.fangs_n_claws.entity.vampire.VampireEntity;
+import net.raptorzizi.fangs_n_claws.entity.vampire.VampireBatEntity;
 import net.raptorzizi.fangs_n_claws.entity.werewolf.WerewolfEntity;
 import net.raptorzizi.fangs_n_claws.entity.werevillager.WerevillagerEntity;
 import net.raptorzizi.fangs_n_claws.entity.projectile.AcidSplitProjectile;
@@ -171,6 +173,18 @@ public class EntityRegistry {
             ENTITIES.register("silver_skeleton", () -> EntityType.Builder.of(SilverSkeletonEntity::new, MobCategory.MONSTER)
                     .sized(0.6F, 1.95F)
                     .build("silver_skeleton"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VampireEntity>> VAMPIRE =
+            ENTITIES.register("vampire", () -> EntityType.Builder.of(VampireEntity::new, MobCategory.MONSTER)
+                    .sized(0.6F, 1.95F)
+                    .clientTrackingRange(8)
+                    .build("vampire"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VampireBatEntity>> VAMPIRE_BAT =
+            ENTITIES.register("vampire_bat", () -> EntityType.Builder.of(VampireBatEntity::new, MobCategory.MONSTER)
+                    .sized(0.5F, 0.9F)
+                    .clientTrackingRange(8)
+                    .build("vampire_bat"));
 
     public static final DeferredHolder<EntityType<?>, EntityType<EvilBatEntity>> EVIL_BAT =
             ENTITIES.register("evil_bat", () -> EntityType.Builder.of(EvilBatEntity::new, MobCategory.AMBIENT)

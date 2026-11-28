@@ -8,6 +8,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.raptorzizi.fangs_n_claws.FangsClawsMod;
 import net.raptorzizi.fangs_n_claws.biome.structure.CaveShellProcessor;
 import net.raptorzizi.fangs_n_claws.biome.structure.FluidDrainProcessor;
+import net.raptorzizi.fangs_n_claws.biome.structure.SleepingVampireProcessor;
 
 public class StructureProcessorRegistry {
 
@@ -21,6 +22,10 @@ public class StructureProcessorRegistry {
     public static final DeferredHolder<StructureProcessorType<?>, StructureProcessorType<CaveShellProcessor>>
             CAVE_SHELL = PROCESSORS.register("cave_shell",
                     () -> () -> CaveShellProcessor.CODEC);
+
+    public static final DeferredHolder<StructureProcessorType<?>, StructureProcessorType<SleepingVampireProcessor>>
+            SLEEPING_VAMPIRE = PROCESSORS.register("sleeping_vampire",
+                    () -> () -> SleepingVampireProcessor.CODEC);
 
     public static void register(IEventBus eventBus) {
         PROCESSORS.register(eventBus);

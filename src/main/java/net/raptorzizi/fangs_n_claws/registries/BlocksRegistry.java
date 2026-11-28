@@ -20,6 +20,7 @@ import net.raptorzizi.fangs_n_claws.block.PointedVermiciteBlock;
 import net.raptorzizi.fangs_n_claws.block.PurpleWormEggBlock;
 import net.raptorzizi.fangs_n_claws.block.PurpleWormSpawnerBlock;
 import net.raptorzizi.fangs_n_claws.block.VileLanternBlock;
+import net.raptorzizi.fangs_n_claws.block.coffin.CoffinBlock;
 
 public class BlocksRegistry {
 
@@ -40,6 +41,9 @@ public class BlocksRegistry {
 
     public static final DeferredHolder<Block, BearTrapBlock> BEAR_TRAP =
             BLOCKS.register("beartrap", BearTrapBlock::new);
+
+    public static final DeferredHolder<Block, CoffinBlock> COFFIN =
+            BLOCKS.register("coffin", CoffinBlock::new);
 
     public static final DeferredHolder<Block, VileLanternBlock> VILE_LANTERN =
             BLOCKS.register("vile_lantern", VileLanternBlock::new);

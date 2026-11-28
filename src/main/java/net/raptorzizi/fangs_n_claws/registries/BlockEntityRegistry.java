@@ -9,6 +9,7 @@ import net.raptorzizi.fangs_n_claws.FangsClawsMod;
 import net.raptorzizi.fangs_n_claws.block.GhostBlockEntity;
 import net.raptorzizi.fangs_n_claws.block.PurpleWormEggBlockEntity;
 import net.raptorzizi.fangs_n_claws.block.PurpleWormSpawnerBlockEntity;
+import net.raptorzizi.fangs_n_claws.block.coffin.CoffinBlockEntity;
 
 public class BlockEntityRegistry {
 
@@ -31,6 +32,12 @@ public class BlockEntityRegistry {
             BLOCK_ENTITIES.register("purple_worm_spawner",
                     () -> BlockEntityType.Builder
                             .of(PurpleWormSpawnerBlockEntity::new, BlocksRegistry.PURPLE_WORM_SPAWNER.get())
+                            .build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CoffinBlockEntity>> COFFIN =
+            BLOCK_ENTITIES.register("coffin",
+                    () -> BlockEntityType.Builder
+                            .of(CoffinBlockEntity::new, BlocksRegistry.COFFIN.get())
                             .build(null));
 
     public static void register(IEventBus eventBus) {

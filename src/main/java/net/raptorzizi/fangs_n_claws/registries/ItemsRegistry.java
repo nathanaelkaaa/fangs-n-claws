@@ -26,6 +26,9 @@ import net.raptorzizi.fangs_n_claws.item.NetheriteFangDaggerItem;
 import net.raptorzizi.fangs_n_claws.item.SilverSwordItem;
 import net.raptorzizi.fangs_n_claws.item.PoisonousDartItem;
 import net.raptorzizi.fangs_n_claws.item.VelocityArrowItem;
+import net.raptorzizi.fangs_n_claws.item.BloodBottleItem;
+import net.raptorzizi.fangs_n_claws.item.BloodCovenantItem;
+import net.raptorzizi.fangs_n_claws.block.coffin.CoffinItem;
 import net.raptorzizi.fangs_n_claws.item.VileFatItem;
 import net.minecraft.world.item.ArmorItem;
 import net.raptorzizi.fangs_n_claws.item.armor.FurArmorItem;
@@ -64,6 +67,8 @@ public class ItemsRegistry {
 
     public static final Supplier<DeferredSpawnEggItem> SILVER_SKELETON_SPAWN_EGG = ITEMS.register("silver_skeleton_spawn_egg",
             () -> new DeferredSpawnEggItem(EntityRegistry.SILVER_SKELETON, 0x7b7871, 0xc2c0be, new Item.Properties().stacksTo(64)));
+    public static final Supplier<DeferredSpawnEggItem> VAMPIRE_SPAWN_EGG = ITEMS.register("vampire_spawn_egg",
+            () -> new DeferredSpawnEggItem(EntityRegistry.VAMPIRE, 0x2b2230, 0x8a1c1c, new Item.Properties().stacksTo(64)));
 
     public static final Supplier<DeferredSpawnEggItem> GOLEM_SPAWN_EGG = ITEMS.register("golem_spawn_egg",
             () -> new DeferredSpawnEggItem(EntityRegistry.GOLEM, 0x9b775b, 0x52a12f, new Item.Properties().stacksTo(64)));
@@ -202,6 +207,12 @@ public class ItemsRegistry {
             () -> new Item(new Item.Properties().stacksTo(64)));
 
     public static final Supplier<VileFatItem> VILE_FAT = ITEMS.register("vile_fat", VileFatItem::new);
+    public static final Supplier<BloodBottleItem> BLOOD_BOTTLE = ITEMS.register("blood_bottle", BloodBottleItem::new);
+
+    public static final Supplier<CoffinItem> COFFIN = ITEMS.register("coffin",
+            () -> new CoffinItem(BlocksRegistry.COFFIN.get(), new Item.Properties().stacksTo(1)));
+
+    public static final Supplier<BloodCovenantItem> BLOOD_COVENANT = ITEMS.register("blood_covenant", BloodCovenantItem::new);
 
     public static final Supplier<Item> SPECTRAL_ESSENCE = ITEMS.register("spectral_essence",
             () -> new Item(new Item.Properties().stacksTo(64)));

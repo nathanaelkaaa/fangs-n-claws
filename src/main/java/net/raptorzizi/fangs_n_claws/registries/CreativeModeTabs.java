@@ -26,6 +26,7 @@ public class CreativeModeTabs {
                         entries.accept(ItemsRegistry.OWLBEAR_SPAWN_EGG.get());
                         entries.accept(ItemsRegistry.SHRIKE_SPAWN_EGG.get());
                         entries.accept(ItemsRegistry.SILVER_SKELETON_SPAWN_EGG.get());
+                        entries.accept(ItemsRegistry.VAMPIRE_SPAWN_EGG.get());
                         entries.accept(ItemsRegistry.GOLEM_SPAWN_EGG.get());
                         entries.accept(ItemsRegistry.ENT_SPAWN_EGG.get());
                         entries.accept(ItemsRegistry.BIRCH_ENT_SPAWN_EGG.get());
@@ -64,6 +65,9 @@ public class CreativeModeTabs {
                         entries.accept(ItemsRegistry.COOKED_OWLBEAR_MEAT.get());
                         entries.accept(ItemsRegistry.FUR.get());
                         entries.accept(ItemsRegistry.VILE_FAT.get());
+                        entries.accept(ItemsRegistry.BLOOD_BOTTLE.get());
+                        entries.accept(ItemsRegistry.BLOOD_COVENANT.get());
+                        entries.accept(ItemsRegistry.COFFIN.get());
                         entries.accept(ItemsRegistry.SPECTRAL_ESSENCE.get());
                         entries.accept(ItemsRegistry.BLACK_HORN.get());
                         entries.accept(ItemsRegistry.CARNIVOROUS_PLANT_SPROUT.get());

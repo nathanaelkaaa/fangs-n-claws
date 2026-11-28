@@ -1,0 +1,8 @@
+{
+  "processors": [
+    {
+      "processor_type": "fangs_n_claws:sleeping_vampire",
+      "chance": 0.7
+    }
+  ]
+}

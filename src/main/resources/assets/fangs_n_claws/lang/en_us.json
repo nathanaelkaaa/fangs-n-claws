@@ -558,5 +558,16 @@
   "fangs_n_claws.configuration.spawn_toggles.birch_ent": "Allow Birch Ent Spawning",
   "fangs_n_claws.configuration.spawn_toggles.birch_ent.tooltip": "If false, Birch Ents will never spawn naturally. Also controllable per-world via /gamerule allowSpawnBirchEnt.",
   "fangs_n_claws.configuration.spawn_weights.birch_ent": "Birch Ent",
-  "fangs_n_claws.configuration.spawn_weights.birch_ent.tooltip": "Spawn weight for Birch Ents (birch and mixed forests, creature category). 0 = disabled."
+  "fangs_n_claws.configuration.spawn_weights.birch_ent.tooltip": "Spawn weight for Birch Ents (birch and mixed forests, creature category). 0 = disabled.",
+  "entity.fangs_n_claws.vampire": "Vampire",
+  "item.fangs_n_claws.vampire_spawn_egg": "Vampire Spawn Egg",
+  "effect.fangs_n_claws.vampirism": "Vampirism",
+  "effect.fangs_n_claws.eternal_vampirism": "Eternal Vampirism",
+  "entity.fangs_n_claws.vampire_bat": "Vampire Bat",
+  "item.fangs_n_claws.blood_bottle": "Blood Bottle",
+  "item.fangs_n_claws.blood_covenant": "Blood Covenant",
+  "block.fangs_n_claws.coffin": "Coffin",
+  "block.fangs_n_claws.coffin.no_sleep": "You can only rest in a coffin during the day",
+  "jei.fangs_n_claws.blood_covenant": "A cross-shaped dagger carved from a vampire's canine. Charge it like a bow for two seconds, then release to stab yourself and seal the pact and become a vampire: grants Eternal Vampirism, which never wears off on its own. Milk cannot cure it: only a Totem of Undying lifts the curse.",
+  "jei.fangs_n_claws.blood_bottle": "Dropped by Vampires. Can only be drunk while afflicted with Vampirism, heals as much as a Potion of Healing II and restores 5 hunger drumsticks: the only healing that works under Vampirism."
 }
