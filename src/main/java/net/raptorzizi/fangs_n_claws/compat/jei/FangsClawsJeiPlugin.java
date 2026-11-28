@@ -56,8 +56,7 @@ public class FangsClawsJeiPlugin implements IModPlugin {
         info(reg, "poisonous_dart",   ItemsRegistry.POISONOUS_DART.get());
         info(reg, "fang_dagger",      ItemsRegistry.FANG_DAGGER.get());
         info(reg, "netherite_dagger", ItemsRegistry.NETHERITE_DAGGER.get());
-        info(reg, "catching_claw",    ItemsRegistry.CATCHING_CLAW.get());
-        info(reg, "catching_claw_netherite", ItemsRegistry.CATCHING_CLAW_NETHERITE.get());
+        info(reg, "grappling_claw",   ItemsRegistry.GRAPPLING_CLAW.get());
         info(reg, "silver_sword",     ItemsRegistry.SILVER_SWORD.get());
         info(reg, "tomahawk",         ItemsRegistry.TOMAHAWK.get());
         info(reg, "fire_pitchfork",   ItemsRegistry.FIRE_PITCHFORK.get());
@@ -94,6 +93,7 @@ public class FangsClawsJeiPlugin implements IModPlugin {
             enchantInfo(reg, registries, EnchantmentsRegistry.ITEM_CATCHER,      "item_catcher");
             enchantInfo(reg, registries, EnchantmentsRegistry.SCRATCH,           "scratch");
             enchantInfo(reg, registries, EnchantmentsRegistry.BLAZING,           "blazing");
+            enchantInfo(reg, registries, EnchantmentsRegistry.REACH,             "reach");
         }
     }
 

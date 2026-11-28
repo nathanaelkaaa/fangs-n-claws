@@ -22,6 +22,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.context.UseOnContext;
@@ -57,7 +58,7 @@ public class AmuletItem extends Item {
     private final boolean jade;
 
     public AmuletItem(AmuletCategory category, boolean jade) {
-        super(new Item.Properties().stacksTo(1));
+        super(new Item.Properties().stacksTo(1).rarity(jade ? Rarity.EPIC : Rarity.RARE));
         this.category = category;
         this.jade = jade;
     }

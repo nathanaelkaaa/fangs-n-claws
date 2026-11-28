@@ -771,5 +771,21 @@
         "weight": 1
       }
     ]
+  },
+  "grappling_claw.fire": {
+    "subtitle": "subtitles.item.grappling_claw.fire",
+    "sounds": [
+      {
+        "name": "fangs_n_claws:grappling_claw/grappling_claw_fire"
+      }
+    ]
+  },
+  "grappling_claw.retrieve": {
+    "subtitle": "subtitles.item.grappling_claw.retrieve",
+    "sounds": [
+      {
+        "name": "fangs_n_claws:grappling_claw/retrieve_hook"
+      }
+    ]
   }
 }

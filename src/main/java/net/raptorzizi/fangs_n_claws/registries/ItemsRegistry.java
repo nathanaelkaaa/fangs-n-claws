@@ -3,6 +3,7 @@ package net.raptorzizi.fangs_n_claws.registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Item;
@@ -18,16 +19,15 @@ import net.raptorzizi.fangs_n_claws.item.BlowgunItem;
 import net.raptorzizi.fangs_n_claws.item.FirePitchforkItem;
 import net.raptorzizi.fangs_n_claws.item.HellFirePitchforkItem;
 import net.raptorzizi.fangs_n_claws.item.CarnivorousPlantSproutItem;
-import net.raptorzizi.fangs_n_claws.item.CatchingClawItem;
 import net.raptorzizi.fangs_n_claws.item.EvilEyeItem;
 import net.raptorzizi.fangs_n_claws.item.FangDaggerItem;
-import net.raptorzizi.fangs_n_claws.item.NetheriteClawItem;
 import net.raptorzizi.fangs_n_claws.item.NetheriteFangDaggerItem;
 import net.raptorzizi.fangs_n_claws.item.SilverSwordItem;
 import net.raptorzizi.fangs_n_claws.item.PoisonousDartItem;
 import net.raptorzizi.fangs_n_claws.item.VelocityArrowItem;
 import net.raptorzizi.fangs_n_claws.item.BloodBottleItem;
 import net.raptorzizi.fangs_n_claws.item.BloodCovenantItem;
+import net.raptorzizi.fangs_n_claws.item.GrapplingClawItem;
 import net.raptorzizi.fangs_n_claws.block.coffin.CoffinItem;
 import net.raptorzizi.fangs_n_claws.item.VileFatItem;
 import net.minecraft.world.item.ArmorItem;
@@ -226,8 +226,9 @@ public class ItemsRegistry {
     public static final Supplier<BlowgunItem>           BLOWGUN            = ITEMS.register("blowgun",            BlowgunItem::new);
     public static final Supplier<FangDaggerItem>        FANG_DAGGER        = ITEMS.register("fang_dagger",        FangDaggerItem::new);
     public static final Supplier<NetheriteFangDaggerItem> NETHERITE_DAGGER = ITEMS.register("netherite_dagger",   NetheriteFangDaggerItem::new);
-    public static final Supplier<CatchingClawItem>      CATCHING_CLAW      = ITEMS.register("catching_claw",      CatchingClawItem::new);
-    public static final Supplier<NetheriteClawItem>     CATCHING_CLAW_NETHERITE = ITEMS.register("catching_claw_netherite", NetheriteClawItem::new);
+    public static final Supplier<GrapplingClawItem> GRAPPLING_CLAW = ITEMS.register("grappling_claw", GrapplingClawItem::new);
+    public static final Supplier<Item> CLAW_HOOK = ITEMS.register("claw_hook", () -> new Item(new Item.Properties()));
+
     public static final Supplier<SilverSwordItem>       SILVER_SWORD       = ITEMS.register("silver_sword",       SilverSwordItem::new);
     public static final Supplier<FirePitchforkItem>     FIRE_PITCHFORK     = ITEMS.register("fire_pitchfork",    FirePitchforkItem::new);
     public static final Supplier<HellFirePitchforkItem> HELLFIRE_PITCHFORK = ITEMS.register("hellfire_pitchfork", HellFirePitchforkItem::new);
@@ -283,11 +284,11 @@ public class ItemsRegistry {
      * Items
      */
     public static final Supplier<Item> STURDY_SADDLE = ITEMS.register("sturdy_saddle",
-            () -> new Item(new Item.Properties().stacksTo(1)));
+            () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
     public static final Supplier<Item> HORSE_BLANKET = ITEMS.register("horse_blanket",
             () -> new Item(new Item.Properties().stacksTo(1)));
     public static final Supplier<Item> TOTEM_OF_FROST = ITEMS.register("totem_of_frost",
-            () -> new Item(new Item.Properties().stacksTo(1)));
+            () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
 
     /**
      * Blocks
@@ -299,7 +300,7 @@ public class ItemsRegistry {
             () -> new BlockItem(BlocksRegistry.BEAR_TRAP.get(), new Item.Properties()));
 
     public static final Supplier<BlockItem> PURPLE_WORM_EGG = ITEMS.register("purple_worm_egg",
-            () -> new BlockItem(BlocksRegistry.PURPLE_WORM_EGG.get(), new Item.Properties()));
+            () -> new BlockItem(BlocksRegistry.PURPLE_WORM_EGG.get(), new Item.Properties().rarity(Rarity.EPIC)));
 
     public static final Supplier<BlockItem> PURPLE_WORM_SPAWNER = ITEMS.register("purple_worm_spawner",
             () -> new BlockItem(BlocksRegistry.PURPLE_WORM_SPAWNER.get(), new Item.Properties()));
@@ -367,7 +368,7 @@ public class ItemsRegistry {
             () -> new Item(new Item.Properties().stacksTo(64)));
 
     public static final Supplier<Item> AMULET_BASE = ITEMS.register("amulet_base",
-            () -> new Item(new Item.Properties().stacksTo(64)));
+            () -> new Item(new Item.Properties().stacksTo(64).rarity(Rarity.RARE)));
 
     public static final Supplier<BlockItem> VERMICITE = ITEMS.register("vermicite",
             () -> new BlockItem(BlocksRegistry.VERMICITE.get(), new Item.Properties()));

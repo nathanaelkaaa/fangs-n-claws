@@ -168,6 +168,11 @@ public class SoundsRegistry {
     public static final Supplier<SoundEvent> PURPLE_WORM_ARM_DIG =
             register("purple_worm.arm_dig");
 
+    public static final Supplier<SoundEvent> GRAPPLING_CLAW_FIRE =
+            register("grappling_claw.fire");
+    public static final Supplier<SoundEvent> GRAPPLING_CLAW_RETRIEVE =
+            register("grappling_claw.retrieve");
+
     private static Supplier<SoundEvent> register(String name) {
         return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(FangsClawsMod.id(name)));
     }

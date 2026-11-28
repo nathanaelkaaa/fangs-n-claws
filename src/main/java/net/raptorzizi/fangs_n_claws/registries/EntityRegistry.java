@@ -19,8 +19,6 @@ import net.raptorzizi.fangs_n_claws.entity.fire_ghost.FireGhostEntity;
 import net.raptorzizi.fangs_n_claws.entity.scorpion.DesertScorpionEntity;
 import net.raptorzizi.fangs_n_claws.entity.scorpion.FrostScorpionEntity;
 import net.raptorzizi.fangs_n_claws.entity.scorpion.NetherScorpionEntity;
-import net.raptorzizi.fangs_n_claws.entity.catching_claw.CatchingClawHookEntity;
-import net.raptorzizi.fangs_n_claws.entity.catching_claw.NetheriteClawHookEntity;
 import net.raptorzizi.fangs_n_claws.entity.dart_goblin.DartGoblinEntity;
 import net.raptorzizi.fangs_n_claws.entity.projectile.PoisonousDartEntity;
 import net.raptorzizi.fangs_n_claws.entity.goblin.GoblinEntity;
@@ -48,6 +46,7 @@ import net.raptorzizi.fangs_n_claws.entity.undead_horse.SkeletonHorseMob;
 import net.raptorzizi.fangs_n_claws.entity.undead_horse.ZombieHorseMob;
 import net.raptorzizi.fangs_n_claws.entity.carnivorous_plant.CarnivorousPlantSproutEntity;
 import net.raptorzizi.fangs_n_claws.entity.carnivorous_plant.CarnivorousPlantEntity;
+import net.raptorzizi.fangs_n_claws.entity.grappling_claw.GrapplingClawEntity;
 import net.raptorzizi.fangs_n_claws.entity.hyena.HyenaEntity;
 import net.raptorzizi.fangs_n_claws.entity.hyena.BabyHyenaEntity;
 import net.raptorzizi.fangs_n_claws.entity.wild_wolf.BabyWildWolfEntity;
@@ -260,21 +259,13 @@ public class EntityRegistry {
                     .clientTrackingRange(8)
                     .build("werevillager"));
 
-    public static final DeferredHolder<EntityType<?>, EntityType<CatchingClawHookEntity>> CATCHING_CLAW_HOOK =
-            ENTITIES.register("catching_claw_hook", () -> EntityType.Builder
-                    .<CatchingClawHookEntity>of(CatchingClawHookEntity::new, MobCategory.MISC)
+    public static final DeferredHolder<EntityType<?>, EntityType<GrapplingClawEntity>> GRAPPLING_CLAW =
+            ENTITIES.register("grappling_claw", () -> EntityType.Builder
+                    .<GrapplingClawEntity>of(GrapplingClawEntity::new, MobCategory.MISC)
                     .sized(0.25F, 0.25F)
-                    .clientTrackingRange(64)
-                    .updateInterval(5)
-                    .build("catching_claw_hook"));
-
-    public static final DeferredHolder<EntityType<?>, EntityType<NetheriteClawHookEntity>> NETHERITE_CLAW_HOOK =
-            ENTITIES.register("netherite_claw_hook", () -> EntityType.Builder
-                    .<NetheriteClawHookEntity>of(NetheriteClawHookEntity::new, MobCategory.MISC)
-                    .sized(0.25F, 0.25F)
-                    .clientTrackingRange(64)
-                    .updateInterval(5)
-                    .build("netherite_claw_hook"));
+                    .clientTrackingRange(10)
+                    .updateInterval(1)
+                    .build("grappling_claw"));
 
     public static final DeferredHolder<EntityType<?>, EntityType<EvilEyeProjectile>> EVIL_EYE_PROJECTILE =
             ENTITIES.register("evil_eye_projectile", () -> EntityType.Builder

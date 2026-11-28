@@ -4,6 +4,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.Tiers;
 import net.minecraft.world.item.TooltipFlag;
@@ -17,6 +18,7 @@ public class SilverSwordItem extends SwordItem {
 
     public SilverSwordItem() {
         super(Tiers.IRON, new Properties()
+                .rarity(Rarity.RARE)
                 .attributes(SwordItem.createAttributes(Tiers.IRON, 1, -2.4f)));
     }
 

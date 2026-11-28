@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:enchantable/mining_loot",
+    "fangs_n_claws:grappling_claw"
+  ]
+}

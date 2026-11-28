@@ -22,18 +22,6 @@
         "recipe_id": "fangs_n_claws:beartrap"
       }
     },
-    "craft_catching_claw": {
-      "trigger": "minecraft:recipe_crafted",
-      "conditions": {
-        "recipe_id": "fangs_n_claws:catching_claw"
-      }
-    },
-    "craft_catching_claw_netherite": {
-      "trigger": "minecraft:recipe_crafted",
-      "conditions": {
-        "recipe_id": "fangs_n_claws:catching_claw_netherite"
-      }
-    },
     "craft_fang_dagger": {
       "trigger": "minecraft:recipe_crafted",
       "conditions": {
@@ -195,13 +183,17 @@
       "conditions": {
         "recipe_id": "fangs_n_claws:vile_lantern"
       }
+    },
+    "craft_grappling_claw": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "fangs_n_claws:grappling_claw"
+      }
     }
   },
   "requirements": [
     [
       "craft_beartrap",
-      "craft_catching_claw",
-      "craft_catching_claw_netherite",
       "craft_fang_dagger",
       "craft_fur_boots",
       "craft_fur_chestplate",
@@ -228,7 +220,8 @@
       "craft_shrike_upgrade_smithing_template",
       "craft_velocity_arrow",
       "craft_vile_fat_smelting",
-      "craft_vile_lantern"
+      "craft_vile_lantern",
+      "craft_grappling_claw"
     ]
   ]
 }

@@ -15,6 +15,7 @@ public class EnchantmentsRegistry {
     public static final ResourceKey<Enchantment> ITEM_CATCHER = key("item_catcher");
     public static final ResourceKey<Enchantment> SCRATCH = key("scratch");
     public static final ResourceKey<Enchantment> BLAZING = key("blazing");
+    public static final ResourceKey<Enchantment> REACH = key("reach");
 
     public static int getLevel(ItemStack stack, Level level, ResourceKey<Enchantment> key) {
         return level.registryAccess()

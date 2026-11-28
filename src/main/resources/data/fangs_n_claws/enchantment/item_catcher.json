@@ -3,8 +3,10 @@
     "translate": "enchantment.fangs_n_claws.item_catcher"
   },
   "max_level": 1,
-  "slots": ["mainhand"],
-  "supported_items": "#fangs_n_claws:enchantable/catching_claw",
+  "slots": [
+    "mainhand"
+  ],
+  "supported_items": "#fangs_n_claws:enchantable/grappling_claw",
   "weight": 3,
   "anvil_cost": 3,
   "min_cost": {

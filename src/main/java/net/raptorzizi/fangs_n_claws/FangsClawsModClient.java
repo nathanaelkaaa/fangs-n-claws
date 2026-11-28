@@ -7,6 +7,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.item.ItemStack;
+import net.raptorzizi.fangs_n_claws.entity.grappling_claw.GrapplingClawEntity;
 import net.raptorzizi.fangs_n_claws.item.BloodCovenantItem;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.raptorzizi.fangs_n_claws.util.AcidImmunity;
@@ -52,7 +53,6 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.raptorzizi.fangs_n_claws.network.OwlFlightPayload;
 import net.raptorzizi.fangs_n_claws.block.GhostBlock;
-import net.raptorzizi.fangs_n_claws.entity.catching_claw.CatchingClawHookRenderer;
 import net.raptorzizi.fangs_n_claws.entity.fire_pitchfork.FirePitchforkItemRenderer;
 import net.raptorzizi.fangs_n_claws.entity.fire_pitchfork.FirePitchforkRenderer;
 import net.raptorzizi.fangs_n_claws.entity.fire_pitchfork.HellFirePitchforkItemRenderer;
@@ -312,12 +312,14 @@ public class FangsClawsModClient {
                     return 0f;
                 });
 
-            ItemProperties.register(ItemsRegistry.CATCHING_CLAW.get(),
-                FangsClawsMod.id("catching_claw_cast"),
+            ItemProperties.register(ItemsRegistry.GRAPPLING_CLAW.get(),
+                FangsClawsMod.id("cast"),
                 (stack, level, entity, seed) -> {
-                    CustomData data = stack.get(DataComponents.CUSTOM_DATA);
-                    if (data == null) return 0f;
-                    return data.copyTag().contains("HookUUID") ? 1f : 0f;
+                    if (!(entity instanceof Player player) || !GrapplingClawEntity.isCast(player)) return 0f;
+                    boolean mainHand = player.getMainHandItem() == stack;
+                    boolean offHand = player.getOffhandItem() == stack
+                            && !player.getMainHandItem().is(ItemsRegistry.GRAPPLING_CLAW.get());
+                    return mainHand || offHand ? 1f : 0f;
                 });
 
             ItemProperties.register(ItemsRegistry.BLOWGUN.get(),
@@ -452,7 +454,6 @@ public class FangsClawsModClient {
         event.registerEntityRenderer(EntityRegistry.IMP.get(), ImpRenderer::new);
         event.registerEntityRenderer(EntityRegistry.FIRE_PITCHFORk_ENTITY.get(), FirePitchforkRenderer::new);
         event.registerEntityRenderer(EntityRegistry.HELLFIRE_PITCHFORK_ENTITY.get(), HellFirePitchforkRenderer::new);
-        event.registerEntityRenderer(EntityRegistry.CATCHING_CLAW_HOOK.get(), CatchingClawHookRenderer::new);
         event.registerEntityRenderer(EntityRegistry.EVIL_EYE_PROJECTILE.get(), ThrownItemRenderer::new);
         event.registerEntityRenderer(EntityRegistry.TOMAHAWK_PROJECTILE.get(),
                 TomahawkRenderer::new);

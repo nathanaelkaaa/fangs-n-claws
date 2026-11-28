@@ -21,18 +21,11 @@
       "conditions": {
         "recipe_id": "fangs_n_claws:netherite_dagger"
       }
-    },
-    "catching_claw_netherite": {
-      "trigger": "minecraft:recipe_crafted",
-      "conditions": {
-        "recipe_id": "fangs_n_claws:catching_claw_netherite"
-      }
     }
   },
   "requirements": [
     [
-      "netherite_dagger",
-      "catching_claw_netherite"
+      "netherite_dagger"
     ]
   ]
 }

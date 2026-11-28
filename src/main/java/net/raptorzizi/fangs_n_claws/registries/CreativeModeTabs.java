@@ -68,6 +68,7 @@ public class CreativeModeTabs {
                         entries.accept(ItemsRegistry.BLOOD_BOTTLE.get());
                         entries.accept(ItemsRegistry.BLOOD_COVENANT.get());
                         entries.accept(ItemsRegistry.COFFIN.get());
+                        entries.accept(ItemsRegistry.CLAW_HOOK.get());
                         entries.accept(ItemsRegistry.SPECTRAL_ESSENCE.get());
                         entries.accept(ItemsRegistry.BLACK_HORN.get());
                         entries.accept(ItemsRegistry.CARNIVOROUS_PLANT_SPROUT.get());
@@ -91,8 +92,7 @@ public class CreativeModeTabs {
                         entries.accept(ItemsRegistry.BLOWGUN.get());
                         entries.accept(ItemsRegistry.FANG_DAGGER.get());
                         entries.accept(ItemsRegistry.NETHERITE_DAGGER.get());
-                        entries.accept(ItemsRegistry.CATCHING_CLAW.get());
-                        entries.accept(ItemsRegistry.CATCHING_CLAW_NETHERITE.get());
+                        entries.accept(ItemsRegistry.GRAPPLING_CLAW.get());
                         entries.accept(ItemsRegistry.SILVER_SWORD.get());
                         entries.accept(ItemsRegistry.TOMAHAWK.get());
                         entries.accept(ItemsRegistry.FIRE_PITCHFORK.get());

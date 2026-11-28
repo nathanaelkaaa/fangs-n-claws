@@ -2,9 +2,11 @@
   "description": {
     "translate": "enchantment.fangs_n_claws.scratch"
   },
-  "max_level": 5,
-  "slots": ["mainhand"],
-  "supported_items": "#fangs_n_claws:enchantable/catching_claw",
+  "max_level": 3,
+  "slots": [
+    "mainhand"
+  ],
+  "supported_items": "#fangs_n_claws:enchantable/grappling_claw",
   "weight": 5,
   "anvil_cost": 2,
   "min_cost": {

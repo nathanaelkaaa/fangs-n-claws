@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "  H",
+    " C ",
+    "S  "
+  ],
+  "key": {
+    "H": {"item": "fangs_n_claws:claw_hook"},
+    "C": {"item": "minecraft:chain"},
+    "S": {"item": "minecraft:stick"}
+  },
+  "result": {
+    "id": "fangs_n_claws:grappling_claw",
+    "count": 1
+  }
+}

@@ -42,7 +42,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potions;
 import net.neoforged.neoforge.event.brewing.RegisterBrewingRecipesEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
-import net.raptorzizi.fangs_n_claws.item.CatchingClawItem;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.raptorzizi.fangs_n_claws.config.ClientConfigs;
 import net.raptorzizi.fangs_n_claws.config.CommonConfigs;
@@ -279,14 +278,6 @@ public class FangsClawsMod {
             if (entity.getItemBySlot(slot).getItem() instanceof FurArmorItem) n++;
         }
         return n;
-    }
-
-    @SubscribeEvent
-    public void onIncomingDamage(LivingIncomingDamageEvent event) {
-        if (event.getSource().getDirectEntity() instanceof Player player
-                && player.getMainHandItem().getItem() instanceof CatchingClawItem) {
-            event.setAmount(1.0f);
-        }
     }
 
     @SubscribeEvent

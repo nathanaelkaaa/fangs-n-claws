@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "fangs_n_claws:item/grappling_claw"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "fangs_n_claws:cast": 1
+      },
+      "model": "fangs_n_claws:item/grappling_claw_cast"
+    }
+  ]
+}

@@ -446,15 +446,6 @@ public class CommonSetup {
     }
 
     @SubscribeEvent
-    public static void onCatchingClawMelee(LivingDamageEvent.Pre event) {
-        if (!(event.getSource().getDirectEntity() instanceof Player player)) return;
-        ItemStack weapon = player.getMainHandItem();
-        if (weapon.is(ItemsRegistry.CATCHING_CLAW.get()) || weapon.is(ItemsRegistry.CATCHING_CLAW_NETHERITE.get())) {
-            event.setNewDamage(1.0f);
-        }
-    }
-
-    @SubscribeEvent
     public static void onLivingDamage(LivingDamageEvent.Post event) {
         LivingEntity entity = event.getEntity();
         if (entity.level().isClientSide()) return;
