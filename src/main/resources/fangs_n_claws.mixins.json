@@ -11,7 +11,8 @@
     "MultiNoiseBiomeSourceMixin",
     "OverworldBiomeBuilderMixin",
     "VanillaRegistriesMixin",
-    "CrossbowItemMixin"
+    "CrossbowItemMixin",
+    "LivingEntityAccessor"
   ],
   "client": [
     "client.PlayerModelMixin"

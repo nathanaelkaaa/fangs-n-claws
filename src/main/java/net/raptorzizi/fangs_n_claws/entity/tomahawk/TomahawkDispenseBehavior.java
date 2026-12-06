@@ -11,21 +11,22 @@ import net.minecraft.world.level.block.DispenserBlock;
 
 public class TomahawkDispenseBehavior extends DefaultDispenseItemBehavior {
 
-    private static final float THROW_DAMAGE = 6.0f;
-    private static final float POWER        = 1.1f;
-    private static final float UNCERTAINTY  = 6.0f;
+    private static final float POWER       = 1.1f;
+    private static final float UNCERTAINTY = 6.0f;
+
+    private boolean thrown;
 
     @Override
     protected ItemStack execute(BlockSource source, ItemStack stack) {
         ServerLevel level = source.level();
+        this.thrown = TomahawkThrow.isTomahawk(stack, level);
+        if (!this.thrown) return super.execute(source, stack);
+
         Direction dir = source.state().getValue(DispenserBlock.FACING);
         Position pos = DispenserBlock.getDispensePosition(source);
 
-        ItemStack thrown = stack.copy();
-        thrown.setCount(1);
-
-        TomahawkProjectile tomahawk = new TomahawkProjectile(level, pos.x(), pos.y(), pos.z(), thrown);
-        tomahawk.setDamage(THROW_DAMAGE);
+        TomahawkProjectile tomahawk = new TomahawkProjectile(level, pos.x(), pos.y(), pos.z(), stack.copyWithCount(1));
+        tomahawk.setDamage(TomahawkThrow.throwDamage(stack));
         tomahawk.pickup = AbstractArrow.Pickup.ALLOWED;
         tomahawk.shoot(dir.getStepX(), dir.getStepY() + 0.1F, dir.getStepZ(), POWER, UNCERTAINTY);
         level.addFreshEntity(tomahawk);
@@ -36,6 +37,7 @@ public class TomahawkDispenseBehavior extends DefaultDispenseItemBehavior {
 
     @Override
     protected void playSound(BlockSource source) {
-        source.level().levelEvent(1002, source.pos(), 0);
+        if (this.thrown) source.level().levelEvent(1002, source.pos(), 0);
+        else super.playSound(source);
     }
 }

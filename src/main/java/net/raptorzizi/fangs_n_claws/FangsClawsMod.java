@@ -13,7 +13,10 @@ import net.minecraft.world.level.block.DispenserBlock;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.raptorzizi.fangs_n_claws.network.OffhandAttackPayload;
+import net.raptorzizi.fangs_n_claws.network.ShadowStepPayload;
 import net.raptorzizi.fangs_n_claws.network.PurpleWormPartsPayload;
+import net.raptorzizi.fangs_n_claws.registries.DataComponentsRegistry;
 import net.raptorzizi.fangs_n_claws.network.TotemFrostPayload;
 import net.raptorzizi.fangs_n_claws.network.OwlFlightPayload;
 import net.raptorzizi.fangs_n_claws.network.OwlFlightSyncPayload;
@@ -38,6 +41,7 @@ import net.raptorzizi.fangs_n_claws.item.armor.FurArmorItem;
 import net.raptorzizi.fangs_n_claws.entity.dart_goblin.DartGoblinEntity;
 import net.raptorzizi.fangs_n_claws.entity.imp.ImpEntity;
 import net.raptorzizi.fangs_n_claws.entity.werevillager.WerevillagerEntity;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potions;
 import net.neoforged.neoforge.event.brewing.RegisterBrewingRecipesEvent;
@@ -129,6 +133,18 @@ public class FangsClawsMod {
             );
 
             registrar.playToServer(
+                ShadowStepPayload.TYPE,
+                ShadowStepPayload.STREAM_CODEC,
+                ShadowStepPayload::handleServer
+            );
+
+            registrar.playToServer(
+                OffhandAttackPayload.TYPE,
+                OffhandAttackPayload.STREAM_CODEC,
+                OffhandAttackPayload::handleServer
+            );
+
+            registrar.playToServer(
                 PurpleWormPartsPayload.TYPE,
                 PurpleWormPartsPayload.STREAM_CODEC,
                 PurpleWormPartsPayload::handleServer
@@ -167,6 +183,7 @@ public class FangsClawsMod {
         BlockEntityRegistry.register(modEventBus);
         CreativeModeTabs.register(modEventBus);
         MenuTypeRegistry.register(modEventBus);
+        DataComponentsRegistry.register(modEventBus);
 
         modContainer.registerConfig(ModConfig.Type.SERVER, ServerConfigs.SPEC, String.format("%s-server.toml", FangsClawsMod.MOD_ID));
         modContainer.registerConfig(ModConfig.Type.CLIENT, ClientConfigs.SPEC, String.format("%s-client.toml", FangsClawsMod.MOD_ID));
@@ -179,8 +196,11 @@ public class FangsClawsMod {
         event.enqueueWork(() -> {
             DispenserBlock.registerBehavior(ItemsRegistry.POISONOUS_DART.get(),
                     new ProjectileDispenseBehavior(ItemsRegistry.POISONOUS_DART.get()));
-            DispenserBlock.registerBehavior(ItemsRegistry.TOMAHAWK.get(),
-                    new TomahawkDispenseBehavior());
+            TomahawkDispenseBehavior tomahawkBehavior = new TomahawkDispenseBehavior();
+            for (Item axe : List.of(Items.WOODEN_AXE, Items.STONE_AXE, Items.IRON_AXE, Items.GOLDEN_AXE,
+                    Items.DIAMOND_AXE, Items.NETHERITE_AXE)) {
+                DispenserBlock.registerBehavior(axe, tomahawkBehavior);
+            }
             FluidRegistry.registerInteractions();
         });
     }

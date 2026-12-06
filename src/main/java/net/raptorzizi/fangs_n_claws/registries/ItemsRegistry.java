@@ -21,7 +21,6 @@ import net.raptorzizi.fangs_n_claws.item.HellFirePitchforkItem;
 import net.raptorzizi.fangs_n_claws.item.CarnivorousPlantSproutItem;
 import net.raptorzizi.fangs_n_claws.item.EvilEyeItem;
 import net.raptorzizi.fangs_n_claws.item.FangDaggerItem;
-import net.raptorzizi.fangs_n_claws.item.NetheriteFangDaggerItem;
 import net.raptorzizi.fangs_n_claws.item.SilverSwordItem;
 import net.raptorzizi.fangs_n_claws.item.PoisonousDartItem;
 import net.raptorzizi.fangs_n_claws.item.VelocityArrowItem;
@@ -39,7 +38,6 @@ import java.util.List;
 import java.util.function.Supplier;
 import net.minecraft.ChatFormatting;
 import net.minecraft.world.food.FoodProperties;
-import net.raptorzizi.fangs_n_claws.item.TomahawkItem;
 
 public class ItemsRegistry {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(FangsClawsMod.MOD_ID);
@@ -225,14 +223,12 @@ public class ItemsRegistry {
      */
     public static final Supplier<BlowgunItem>           BLOWGUN            = ITEMS.register("blowgun",            BlowgunItem::new);
     public static final Supplier<FangDaggerItem>        FANG_DAGGER        = ITEMS.register("fang_dagger",        FangDaggerItem::new);
-    public static final Supplier<NetheriteFangDaggerItem> NETHERITE_DAGGER = ITEMS.register("netherite_dagger",   NetheriteFangDaggerItem::new);
     public static final Supplier<GrapplingClawItem> GRAPPLING_CLAW = ITEMS.register("grappling_claw", GrapplingClawItem::new);
     public static final Supplier<Item> CLAW_HOOK = ITEMS.register("claw_hook", () -> new Item(new Item.Properties()));
 
     public static final Supplier<SilverSwordItem>       SILVER_SWORD       = ITEMS.register("silver_sword",       SilverSwordItem::new);
     public static final Supplier<FirePitchforkItem>     FIRE_PITCHFORK     = ITEMS.register("fire_pitchfork",    FirePitchforkItem::new);
     public static final Supplier<HellFirePitchforkItem> HELLFIRE_PITCHFORK = ITEMS.register("hellfire_pitchfork", HellFirePitchforkItem::new);
-    public static final Supplier<TomahawkItem> TOMAHAWK = ITEMS.register("tomahawk", TomahawkItem::new);
 
     /**
      * Armor

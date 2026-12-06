@@ -1,0 +1,19 @@
+{
+  "description": {
+    "translate": "enchantment.fangs_n_claws.shadow_step"
+  },
+  "max_level": 3,
+  "slots": ["hand"],
+  "supported_items": "#fangs_n_claws:enchantable/dagger",
+  "weight": 2,
+  "anvil_cost": 4,
+  "min_cost": {
+    "base": 15,
+    "per_level_above_first": 9
+  },
+  "max_cost": {
+    "base": 50,
+    "per_level_above_first": 9
+  },
+  "effects": {}
+}

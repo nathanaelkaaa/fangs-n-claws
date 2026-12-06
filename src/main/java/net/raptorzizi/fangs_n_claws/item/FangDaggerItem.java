@@ -8,6 +8,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
@@ -15,6 +16,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.Tiers;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.common.ItemAbility;
@@ -58,7 +60,7 @@ public class FangDaggerItem extends SwordItem {
         boolean result = super.hurtEnemy(stack, target, attacker);
 
         if (!attacker.level().isClientSide() && attacker instanceof Player player) {
-            if (isBackstab(player, target) && !player.getCooldowns().isOnCooldown(stack.getItem())) {
+            if (isBackstab(player, target) && !BackstabCooldown.isActive(stack, player.level())) {
 
                 int qkLevel = EnchantmentsRegistry.getLevel(stack, attacker.level(), EnchantmentsRegistry.QUICK_KILLER);
                 float cooldownMultiplier = qkLevel == 1 ? 0.75f : qkLevel == 2 ? 0.50f : 1.0f;
@@ -68,7 +70,7 @@ public class FangDaggerItem extends SwordItem {
                 if (player instanceof ServerPlayer sp) {
                     FncAdvancements.grant(sp, "hunt/root");
                 }
-                player.getCooldowns().addCooldown(stack.getItem(), cooldown);
+                BackstabCooldown.start(stack, player.level(), cooldown);
                 target.level().playSound(null,
                         target.getX(), target.getY(), target.getZ(),
                         SoundsRegistry.BACKSTAB_IMPACT.get(), SoundSource.PLAYERS,
@@ -97,6 +99,17 @@ public class FangDaggerItem extends SwordItem {
             }
         }
         return result;
+    }
+
+    @Override
+    public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
+        super.inventoryTick(stack, level, entity, slot, selected);
+        BackstabCooldown.clearExpired(stack, level);
+    }
+
+    @Override
+    public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
+        return slotChanged || !ItemStack.isSameItem(oldStack, newStack);
     }
 
     @Override

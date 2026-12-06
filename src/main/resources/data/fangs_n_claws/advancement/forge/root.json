@@ -76,12 +76,6 @@
         "recipe_id": "fangs_n_claws:horse_blanket"
       }
     },
-    "craft_netherite_dagger": {
-      "trigger": "minecraft:recipe_crafted",
-      "conditions": {
-        "recipe_id": "fangs_n_claws:netherite_dagger"
-      }
-    },
     "craft_owl_boots": {
       "trigger": "minecraft:recipe_crafted",
       "conditions": {
@@ -203,7 +197,6 @@
       "craft_ghost_block",
       "craft_hellfire_pitchfork",
       "craft_horse_blanket",
-      "craft_netherite_dagger",
       "craft_owl_boots",
       "craft_owl_chestplate",
       "craft_owl_helmet",

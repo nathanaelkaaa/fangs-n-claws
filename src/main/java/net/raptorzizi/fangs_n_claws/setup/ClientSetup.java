@@ -33,6 +33,9 @@ import net.raptorzizi.fangs_n_claws.entity.projectile.BlockProjectileRenderer;
 import net.raptorzizi.fangs_n_claws.entity.velocity_arrow.VelocityArrowRenderer;
 import net.raptorzizi.fangs_n_claws.entity.crossbow_ammo.CrossbowAmmoRenderer;
 import net.neoforged.neoforge.client.event.ModelEvent;
+import net.raptorzizi.fangs_n_claws.item.DaggerOffhandClient;
+import net.raptorzizi.fangs_n_claws.item.DaggerPoseModel;
+import net.neoforged.neoforge.client.event.RegisterItemDecorationsEvent;
 import net.raptorzizi.fangs_n_claws.entity.projectile.FeatherProjectileRenderer;
 import net.raptorzizi.fangs_n_claws.client.ShrikeWingsLayer;
 import net.minecraft.client.renderer.entity.EntityRenderer;
@@ -89,6 +92,17 @@ public class ClientSetup {
     @SubscribeEvent
     public static void registerAdditionalModels(ModelEvent.RegisterAdditional event) {
         CrossbowAmmoRenderer.registerModels(event);
+        DaggerPoseModel.registerModels(event);
+    }
+
+    @SubscribeEvent
+    public static void registerItemDecorations(RegisterItemDecorationsEvent event) {
+        DaggerOffhandClient.registerDecorations(event);
+    }
+
+    @SubscribeEvent
+    public static void modifyBakingResult(ModelEvent.ModifyBakingResult event) {
+        DaggerPoseModel.wrapModels(event);
     }
 
     @SubscribeEvent

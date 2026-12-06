@@ -1,6 +1,9 @@
 package net.raptorzizi.fangs_n_claws.entity.tomahawk;
 
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
@@ -13,18 +16,21 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.raptorzizi.fangs_n_claws.registries.EntityRegistry;
-import net.raptorzizi.fangs_n_claws.registries.ItemsRegistry;
 
 import javax.annotation.Nullable;
 
 public class TomahawkProjectile extends AbstractArrow {
 
     private static final double RETURN_SPEED_FACTOR = 3.0;
+    // Thrown axe, synced so the client renders the right axe
+    private static final EntityDataAccessor<ItemStack> DATA_ITEM =
+            SynchedEntityData.defineId(TomahawkProjectile.class, EntityDataSerializers.ITEM_STACK);
 
     private float damage = 6.0f;
     private boolean dealtDamage;
@@ -36,21 +42,32 @@ public class TomahawkProjectile extends AbstractArrow {
 
     public TomahawkProjectile(Level level, LivingEntity thrower, ItemStack thrownStack) {
         super(EntityRegistry.TOMAHAWK_PROJECTILE.get(), thrower, level, thrownStack, null);
+        this.entityData.set(DATA_ITEM, thrownStack.copy());
     }
 
     public TomahawkProjectile(Level level, double x, double y, double z, ItemStack thrownStack) {
         super(EntityRegistry.TOMAHAWK_PROJECTILE.get(), x, y, z, level, thrownStack, null);
+        this.entityData.set(DATA_ITEM, thrownStack.copy());
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DATA_ITEM, ItemStack.EMPTY);
     }
 
     public void setDamage(float damage) { this.damage = damage; }
 
     public boolean isInGround() { return this.inGround; }
 
-    public ItemStack getItem() { return this.getPickupItemStackOrigin(); }
+    public ItemStack getItem() {
+        ItemStack synced = this.entityData.get(DATA_ITEM);
+        return synced.isEmpty() ? this.getPickupItemStackOrigin() : synced;
+    }
 
     @Override
     protected ItemStack getDefaultPickupItem() {
-        return new ItemStack(ItemsRegistry.TOMAHAWK.get());
+        return new ItemStack(Items.IRON_AXE);
     }
 
     @Override
@@ -186,5 +203,6 @@ public class TomahawkProjectile extends AbstractArrow {
         super.readAdditionalSaveData(tag);
         if (tag.contains("Damage")) this.damage = tag.getFloat("Damage");
         this.dealtDamage = tag.getBoolean("DealtDamage");
+        this.entityData.set(DATA_ITEM, this.getPickupItemStackOrigin().copy());
     }
 }

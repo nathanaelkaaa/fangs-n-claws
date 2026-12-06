@@ -31,10 +31,8 @@ import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.component.CustomData;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -64,7 +62,6 @@ import net.raptorzizi.fangs_n_claws.entity.hell_ogre.HellOgreRenderer;
 import net.raptorzizi.fangs_n_claws.entity.ogre.OgreRenderer;
 import net.raptorzizi.fangs_n_claws.client.OwlFlightState;
 import net.raptorzizi.fangs_n_claws.item.BlowgunItem;
-import net.raptorzizi.fangs_n_claws.item.FangDaggerItem;
 import net.raptorzizi.fangs_n_claws.item.armor.OwlArmorItem;
 import net.raptorzizi.fangs_n_claws.item.armor.ShrikeArmorItem;
 import net.raptorzizi.fangs_n_claws.registries.EntityRegistry;
@@ -73,7 +70,6 @@ import net.raptorzizi.fangs_n_claws.registries.ItemsRegistry;
 import net.raptorzizi.fangs_n_claws.item.amulet.AmuletItem;
 import net.raptorzizi.fangs_n_claws.registries.MobEffectsRegistry;
 
-import java.util.List;
 import java.util.function.Supplier;
 import net.raptorzizi.fangs_n_claws.entity.projectile.AcidSplitModel;
 import net.raptorzizi.fangs_n_claws.entity.projectile.AcidSplitRenderer;
@@ -285,34 +281,6 @@ public class FangsClawsModClient {
                 ItemProperties.register(amulet.get(), FangsClawsMod.id("familiar"),
                         (stack, level, entity, seed) -> AmuletItem.modelState(stack));
             }
-
-            ItemProperties.register(ItemsRegistry.FANG_DAGGER.get(),
-                FangsClawsMod.id("backstab"),
-                (stack, level, entity, seed) -> {
-                    if (!(entity instanceof Player player) || level == null) return 0f;
-                    if (player.getCooldowns().isOnCooldown(stack.getItem())) return 0f;
-                    AABB box = player.getBoundingBox().inflate(4.0);
-                    List<LivingEntity> nearby = level.getEntitiesOfClass(
-                            LivingEntity.class, box, e -> e != player && e.isAlive());
-                    for (LivingEntity target : nearby) {
-                        if (FangDaggerItem.isBackstab(player, target)) return 1f;
-                    }
-                    return 0f;
-                });
-
-            ItemProperties.register(ItemsRegistry.NETHERITE_DAGGER.get(),
-                FangsClawsMod.id("backstab"),
-                (stack, level, entity, seed) -> {
-                    if (!(entity instanceof Player player) || level == null) return 0f;
-                    if (player.getCooldowns().isOnCooldown(stack.getItem())) return 0f;
-                    AABB box = player.getBoundingBox().inflate(4.0);
-                    List<LivingEntity> nearby = level.getEntitiesOfClass(
-                            LivingEntity.class, box, e -> e != player && e.isAlive());
-                    for (LivingEntity target : nearby) {
-                        if (FangDaggerItem.isBackstab(player, target)) return 1f;
-                    }
-                    return 0f;
-                });
 
             ItemProperties.register(Items.CROSSBOW,
                 FangsClawsMod.id("ammo"),

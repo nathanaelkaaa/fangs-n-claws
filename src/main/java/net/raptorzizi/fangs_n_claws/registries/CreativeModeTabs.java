@@ -91,10 +91,8 @@ public class CreativeModeTabs {
                         entries.accept(ItemsRegistry.SHRIKE_UPGRADE_SMITHING_TEMPLATE.get());
                         entries.accept(ItemsRegistry.BLOWGUN.get());
                         entries.accept(ItemsRegistry.FANG_DAGGER.get());
-                        entries.accept(ItemsRegistry.NETHERITE_DAGGER.get());
                         entries.accept(ItemsRegistry.GRAPPLING_CLAW.get());
                         entries.accept(ItemsRegistry.SILVER_SWORD.get());
-                        entries.accept(ItemsRegistry.TOMAHAWK.get());
                         entries.accept(ItemsRegistry.FIRE_PITCHFORK.get());
                         entries.accept(ItemsRegistry.HELLFIRE_PITCHFORK.get());
                         entries.accept(ItemsRegistry.EVIL_EYE.get());
