@@ -2,14 +2,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "  H",
-    " C ",
-    "S  "
+    "CIH",
+    "ICI",
+    " IC"
   ],
   "key": {
     "H": {"item": "fangs_n_claws:claw_hook"},
     "C": {"item": "minecraft:chain"},
-    "S": {"item": "minecraft:stick"}
+    "I": {"item": "minecraft:iron_ingot"}
   },
   "result": {
     "id": "fangs_n_claws:grappling_claw",

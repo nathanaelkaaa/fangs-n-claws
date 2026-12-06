@@ -9,6 +9,7 @@ import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.item.Item;
 import net.raptorzizi.fangs_n_claws.FangsClawsMod;
+import net.raptorzizi.fangs_n_claws.effect.VampirismEvents;
 import org.jetbrains.annotations.Nullable;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -174,19 +175,23 @@ public class WerewolfEntity extends Monster implements GeoEntity {
 
     // Sound
 
-    private static final float NON_SILVER_DAMAGE_FACTOR = 0.5f;
+    private static final float NON_SILVER_DAMAGE_FACTOR = 0.5F;
 
     public static final TagKey<Item> WEREWOLF_BANE =
             TagKey.create(Registries.ITEM,
                     ResourceLocation.fromNamespaceAndPath(
                             FangsClawsMod.MOD_ID, "werewolf_bane"));
 
+    public static final TagKey<EntityType<?>> WEREWOLF_BANE_PROJECTILES =
+            TagKey.create(Registries.ENTITY_TYPE, FangsClawsMod.id("werewolf_bane"));
+
     @Override
     public boolean hurt(DamageSource source, float amount) {
         Entity directEntity = source.getDirectEntity();
-        boolean effectiveWeapon = directEntity instanceof LivingEntity attacker
-                && attacker.getMainHandItem().is(WEREWOLF_BANE);
-        if (!effectiveWeapon && (directEntity != null || source.getEntity() != null)) {
+        if (VampirismEvents.isSilverHit(source)) {
+            amount *= VampirismEvents.SILVER_DAMAGE_FACTOR;
+        } else if (!(directEntity != null && directEntity.getType().is(WEREWOLF_BANE_PROJECTILES))
+                && (directEntity != null || source.getEntity() != null)) {
             amount *= NON_SILVER_DAMAGE_FACTOR;
         }
         return super.hurt(source, amount);

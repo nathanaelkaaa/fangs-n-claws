@@ -7,6 +7,8 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.ChargedProjectiles;
+import net.minecraft.world.item.Items;
 import net.raptorzizi.fangs_n_claws.entity.grappling_claw.GrapplingClawEntity;
 import net.raptorzizi.fangs_n_claws.item.BloodCovenantItem;
 import com.mojang.blaze3d.platform.InputConstants;
@@ -309,6 +311,16 @@ public class FangsClawsModClient {
                     for (LivingEntity target : nearby) {
                         if (FangDaggerItem.isBackstab(player, target)) return 1f;
                     }
+                    return 0f;
+                });
+
+            ItemProperties.register(Items.CROSSBOW,
+                FangsClawsMod.id("ammo"),
+                (stack, level, entity, seed) -> {
+                    ChargedProjectiles charged = stack.get(DataComponents.CHARGED_PROJECTILES);
+                    if (charged == null) return 0f;
+                    if (charged.contains(ItemsRegistry.BLACK_HORN.get())) return 1f;
+                    if (charged.contains(ItemsRegistry.LONG_FANG.get())) return 0.5f;
                     return 0f;
                 });
 

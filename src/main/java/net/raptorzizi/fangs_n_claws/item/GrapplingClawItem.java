@@ -1,6 +1,7 @@
 package net.raptorzizi.fangs_n_claws.item;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
@@ -10,6 +11,7 @@ import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
@@ -19,9 +21,16 @@ import net.raptorzizi.fangs_n_claws.entity.grappling_claw.GrapplingClawEntity;
 import net.raptorzizi.fangs_n_claws.registries.EnchantmentsRegistry;
 import net.raptorzizi.fangs_n_claws.registries.SoundsRegistry;
 
-import java.util.List;
+import software.bernie.geckolib.animatable.GeoItem;
+import software.bernie.geckolib.animatable.client.GeoRenderProvider;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.util.GeckoLibUtil;
 
-public class GrapplingClawItem extends Item {
+import java.util.List;
+import java.util.function.Consumer;
+
+public class GrapplingClawItem extends Item implements GeoItem {
 
     // Shot
     private static final float SHOT_SPEED = 1.5F;
@@ -30,6 +39,8 @@ public class GrapplingClawItem extends Item {
     private static final int DURABILITY = 256;
 
     private static final int ENCHANTABILITY = 14;
+
+    private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
     public GrapplingClawItem() {
         super(new Properties().stacksTo(1).durability(DURABILITY).rarity(Rarity.RARE));
@@ -82,8 +93,36 @@ public class GrapplingClawItem extends Item {
         lines.add(Component.translatable("item.fangs_n_claws.grappling_claw.tooltip2").withStyle(ChatFormatting.GRAY));
     }
 
+    // Repair
+    @Override
+    public boolean isValidRepairItem(ItemStack stack, ItemStack repairCandidate) {
+        return repairCandidate.is(Items.CHAIN);
+    }
+
     @Override
     public int getEnchantmentValue(ItemStack stack) {
         return ENCHANTABILITY;
+    }
+
+    // Rendering
+    @Override
+    public void createGeoRenderer(Consumer<GeoRenderProvider> consumer) {
+        consumer.accept(new GeoRenderProvider() {
+            private GrapplingClawItemRenderer renderer;
+
+            @Override
+            public BlockEntityWithoutLevelRenderer getGeoItemRenderer() {
+                if (this.renderer == null) this.renderer = new GrapplingClawItemRenderer();
+                return this.renderer;
+            }
+        });
+    }
+
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) { }
+
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return this.cache;
     }
 }

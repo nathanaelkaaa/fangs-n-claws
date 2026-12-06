@@ -10,7 +10,8 @@
     "LeavesBlockMixin",
     "MultiNoiseBiomeSourceMixin",
     "OverworldBiomeBuilderMixin",
-    "VanillaRegistriesMixin"
+    "VanillaRegistriesMixin",
+    "CrossbowItemMixin"
   ],
   "client": [
     "client.PlayerModelMixin"

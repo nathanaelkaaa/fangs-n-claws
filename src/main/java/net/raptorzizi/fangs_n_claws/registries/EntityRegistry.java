@@ -12,6 +12,8 @@ import net.raptorzizi.fangs_n_claws.entity.evil_eye.EvilEyeProjectile;
 import net.raptorzizi.fangs_n_claws.entity.purple_worm.AcidCloudEntity;
 import net.raptorzizi.fangs_n_claws.entity.purple_worm.PurpleWormArmEntity;
 import net.raptorzizi.fangs_n_claws.entity.velocity_arrow.VelocityArrowEntity;
+import net.raptorzizi.fangs_n_claws.entity.crossbow_ammo.BlackHornProjectile;
+import net.raptorzizi.fangs_n_claws.entity.crossbow_ammo.LongFangProjectile;
 import net.raptorzizi.fangs_n_claws.entity.projectile.FeatherProjectileEntity;
 import net.raptorzizi.fangs_n_claws.entity.ghost.GhostEntity;
 import net.raptorzizi.fangs_n_claws.entity.mimic.MimicEntity;
@@ -289,6 +291,24 @@ public class EntityRegistry {
                     .clientTrackingRange(64)
                     .updateInterval(20)
                     .build("velocity_arrow"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LongFangProjectile>> LONG_FANG_PROJECTILE =
+            ENTITIES.register("long_fang_projectile", () -> EntityType.Builder
+                    .<LongFangProjectile>of(LongFangProjectile::new, MobCategory.MISC)
+                    .sized(0.5F, 0.5F)
+                    .eyeHeight(0.13F)
+                    .clientTrackingRange(4)
+                    .updateInterval(20)
+                    .build("long_fang_projectile"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<BlackHornProjectile>> BLACK_HORN_PROJECTILE =
+            ENTITIES.register("black_horn_projectile", () -> EntityType.Builder
+                    .<BlackHornProjectile>of(BlackHornProjectile::new, MobCategory.MISC)
+                    .sized(0.5F, 0.5F)
+                    .eyeHeight(0.13F)
+                    .clientTrackingRange(4)
+                    .updateInterval(20)
+                    .build("black_horn_projectile"));
 
     public static final DeferredHolder<EntityType<?>, EntityType<FeatherProjectileEntity>> FEATHER_PROJECTILE =
             ENTITIES.register("feather_projectile", () -> EntityType.Builder

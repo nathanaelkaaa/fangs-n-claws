@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/crossbow",
+  "textures": {
+    "layer0": "fangs_n_claws:item/crossbow_black_horn"
+  }
+}

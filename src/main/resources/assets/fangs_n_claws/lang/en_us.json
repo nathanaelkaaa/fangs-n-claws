@@ -82,6 +82,8 @@
   "item.fangs_n_claws.netherite_dagger.tooltip1": "§7Attacking from behind inflicts Bleeding II",
   "item.fangs_n_claws.evil_eye": "Evil Eye",
   "item.fangs_n_claws.velocity_arrow": "Velocity Arrow",
+  "entity.fangs_n_claws.long_fang_projectile": "Long Fang",
+  "entity.fangs_n_claws.black_horn_projectile": "Black Horn",
   "item.fangs_n_claws.evil_eye.tooltip1": "§7Blinds all nearby enemies on impact, instant kill flying pest",
   "item.minecraft.potion.effect.fangs_n_claws.nausea": "Potion of Nausea",
   "item.minecraft.splash_potion.effect.fangs_n_claws.nausea": "Splash Potion of Nausea",

@@ -1,7 +1,10 @@
 package net.raptorzizi.fangs_n_claws.effect;
 
+import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -24,6 +27,9 @@ public final class VampirismEvents {
     private static final float LIFESTEAL_FOOD_FACTOR = 0.5F;
     public static final float SILVER_DAMAGE_FACTOR = 1.5F;
 
+    public static final TagKey<EntityType<?>> VAMPIRE_BANE_PROJECTILES =
+            TagKey.create(Registries.ENTITY_TYPE, FangsClawsMod.id("vampire_bane"));
+
     private static boolean bloodHealing;
 
     private VampirismEvents() { }
@@ -31,6 +37,11 @@ public final class VampirismEvents {
     public static boolean isSilverHit(DamageSource source) {
         Entity direct = source.getDirectEntity();
         return direct instanceof LivingEntity attacker && attacker.getMainHandItem().is(WerewolfEntity.WEREWOLF_BANE);
+    }
+
+    public static boolean isBaneProjectileHit(DamageSource source) {
+        Entity direct = source.getDirectEntity();
+        return direct != null && direct.getType().is(VAMPIRE_BANE_PROJECTILES);
     }
 
     @SubscribeEvent

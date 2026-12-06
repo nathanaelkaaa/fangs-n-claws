@@ -776,7 +776,7 @@
     "subtitle": "subtitles.item.grappling_claw.fire",
     "sounds": [
       {
-        "name": "fangs_n_claws:grappling_claw/grappling_claw_fire"
+        "name": "fangs_n_claws:grappling_claw/grappling_fire"
       }
     ]
   },
@@ -784,7 +784,7 @@
     "subtitle": "subtitles.item.grappling_claw.retrieve",
     "sounds": [
       {
-        "name": "fangs_n_claws:grappling_claw/retrieve_hook"
+        "name": "fangs_n_claws:grappling_claw/grappling_retrieve"
       }
     ]
   }

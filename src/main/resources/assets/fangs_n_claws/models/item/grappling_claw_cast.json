@@ -1,6 +1,109 @@
 {
-  "parent": "minecraft:item/handheld",
-  "textures": {
-    "layer0": "fangs_n_claws:item/grappling_claw_cast"
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "minecraft:builtin/entity",
+    "display": {
+      "thirdperson_righthand": {
+        "rotation": [
+          90,
+          0,
+          -180
+        ],
+        "translation": [
+          0,
+          -2,
+          -2
+        ],
+        "scale": [
+          1.2,
+          1.1,
+          1.2
+        ]
+      },
+      "thirdperson_lefthand": {
+        "rotation": [
+          90,
+          -180,
+          -180
+        ],
+        "translation": [
+          0,
+          -2,
+          -2
+        ],
+        "scale": [
+          1.2,
+          1.1,
+          1.2
+        ]
+      },
+      "firstperson_righthand": {
+        "rotation": [
+          -70,
+          0,
+          10
+        ],
+        "translation": [
+          0,
+          2,
+          0
+        ],
+        "scale": [
+          1.2,
+          1.2,
+          1.2
+        ]
+      },
+      "firstperson_lefthand": {
+        "rotation": [
+          -70,
+          0,
+          10
+        ],
+        "translation": [
+          0,
+          2,
+          0
+        ],
+        "scale": [
+          1.2,
+          1.2,
+          1.2
+        ]
+      },
+      "head": {
+        "translation": [
+          0,
+          16.25,
+          0
+        ],
+        "scale": [
+          1.6,
+          1.6,
+          1.6
+        ]
+      }
+    }
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "fangs_n_claws:item/grappling_claw_cast"
+      }
+    },
+    "ground": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "fangs_n_claws:item/grappling_claw_cast"
+      }
+    },
+    "fixed": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "fangs_n_claws:item/grappling_claw_cast"
+      }
+    }
   }
 }

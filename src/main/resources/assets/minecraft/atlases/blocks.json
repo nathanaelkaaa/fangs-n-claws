@@ -1,0 +1,12 @@
+{
+  "sources": [
+    {
+      "type": "single",
+      "resource": "fangs_n_claws:entity/long_fang_projectile"
+    },
+    {
+      "type": "single",
+      "resource": "fangs_n_claws:entity/black_horn_projectile"
+    }
+  ]
+}

@@ -181,7 +181,7 @@ public class VampireBatEntity extends Monster implements GeoEntity {
     public boolean hurt(DamageSource source, float amount) {
         if (VampirismEvents.isSilverHit(source)) {
             amount *= VampirismEvents.SILVER_DAMAGE_FACTOR;
-        } else if (source.getDirectEntity() != null || source.getEntity() != null) {
+        } else if (!VampirismEvents.isBaneProjectileHit(source) && (source.getDirectEntity() != null || source.getEntity() != null)) {
             amount *= NON_SILVER_DAMAGE_FACTOR;
         }
         return super.hurt(source, amount);

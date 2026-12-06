@@ -31,6 +31,8 @@ import net.raptorzizi.fangs_n_claws.entity.golem.GolemRenderer;
 import net.raptorzizi.fangs_n_claws.entity.ice_golem.IceGolemRenderer;
 import net.raptorzizi.fangs_n_claws.entity.projectile.BlockProjectileRenderer;
 import net.raptorzizi.fangs_n_claws.entity.velocity_arrow.VelocityArrowRenderer;
+import net.raptorzizi.fangs_n_claws.entity.crossbow_ammo.CrossbowAmmoRenderer;
+import net.neoforged.neoforge.client.event.ModelEvent;
 import net.raptorzizi.fangs_n_claws.entity.projectile.FeatherProjectileRenderer;
 import net.raptorzizi.fangs_n_claws.client.ShrikeWingsLayer;
 import net.minecraft.client.renderer.entity.EntityRenderer;
@@ -83,6 +85,11 @@ public class ClientSetup {
 
     private static final Map<Integer, float[]> frozenYaws     = new HashMap<>();
     private static final Map<Integer, float[]> savedRotations = new HashMap<>();
+
+    @SubscribeEvent
+    public static void registerAdditionalModels(ModelEvent.RegisterAdditional event) {
+        CrossbowAmmoRenderer.registerModels(event);
+    }
 
     @SubscribeEvent
     public static void registerScreens(RegisterMenuScreensEvent event) {
@@ -178,6 +185,8 @@ public class ClientSetup {
         event.registerEntityRenderer(EntityRegistry.GRAPPLING_CLAW.get(),         GrapplingClawRenderer::new);
         event.registerEntityRenderer(EntityRegistry.BLOCK_PROJECTILE.get(),      BlockProjectileRenderer::new);
         event.registerEntityRenderer(EntityRegistry.VELOCITY_ARROW_ENTITY.get(), VelocityArrowRenderer::new);
+        event.registerEntityRenderer(EntityRegistry.LONG_FANG_PROJECTILE.get(), CrossbowAmmoRenderer::new);
+        event.registerEntityRenderer(EntityRegistry.BLACK_HORN_PROJECTILE.get(), CrossbowAmmoRenderer::new);
         event.registerEntityRenderer(EntityRegistry.FEATHER_PROJECTILE.get(),    FeatherProjectileRenderer::new);
         event.registerEntityRenderer(EntityRegistry.ACID_CLOUD.get(),
                 NoopRenderer::new);
