@@ -10,6 +10,7 @@ import net.raptorzizi.fangs_n_claws.block.GhostBlockEntity;
 import net.raptorzizi.fangs_n_claws.block.PurpleWormEggBlockEntity;
 import net.raptorzizi.fangs_n_claws.block.PurpleWormSpawnerBlockEntity;
 import net.raptorzizi.fangs_n_claws.block.coffin.CoffinBlockEntity;
+import net.raptorzizi.fangs_n_claws.block.eye_receptacle.EyeReceptacleBlockEntity;
 
 public class BlockEntityRegistry {
 
@@ -38,6 +39,12 @@ public class BlockEntityRegistry {
             BLOCK_ENTITIES.register("coffin",
                     () -> BlockEntityType.Builder
                             .of(CoffinBlockEntity::new, BlocksRegistry.COFFIN.get())
+                            .build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EyeReceptacleBlockEntity>> EYE_RECEPTACLE =
+            BLOCK_ENTITIES.register("eye_receptacle",
+                    () -> BlockEntityType.Builder
+                            .of(EyeReceptacleBlockEntity::new, BlocksRegistry.EYE_RECEPTACLE.get())
                             .build(null));
 
     public static void register(IEventBus eventBus) {

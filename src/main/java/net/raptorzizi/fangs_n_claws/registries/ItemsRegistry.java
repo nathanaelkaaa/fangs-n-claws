@@ -295,6 +295,9 @@ public class ItemsRegistry {
     public static final Supplier<BlockItem> BEAR_TRAP = ITEMS.register("beartrap",
             () -> new BlockItem(BlocksRegistry.BEAR_TRAP.get(), new Item.Properties()));
 
+    public static final Supplier<BlockItem> EYE_RECEPTACLE = ITEMS.register("eye_receptacle",
+            () -> new BlockItem(BlocksRegistry.EYE_RECEPTACLE.get(), new Item.Properties()));
+
     public static final Supplier<BlockItem> PURPLE_WORM_EGG = ITEMS.register("purple_worm_egg",
             () -> new BlockItem(BlocksRegistry.PURPLE_WORM_EGG.get(), new Item.Properties().rarity(Rarity.EPIC)));
 

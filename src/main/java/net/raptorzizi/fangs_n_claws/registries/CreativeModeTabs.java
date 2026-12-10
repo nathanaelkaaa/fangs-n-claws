@@ -100,6 +100,7 @@ public class CreativeModeTabs {
                         entries.accept(ItemsRegistry.GHOST_BLOCK.get());
                         entries.accept(ItemsRegistry.VILE_LANTERN.get());
                         entries.accept(ItemsRegistry.BEAR_TRAP.get());
+                        entries.accept(ItemsRegistry.EYE_RECEPTACLE.get());
                         entries.accept(ItemsRegistry.PURPLE_WORM_EGG.get());
                         entries.accept(ItemsRegistry.PURPLE_WORM_SPAWNER.get());
                         entries.accept(ItemsRegistry.FANG_AMULET.get());

@@ -21,6 +21,7 @@ import net.raptorzizi.fangs_n_claws.block.PurpleWormEggBlock;
 import net.raptorzizi.fangs_n_claws.block.PurpleWormSpawnerBlock;
 import net.raptorzizi.fangs_n_claws.block.VileLanternBlock;
 import net.raptorzizi.fangs_n_claws.block.coffin.CoffinBlock;
+import net.raptorzizi.fangs_n_claws.block.eye_receptacle.EyeReceptacleBlock;
 
 public class BlocksRegistry {
 
@@ -59,6 +60,15 @@ public class BlocksRegistry {
                             .noLootTable()
                             .noOcclusion()
                             .strength(PURPLE_WORM_SPAWNER_STRENGTH)));
+
+    public static final DeferredHolder<Block, EyeReceptacleBlock> EYE_RECEPTACLE =
+            BLOCKS.register("eye_receptacle", () -> new EyeReceptacleBlock(
+                    BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.STONE)
+                            .sound(SoundType.STONE)
+                            .requiresCorrectToolForDrops()
+                            .noOcclusion()
+                            .strength(1.5F, 6.0F)));
 
     public static final DeferredHolder<Block, MimicSpawnerBlock> MIMIC_SPAWNER =
             BLOCKS.register("mimic_spawner", () -> new MimicSpawnerBlock(

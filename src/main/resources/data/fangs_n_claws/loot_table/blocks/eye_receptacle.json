@@ -1,0 +1,45 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        { "type": "minecraft:item", "name": "fangs_n_claws:eye_receptacle" }
+      ],
+      "conditions": [
+        { "condition": "minecraft:survives_explosion" }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:ender_pearl",
+              "conditions": [
+                { "condition": "minecraft:block_state_property", "block": "fangs_n_claws:eye_receptacle", "properties": { "eye": "ender_pearl" } }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:ender_eye",
+              "conditions": [
+                { "condition": "minecraft:block_state_property", "block": "fangs_n_claws:eye_receptacle", "properties": { "eye": "ender_eye" } }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "fangs_n_claws:evil_eye",
+              "conditions": [
+                { "condition": "minecraft:block_state_property", "block": "fangs_n_claws:eye_receptacle", "properties": { "eye": "evil_eye" } }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

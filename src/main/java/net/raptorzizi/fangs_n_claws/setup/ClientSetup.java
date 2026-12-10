@@ -12,6 +12,7 @@ import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.event.RenderLivingEvent;
 import net.raptorzizi.fangs_n_claws.entity.grappling_claw.GrapplingClawRenderer;
 import net.raptorzizi.fangs_n_claws.block.coffin.CoffinRenderer;
+import net.raptorzizi.fangs_n_claws.block.eye_receptacle.EyeReceptacleRenderer;
 import net.raptorzizi.fangs_n_claws.entity.horse.HorseArmorScreen;
 import net.raptorzizi.fangs_n_claws.registries.MenuTypeRegistry;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
@@ -206,6 +207,7 @@ public class ClientSetup {
                 NoopRenderer::new);
         event.registerBlockEntityRenderer(BlockEntityRegistry.GHOST_BLOCK_ENTITY.get(), GhostBlockRenderer::new);
         event.registerBlockEntityRenderer(BlockEntityRegistry.COFFIN.get(), CoffinRenderer::new);
+        event.registerBlockEntityRenderer(BlockEntityRegistry.EYE_RECEPTACLE.get(), EyeReceptacleRenderer::new);
     }
 
     @SubscribeEvent

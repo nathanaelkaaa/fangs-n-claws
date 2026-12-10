@@ -65,6 +65,7 @@ public class FangsClawsJeiPlugin implements IModPlugin {
         info(reg, "ghost_block",  ItemsRegistry.GHOST_BLOCK.get());
         info(reg, "vile_lantern", ItemsRegistry.VILE_LANTERN.get());
         info(reg, "bear_trap",    ItemsRegistry.BEAR_TRAP.get());
+        info(reg, "eye_receptacle", ItemsRegistry.EYE_RECEPTACLE.get());
 
         info(reg, "sturdy_saddle",  ItemsRegistry.STURDY_SADDLE.get());
         info(reg, "horse_blanket",  ItemsRegistry.HORSE_BLANKET.get());

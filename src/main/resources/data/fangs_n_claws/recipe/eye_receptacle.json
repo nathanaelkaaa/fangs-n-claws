@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " R ",
+    "DDD"
+  ],
+  "key": {
+    "R": {"item": "minecraft:redstone"},
+    "D": {"item": "minecraft:polished_deepslate"}
+  },
+  "result": {
+    "id": "fangs_n_claws:eye_receptacle",
+    "count": 1
+  }
+}
