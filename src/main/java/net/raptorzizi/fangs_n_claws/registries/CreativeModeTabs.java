@@ -34,6 +34,8 @@ public class CreativeModeTabs {
                         entries.accept(ItemsRegistry.EVIL_BAT_SPAWN_EGG.get());
                         entries.accept(ItemsRegistry.GHOST_SPAWN_EGG.get());
                         entries.accept(ItemsRegistry.PURPLE_GRUB_SPAWN_EGG.get());
+                        entries.accept(ItemsRegistry.PURPLE_HERALD_SPAWN_EGG.get());
+                        entries.accept(ItemsRegistry.PURPLE_SERAPH_SPAWN_EGG.get());
                         // entries.accept(ItemsRegistry.PURPLE_WORM_SPAWN_EGG.get());
                         entries.accept(ItemsRegistry.MIMIC_SPAWN_EGG.get());
                         entries.accept(ItemsRegistry.FIRE_GHOST_SPAWN_EGG.get());

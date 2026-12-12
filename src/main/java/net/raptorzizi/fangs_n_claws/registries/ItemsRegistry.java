@@ -88,6 +88,10 @@ public class ItemsRegistry {
 
     public static final Supplier<DeferredSpawnEggItem> PURPLE_GRUB_SPAWN_EGG = ITEMS.register("purple_grub_spawn_egg",
             () -> new DeferredSpawnEggItem(EntityRegistry.PURPLE_GRUB, 0x6B2D7A, 0xC9A0D6, new Item.Properties().stacksTo(64)));
+    public static final Supplier<DeferredSpawnEggItem> PURPLE_HERALD_SPAWN_EGG = ITEMS.register("purple_herald_spawn_egg",
+            () -> new DeferredSpawnEggItem(EntityRegistry.PURPLE_HERALD, 0x4A1F5C, 0xD08BE0, new Item.Properties().stacksTo(64)));
+    public static final Supplier<DeferredSpawnEggItem> PURPLE_SERAPH_SPAWN_EGG = ITEMS.register("purple_seraph_spawn_egg",
+            () -> new DeferredSpawnEggItem(EntityRegistry.PURPLE_SERAPH, 0x5E2A82, 0x7FE0C8, new Item.Properties().stacksTo(64)));
 
     public static final Supplier<DeferredSpawnEggItem> PURPLE_WORM_SPAWN_EGG = ITEMS.register("purple_worm_spawn_egg",
             () -> new DeferredSpawnEggItem(EntityRegistry.PURPLE_WORM, 0x5a2d82, 0x9b59b6, new Item.Properties().stacksTo(64)));

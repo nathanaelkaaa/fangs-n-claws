@@ -77,6 +77,8 @@ import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.raptorzizi.fangs_n_claws.particle.AcidBubbleParticle;
+import net.raptorzizi.fangs_n_claws.particle.AcidJetParticle;
+import net.raptorzizi.fangs_n_claws.particle.AcidSwirlParticle;
 import net.raptorzizi.fangs_n_claws.particle.AcidCloudParticle;
 import net.raptorzizi.fangs_n_claws.particle.AcidSplashParticle;
 
@@ -235,5 +237,7 @@ public class ClientSetup {
                 AcidBubbleParticle.Provider::new);
         event.registerSpriteSet(ParticlesRegistry.ACID_TRAIL.get(),
                 AcidBubbleParticle.TrailProvider::new);
+        event.registerSpriteSet(ParticlesRegistry.ACID_JET.get(), AcidJetParticle.Provider::new);
+        event.registerSpriteSet(ParticlesRegistry.ACID_SWIRL.get(), AcidSwirlParticle.Provider::new);
     }
 }

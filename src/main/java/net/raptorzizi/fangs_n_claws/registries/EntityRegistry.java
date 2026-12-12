@@ -30,7 +30,9 @@ import net.raptorzizi.fangs_n_claws.entity.imp.ImpEntity;
 import net.raptorzizi.fangs_n_claws.entity.ent.BirchEntEntity;
 import net.raptorzizi.fangs_n_claws.entity.ent.EntEntity;
 import net.raptorzizi.fangs_n_claws.entity.golem.GolemEntity;
+import net.raptorzizi.fangs_n_claws.entity.purple_worm.PurpleSeraphEntity;
 import net.raptorzizi.fangs_n_claws.entity.purple_worm.PurpleGrubEntity;
+import net.raptorzizi.fangs_n_claws.entity.purple_worm.PurpleHeraldEntity;
 import net.raptorzizi.fangs_n_claws.entity.purple_worm.PurpleWormEntity;
 import net.raptorzizi.fangs_n_claws.entity.ice_golem.IceGolemEntity;
 import net.raptorzizi.fangs_n_claws.entity.cave_ogre.CaveOgreEntity;
@@ -440,6 +442,21 @@ public class EntityRegistry {
                     .sized(0.9F, 1.2F)
                     .clientTrackingRange(8)
                     .build("purple_grub"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<PurpleHeraldEntity>> PURPLE_HERALD =
+            ENTITIES.register("purple_herald", () -> EntityType.Builder
+                    .<PurpleHeraldEntity>of((type, level) -> new PurpleHeraldEntity(type, level), MobCategory.CREATURE)
+                    .sized(1.92F, 2.9F)
+                    .clientTrackingRange(10)
+                    .build("purple_herald"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<PurpleSeraphEntity>> PURPLE_SERAPH =
+            ENTITIES.register("purple_seraph", () -> EntityType.Builder
+                    .<PurpleSeraphEntity>of((type, level) -> new PurpleSeraphEntity(type, level), MobCategory.CREATURE)
+                    .sized(1.6F, 1.3F)
+                    .eyeHeight(0.75F)
+                    .clientTrackingRange(10)
+                    .build("purple_seraph"));
 
     public static final DeferredHolder<EntityType<?>, EntityType<CarnivorousPlantSproutEntity>> CARNIVOROUS_PLANT_SPROUT =
             ENTITIES.register("carnivorous_plant_sprout", () -> EntityType.Builder

@@ -46,6 +46,12 @@ public class ParticlesRegistry {
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> ACID_TRAIL =
             PARTICLES.register("acid_trail", () -> new SimpleParticleType(false));
 
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> ACID_SWIRL =
+            PARTICLES.register("acid_swirl", () -> new SimpleParticleType(true));
+
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> ACID_JET =
+            PARTICLES.register("acid_jet", () -> new SimpleParticleType(true));
+
     public static void register(IEventBus eventBus) {
         PARTICLES.register(eventBus);
     }

@@ -74,7 +74,9 @@ import java.util.function.Supplier;
 import net.raptorzizi.fangs_n_claws.entity.projectile.AcidSplitModel;
 import net.raptorzizi.fangs_n_claws.entity.projectile.AcidSplitRenderer;
 import net.raptorzizi.fangs_n_claws.entity.purple_worm.PurpleWormArmRenderer;
+import net.raptorzizi.fangs_n_claws.entity.purple_worm.PurpleSeraphRenderer;
 import net.raptorzizi.fangs_n_claws.entity.purple_worm.PurpleGrubRenderer;
+import net.raptorzizi.fangs_n_claws.entity.purple_worm.PurpleHeraldRenderer;
 import net.raptorzizi.fangs_n_claws.entity.purple_worm.PurpleWormRenderer;
 import net.raptorzizi.fangs_n_claws.entity.tomahawk.TomahawkRenderer;
 
@@ -438,6 +440,8 @@ public class FangsClawsModClient {
         event.registerEntityRenderer(EntityRegistry.TOMAHAWK_PROJECTILE.get(),
                 TomahawkRenderer::new);
         event.registerEntityRenderer(EntityRegistry.PURPLE_GRUB.get(), PurpleGrubRenderer::new);
+        event.registerEntityRenderer(EntityRegistry.PURPLE_HERALD.get(), PurpleHeraldRenderer::new);
+        event.registerEntityRenderer(EntityRegistry.PURPLE_SERAPH.get(), PurpleSeraphRenderer::new);
         event.registerEntityRenderer(EntityRegistry.PURPLE_WORM.get(),
                 PurpleWormRenderer::new);
         event.registerEntityRenderer(EntityRegistry.PURPLE_WORM_ARM.get(),

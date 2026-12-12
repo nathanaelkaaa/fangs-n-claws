@@ -453,6 +453,15 @@
       }
     ]
   },
+  "purple_grub.bite": {
+    "subtitle": "subtitles.entity.purple_grub.bite",
+    "sounds": [
+      {
+        "name": "fangs_n_claws:purple_grub/purple_grub_attack_bite",
+        "weight": 1
+      }
+    ]
+  },
   "purple_grub.split": {
     "subtitle": "subtitles.entity.purple_grub.split",
     "sounds": [
@@ -777,6 +786,22 @@
     "sounds": [
       {
         "name": "fangs_n_claws:grappling_claw/grappling_fire"
+      }
+    ]
+  },
+  "purple_seraph.acid_beam": {
+    "subtitle": "subtitles.entity.purple_seraph.acid_beam",
+    "sounds": [
+      {
+        "name": "fangs_n_claws:acid_beam_loop"
+      }
+    ]
+  },
+  "purple_seraph.fly": {
+    "subtitle": "subtitles.entity.purple_seraph.fly",
+    "sounds": [
+      {
+        "name": "fangs_n_claws:purple_seraph/purple_seraph_fly"
       }
     ]
   },

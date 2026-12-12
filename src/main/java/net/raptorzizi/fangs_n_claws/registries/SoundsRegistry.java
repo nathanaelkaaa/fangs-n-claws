@@ -140,6 +140,12 @@ public class SoundsRegistry {
             register("purple_grub.death");
     public static final Supplier<SoundEvent> PURPLE_GRUB_SPLIT =
             register("purple_grub.split");
+    public static final Supplier<SoundEvent> PURPLE_GRUB_BITE =
+            register("purple_grub.bite");
+    public static final Supplier<SoundEvent> PURPLE_SERAPH_FLY =
+            register("purple_seraph.fly");
+    public static final Supplier<SoundEvent> PURPLE_SERAPH_ACID_BEAM =
+            register("purple_seraph.acid_beam");
 
     public static final Supplier<SoundEvent> PURPLE_WORM_HURT =
             register("purple_worm.hurt");

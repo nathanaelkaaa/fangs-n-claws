@@ -23,7 +23,6 @@ import net.minecraft.world.phys.Vec3;
 import net.raptorzizi.fangs_n_claws.util.AcidImmunity;
 import net.raptorzizi.fangs_n_claws.registries.MobEffectsRegistry;
 import net.raptorzizi.fangs_n_claws.entity.purple_worm.AcidCloudEntity;
-import net.raptorzizi.fangs_n_claws.entity.purple_worm.PurpleGrubEntity;
 import net.raptorzizi.fangs_n_claws.entity.tame.TamedRules;
 import net.raptorzizi.fangs_n_claws.registries.EntityRegistry;
 import net.raptorzizi.fangs_n_claws.registries.ParticlesRegistry;
@@ -125,7 +124,7 @@ public class AcidSplitProjectile extends ThrowableProjectile {
     }
 
     private boolean sparesAllies() {
-        return this.getOwner() instanceof PurpleGrubEntity grub && grub.isTamed();
+        return TamedRules.isTamed(this.getOwner());
     }
 
     private boolean isAlly(Entity entity) {
