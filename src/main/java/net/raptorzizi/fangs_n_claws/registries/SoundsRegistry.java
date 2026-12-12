@@ -13,6 +13,8 @@ public class SoundsRegistry {
     private static final DeferredRegister<SoundEvent> SOUNDS =
             DeferredRegister.create(Registries.SOUND_EVENT, FangsClawsMod.MOD_ID);
 
+    public static final Supplier<SoundEvent> CHARGE_STEP =
+            register("generic.charge_step");
     public static final Supplier<SoundEvent> HEAVY_IMPACT =
             register("generic.heavy_impact");
     public static final Supplier<SoundEvent> ROCK_IMPACT =
@@ -140,6 +142,15 @@ public class SoundsRegistry {
             register("purple_grub.death");
     public static final Supplier<SoundEvent> PURPLE_GRUB_SPLIT =
             register("purple_grub.split");
+    public static final Supplier<SoundEvent> MINOTAUR_AMBIENT =
+            register("minotaur.ambient");
+    public static final Supplier<SoundEvent> MINOTAUR_HURT =
+            register("minotaur.hurt");
+    public static final Supplier<SoundEvent> MINOTAUR_DEATH =
+            register("minotaur.death");
+    public static final Supplier<SoundEvent> MINOTAUR_WALL_IMPACT =
+            register("minotaur.wall_impact");
+
     public static final Supplier<SoundEvent> PURPLE_GRUB_BITE =
             register("purple_grub.bite");
     public static final Supplier<SoundEvent> PURPLE_SERAPH_FLY =

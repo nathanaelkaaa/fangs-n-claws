@@ -11,6 +11,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.raptorzizi.fangs_n_claws.registries.MobEffectsRegistry;
+import net.raptorzizi.fangs_n_claws.registries.SoundsRegistry;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -66,6 +67,9 @@ public class PurpleHeraldEntity extends PurpleFamiliarEntity {
     private static final int CHARGE_STUN_TICKS = 60;
     private static final double CHARGE_HIT_INFLATE = 0.4;
     private static final double OBSTACLE_PROBE = 0.6;
+
+    private static final int CHARGE_STEPS_PER_SECOND = 3;
+    private static final float CHARGE_STEP_VOLUME = 1.4F;
     private static final float MAX_BREAKABLE_HARDNESS = 50.0F;
 
     // Synched data
@@ -242,6 +246,15 @@ public class PurpleHeraldEntity extends PurpleFamiliarEntity {
         this.chargeTarget = null;
     }
 
+    private static boolean isStepTick(int chargeTicks) {
+        return chargeTicks * CHARGE_STEPS_PER_SECOND / 20 != (chargeTicks - 1) * CHARGE_STEPS_PER_SECOND / 20;
+    }
+
+    @Override
+    protected void playStepSound(@NotNull BlockPos pos, @NotNull BlockState state) {
+        if (!isCharging()) super.playStepSound(pos, state);
+    }
+
     private void breakObstacles(Vec3 direction) {
         if (!EventHooks.canEntityGrief(this.level(), this)) return;
 
@@ -348,6 +361,9 @@ public class PurpleHeraldEntity extends PurpleFamiliarEntity {
         public void tick() {
             if (chargeTarget == null) return;
             this.chargeTicks++;
+            if (isStepTick(this.chargeTicks)) {
+                playSound(SoundsRegistry.CHARGE_STEP.get(), CHARGE_STEP_VOLUME, 0.9F + random.nextFloat() * 0.2F);
+            }
             this.stuckTicks = horizontalCollision ? this.stuckTicks + 1 : 0;
             tickCharge(chargeTarget, this.chargeTicks);
         }

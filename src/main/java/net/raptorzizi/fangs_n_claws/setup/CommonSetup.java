@@ -57,6 +57,7 @@ import net.raptorzizi.fangs_n_claws.entity.fire_ghost.FireGhostEntity;
 import net.raptorzizi.fangs_n_claws.entity.dart_goblin.DartGoblinEntity;
 import net.raptorzizi.fangs_n_claws.entity.goblin.GoblinEntity;
 import net.raptorzizi.fangs_n_claws.entity.imp.ImpEntity;
+import net.raptorzizi.fangs_n_claws.entity.minotaur.MinotaurEntity;
 import net.raptorzizi.fangs_n_claws.entity.ent.EntEntity;
 import net.raptorzizi.fangs_n_claws.entity.golem.GolemEntity;
 import net.raptorzizi.fangs_n_claws.entity.ogre.OgreEntity;
@@ -419,6 +420,7 @@ public class CommonSetup {
         event.put(EntityRegistry.DART_GOBLIN.get(),     DartGoblinEntity.prepareAttributes().build());
         event.put(EntityRegistry.WEREVILLAGER.get(),    WerevillagerEntity.prepareAttributes().build());
         event.put(EntityRegistry.IMP.get(),             ImpEntity.prepareAttributes().build());
+        event.put(EntityRegistry.MINOTAUR.get(),        MinotaurEntity.prepareAttributes().build());
         event.put(EntityRegistry.HELL_OGRE.get(),       HellOgreEntity.prepareAttributes().build());
         event.put(EntityRegistry.HORSE_BAT.get(),          HorseBatEntity.prepareAttributes().build());
         event.put(EntityRegistry.NIGHTMARE_HORSE.get(),    NightmareHorseEntity.prepareAttributes().build());

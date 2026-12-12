@@ -51,6 +51,7 @@ public class CreativeModeTabs {
                         entries.accept(ItemsRegistry.GOBLIN_SPAWN_EGG.get());
                         entries.accept(ItemsRegistry.DART_GOBLIN_SPAWN_EGG.get());
                         entries.accept(ItemsRegistry.IMP_SPAWN_EGG.get());
+                        entries.accept(ItemsRegistry.MINOTAUR_SPAWN_EGG.get());
                         entries.accept(ItemsRegistry.WEREVILLAGER_SPAWN_EGG.get());
                         entries.accept(ItemsRegistry.SCORPION_SPAWN_EGG.get());
                         entries.accept(ItemsRegistry.DESERT_SCORPION_SPAWN_EGG.get());

@@ -27,6 +27,7 @@ import net.raptorzizi.fangs_n_claws.entity.goblin.GoblinEntity;
 import net.raptorzizi.fangs_n_claws.entity.fire_pitchfork.FirePitchforkEntity;
 import net.raptorzizi.fangs_n_claws.entity.fire_pitchfork.HellFirePitchforkEntity;
 import net.raptorzizi.fangs_n_claws.entity.imp.ImpEntity;
+import net.raptorzizi.fangs_n_claws.entity.minotaur.MinotaurEntity;
 import net.raptorzizi.fangs_n_claws.entity.ent.BirchEntEntity;
 import net.raptorzizi.fangs_n_claws.entity.ent.EntEntity;
 import net.raptorzizi.fangs_n_claws.entity.golem.GolemEntity;
@@ -235,6 +236,12 @@ public class EntityRegistry {
                     .sized(0.5F, 1.2F)
                     .clientTrackingRange(8)
                     .build("imp"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<MinotaurEntity>> MINOTAUR =
+            ENTITIES.register("minotaur", () -> EntityType.Builder.of(MinotaurEntity::new, MobCategory.MONSTER)
+                    .sized(1.9F, 2.9F)
+                    .clientTrackingRange(10)
+                    .build("minotaur"));
 
     public static final DeferredHolder<EntityType<?>, EntityType<GoblinEntity>> GOBLIN =
             ENTITIES.register("goblin", () -> EntityType.Builder.of(GoblinEntity::new, MobCategory.MONSTER)

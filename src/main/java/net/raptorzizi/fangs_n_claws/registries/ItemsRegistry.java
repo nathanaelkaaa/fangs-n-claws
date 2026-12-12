@@ -135,6 +135,9 @@ public class ItemsRegistry {
     public static final Supplier<DeferredSpawnEggItem> GOBLIN_SPAWN_EGG = ITEMS.register("goblin_spawn_egg",
             () -> new DeferredSpawnEggItem(EntityRegistry.GOBLIN, 0x5d8745, 0x554035, new Item.Properties().stacksTo(64)));
 
+    public static final Supplier<DeferredSpawnEggItem> MINOTAUR_SPAWN_EGG = ITEMS.register("minotaur_spawn_egg",
+            () -> new DeferredSpawnEggItem(EntityRegistry.MINOTAUR, 0x5a3a22, 0xd4a017, new Item.Properties().stacksTo(64)));
+
     public static final Supplier<DeferredSpawnEggItem> IMP_SPAWN_EGG = ITEMS.register("imp_spawn_egg",
             () -> new DeferredSpawnEggItem(EntityRegistry.IMP, 0x8b1a1a, 0xff6600, new Item.Properties().stacksTo(64)));
 

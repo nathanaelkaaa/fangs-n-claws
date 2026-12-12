@@ -812,5 +812,78 @@
         "name": "fangs_n_claws:grappling_claw/grappling_retrieve"
       }
     ]
+  },
+  "minotaur.ambient": {
+    "subtitle": "subtitles.entity.minotaur.ambient",
+    "sounds": [
+      {
+        "name": "fangs_n_claws:minotaur/minotaur_idle1",
+        "weight": 1
+      },
+      {
+        "name": "fangs_n_claws:minotaur/minotaur_idle2",
+        "weight": 1
+      },
+      {
+        "name": "fangs_n_claws:minotaur/minotaur_idle3",
+        "weight": 1
+      },
+      {
+        "name": "fangs_n_claws:minotaur/minotaur_idle4",
+        "weight": 1
+      }
+    ]
+  },
+  "minotaur.hurt": {
+    "subtitle": "subtitles.entity.minotaur.hurt",
+    "sounds": [
+      {
+        "name": "fangs_n_claws:minotaur/minotaur_hurt1",
+        "weight": 1
+      },
+      {
+        "name": "fangs_n_claws:minotaur/minotaur_hurt2",
+        "weight": 1
+      },
+      {
+        "name": "fangs_n_claws:minotaur/minotaur_hurt3",
+        "weight": 1
+      }
+    ]
+  },
+  "minotaur.death": {
+    "subtitle": "subtitles.entity.minotaur.death",
+    "sounds": [
+      {
+        "name": "fangs_n_claws:minotaur/minotaur_death",
+        "weight": 1
+      }
+    ]
+  },
+  "minotaur.wall_impact": {
+    "subtitle": "subtitles.entity.minotaur.wall_impact",
+    "sounds": [
+      {
+        "name": "fangs_n_claws:minotaur/minotaur_impact1",
+        "weight": 1
+      },
+      {
+        "name": "fangs_n_claws:minotaur/minotaur_impact2",
+        "weight": 1
+      },
+      {
+        "name": "fangs_n_claws:minotaur/minotaur_impact3",
+        "weight": 1
+      }
+    ]
+  },
+  "generic.charge_step": {
+    "subtitle": "subtitles.entity.generic.charge_step",
+    "sounds": [
+      {
+        "name": "fangs_n_claws:charge_step_loop",
+        "weight": 1
+      }
+    ]
   }
 }
