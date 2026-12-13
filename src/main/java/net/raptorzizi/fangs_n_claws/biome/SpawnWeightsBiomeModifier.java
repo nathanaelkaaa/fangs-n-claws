@@ -93,6 +93,7 @@ public record SpawnWeightsBiomeModifier() implements BiomeModifier {
                     EntityRegistry.ZOMBIE_HORSE_MOB.get(),
                     EntityRegistry.WILD_WOLF.get(),
                     EntityRegistry.HYENA.get(),
+                    EntityRegistry.RAT.get(),
                     EntityRegistry.CARNIVOROUS_PLANT.get(),
                     EntityRegistry.FIRE_SKULL.get(),
                     EntityRegistry.ACID_SKULL.get()
@@ -134,6 +135,8 @@ public record SpawnWeightsBiomeModifier() implements BiomeModifier {
                     add(spawns, MobCategory.MONSTER,  EntityRegistry.ZOMBIE_HORSE_MOB.get(),   ServerConfigs.ZOMBIE_HORSE_WEIGHT.get(),   1, 1);
                 if (CommonConfigs.ALLOW_SPAWN_WEREWOLF.get())
                     add(spawns, MobCategory.MONSTER,  EntityRegistry.WEREWOLF.get(),        ServerConfigs.WEREWOLF_WEIGHT.get(),        1, 1);
+                if (CommonConfigs.ALLOW_SPAWN_RAT.get())
+                    add(spawns, MobCategory.MONSTER,  EntityRegistry.RAT.get(),             ServerConfigs.RAT_WEIGHT.get(),             1, 2);
                 if (CommonConfigs.ALLOW_SPAWN_SCORPION.get() && !biome.is(IS_DESERT) && !biome.is(IS_SNOWY))
                     add(spawns, MobCategory.MONSTER,  EntityRegistry.SCORPION.get(),        ServerConfigs.SCORPION_WEIGHT.get(),        1, 1);
             }

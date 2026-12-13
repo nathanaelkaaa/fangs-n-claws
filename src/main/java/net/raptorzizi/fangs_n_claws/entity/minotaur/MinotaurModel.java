@@ -36,12 +36,9 @@ public class MinotaurModel extends GeoModel<MinotaurEntity> {
         GeoBone head = getAnimationProcessor().getBone("Head");
         if (head == null) return;
 
-        boolean animated = head.hasRotationChanged();
-        float baseX = animated ? head.getRotX() : head.getInitialSnapshot().getRotX();
-        float baseY = animated ? head.getRotY() : head.getInitialSnapshot().getRotY();
-
         EntityModelData entityData = animationState.getData(DataTickets.ENTITY_MODEL_DATA);
-        head.setRotX(baseX + entityData.headPitch() * Mth.DEG_TO_RAD);
-        head.setRotY(baseY + entityData.netHeadYaw() * Mth.DEG_TO_RAD);
+        head.setRotX(head.getRotX() + entityData.headPitch() * Mth.DEG_TO_RAD);
+        head.setRotY(head.getRotY() + entityData.netHeadYaw() * Mth.DEG_TO_RAD);
+        head.resetStateChanges();
     }
 }

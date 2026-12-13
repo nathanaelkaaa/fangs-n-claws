@@ -5,6 +5,7 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
+import net.raptorzizi.fangs_n_claws.effect.RabiesEffect;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.raptorzizi.fangs_n_claws.FangsClawsMod;
 import net.raptorzizi.fangs_n_claws.effect.EternalVampirismEffect;
@@ -56,6 +57,9 @@ public class MobEffectsRegistry {
 
     public static final DeferredHolder<MobEffect, EternalVampirismEffect> ETERNAL_VAMPIRISM =
             MOB_EFFECTS.register("eternal_vampirism", EternalVampirismEffect::new);
+
+    public static final DeferredHolder<MobEffect, RabiesEffect> RABIES =
+            MOB_EFFECTS.register("rabies", RabiesEffect::new);
 
     public static void register(IEventBus eventBus) {
         MOB_EFFECTS.register(eventBus);

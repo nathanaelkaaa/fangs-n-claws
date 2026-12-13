@@ -150,6 +150,12 @@ public class SoundsRegistry {
             register("minotaur.death");
     public static final Supplier<SoundEvent> MINOTAUR_WALL_IMPACT =
             register("minotaur.wall_impact");
+    public static final Supplier<SoundEvent> RAT_AMBIENT =
+            register("rat.ambient");
+    public static final Supplier<SoundEvent> RAT_HURT =
+            register("rat.hurt");
+    public static final Supplier<SoundEvent> RAT_DEATH =
+            register("rat.death");
 
     public static final Supplier<SoundEvent> PURPLE_GRUB_BITE =
             register("purple_grub.bite");

@@ -12,6 +12,8 @@
     "minecraft:cooked_mutton",
     "minecraft:cooked_rabbit",
     "fangs_n_claws:owlbear_meat",
-    "fangs_n_claws:cooked_owlbear_meat"
+    "fangs_n_claws:cooked_owlbear_meat",
+    "fangs_n_claws:raw_rat",
+    "fangs_n_claws:cooked_rat"
   ]
 }

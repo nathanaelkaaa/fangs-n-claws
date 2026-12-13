@@ -11,6 +11,7 @@ import net.neoforged.fml.config.ModConfig;
 import net.minecraft.core.dispenser.ProjectileDispenseBehavior;
 import net.minecraft.world.level.block.DispenserBlock;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.raptorzizi.fangs_n_claws.block.cheese.MilkCauldronBlock;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.raptorzizi.fangs_n_claws.network.OffhandAttackPayload;
@@ -71,6 +72,7 @@ import net.raptorzizi.fangs_n_claws.entity.carnivorous_plant.CarnivorousPlantEnt
 import net.raptorzizi.fangs_n_claws.entity.skull.FireSkullEntity;
 import net.raptorzizi.fangs_n_claws.entity.skull.AcidSkullEntity;
 import net.raptorzizi.fangs_n_claws.entity.hyena.HyenaEntity;
+import net.raptorzizi.fangs_n_claws.entity.rat.RatEntity;
 import net.raptorzizi.fangs_n_claws.entity.wild_wolf.BabyWildWolfEntity;
 import net.raptorzizi.fangs_n_claws.entity.wild_wolf.WildWolfEntity;
 import net.raptorzizi.fangs_n_claws.entity.scorpion.DesertScorpionEntity;
@@ -202,6 +204,7 @@ public class FangsClawsMod {
                 DispenserBlock.registerBehavior(axe, tomahawkBehavior);
             }
             FluidRegistry.registerInteractions();
+            MilkCauldronBlock.registerInteractions();
         });
     }
 
@@ -463,6 +466,7 @@ public class FangsClawsMod {
             else if (event.getEntity() instanceof FireSkullEntity  && !rules.getBoolean(GameRuleRegistry.ALLOW_SPAWN_FIRE_SKULL))   cancel = true;
             else if (event.getEntity() instanceof AcidSkullEntity  && !rules.getBoolean(GameRuleRegistry.ALLOW_SPAWN_ACID_SKULL))   cancel = true;
             else if (event.getEntity() instanceof HyenaEntity      && !rules.getBoolean(GameRuleRegistry.ALLOW_SPAWN_HYENA))       cancel = true;
+            else if (event.getEntity() instanceof RatEntity        && !rules.getBoolean(GameRuleRegistry.ALLOW_SPAWN_RAT))         cancel = true;
             else if (event.getEntity() instanceof WildWolfEntity   && !rules.getBoolean(GameRuleRegistry.ALLOW_SPAWN_WILD_WOLF))    cancel = true;
             else if (event.getEntity() instanceof SkeletonHorseMob && !rules.getBoolean(GameRuleRegistry.ALLOW_NATURAL_SPAWN_SKELETON_HORSE)) cancel = true;
             else if (event.getEntity() instanceof ZombieHorseMob   && !rules.getBoolean(GameRuleRegistry.ALLOW_NATURAL_SPAWN_ZOMBIE_HORSE))   cancel = true;

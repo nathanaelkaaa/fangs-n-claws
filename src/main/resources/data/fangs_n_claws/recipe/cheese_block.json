@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "food",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "fangs_n_claws:cheese"
+    }
+  },
+  "result": {
+    "id": "fangs_n_claws:cheese_block",
+    "count": 1
+  }
+}

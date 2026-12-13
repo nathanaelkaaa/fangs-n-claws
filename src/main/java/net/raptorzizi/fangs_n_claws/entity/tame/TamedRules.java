@@ -8,6 +8,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.OwnableEntity;
 import net.raptorzizi.fangs_n_claws.FangsClawsMod;
+import net.raptorzizi.fangs_n_claws.registries.MobEffectsRegistry;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.UUID;
@@ -27,6 +28,7 @@ public final class TamedRules {
 
     public static boolean isFriendlyFire(@Nullable Entity attacker, @Nullable Entity victim) {
         if (attacker == null || victim == null || attacker == victim) return false;
+        if (attacker instanceof LivingEntity living && living.hasEffect(MobEffectsRegistry.RABIES)) return false;
 
         UUID owner = ownerOf(attacker);
         if (owner == null) return false;

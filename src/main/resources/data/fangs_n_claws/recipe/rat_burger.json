@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PB ",
+    "SRS",
+    " B "
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:pumpkin_seeds"
+    },
+    "B": {
+      "item": "minecraft:bread"
+    },
+    "S": {
+      "item": "minecraft:wheat_seeds"
+    },
+    "R": {
+      "item": "fangs_n_claws:cooked_rat"
+    }
+  },
+  "result": {
+    "id": "fangs_n_claws:rat_burger",
+    "count": 1
+  }
+}

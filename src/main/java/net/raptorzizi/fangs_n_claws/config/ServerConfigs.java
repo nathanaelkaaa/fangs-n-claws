@@ -32,6 +32,7 @@ public class ServerConfigs {
     public static final ModConfigSpec.IntValue NIGHTMARE_HORSE_WEIGHT;
     public static final ModConfigSpec.IntValue WILD_WOLF_WEIGHT;
     public static final ModConfigSpec.IntValue HYENA_WEIGHT;
+    public static final ModConfigSpec.IntValue RAT_WEIGHT;
     public static final ModConfigSpec.IntValue CARNIVOROUS_PLANT_WEIGHT;
     public static final ModConfigSpec.IntValue FIRE_SKULL_WEIGHT;
     public static final ModConfigSpec.IntValue FIRE_SKULL_NETHER_WEIGHT;
@@ -126,6 +127,9 @@ public class ServerConfigs {
         HYENA_WEIGHT             = BUILDER.comment("Hyena (desert, savanna, badlands, surface only) — default: 20")
                                         .translation("fangs_n_claws.configuration.spawn_weights.hyena")
                                         .defineInRange("hyena",             20, 0, 500);
+        RAT_WEIGHT               = BUILDER.comment("Rat (overworld, dark places without skylight) — default: 10")
+                                        .translation("fangs_n_claws.configuration.spawn_weights.rat")
+                                        .defineInRange("rat",               10, 0, 500);
         CARNIVOROUS_PLANT_WEIGHT = BUILDER.comment("Carnivorous Plant (jungle) — default: 20")
                                         .translation("fangs_n_claws.configuration.spawn_weights.carnivorous_plant")
                                         .defineInRange("carnivorous_plant", 20, 0, 500);

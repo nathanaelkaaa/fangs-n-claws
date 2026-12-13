@@ -885,5 +885,56 @@
         "weight": 1
       }
     ]
+  },
+  "rat.ambient": {
+    "subtitle": "subtitles.entity.rat.ambient",
+    "sounds": [
+      {
+        "name": "fangs_n_claws:rat/rat_idle1",
+        "weight": 1
+      },
+      {
+        "name": "fangs_n_claws:rat/rat_idle2",
+        "weight": 1
+      },
+      {
+        "name": "fangs_n_claws:rat/rat_idle3",
+        "weight": 1
+      },
+      {
+        "name": "fangs_n_claws:rat/rat_idle4",
+        "weight": 1
+      },
+      {
+        "name": "fangs_n_claws:rat/rat_idle5",
+        "weight": 1
+      }
+    ]
+  },
+  "rat.hurt": {
+    "subtitle": "subtitles.entity.rat.hurt",
+    "sounds": [
+      {
+        "name": "fangs_n_claws:rat/rat_hurt1",
+        "weight": 1
+      },
+      {
+        "name": "fangs_n_claws:rat/rat_hurt2",
+        "weight": 1
+      }
+    ]
+  },
+  "rat.death": {
+    "subtitle": "subtitles.entity.rat.death",
+    "sounds": [
+      {
+        "name": "fangs_n_claws:rat/rat_death1",
+        "weight": 1
+      },
+      {
+        "name": "fangs_n_claws:rat/rat_death2",
+        "weight": 1
+      }
+    ]
   }
 }

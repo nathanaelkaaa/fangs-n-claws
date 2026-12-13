@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_cauldron_full",
+  "textures": {
+    "content": "fangs_n_claws:block/cheese_block"
+  }
+}

@@ -16,6 +16,9 @@ public class ParticlesRegistry {
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> BLOOD_PARTICLE =
             PARTICLES.register("blood", () -> new SimpleParticleType(false));
 
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> RABIES_SKULL =
+            PARTICLES.register("rabies_skull", () -> new SimpleParticleType(false));
+
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> BLOOD_GROUND =
             PARTICLES.register("blood_ground", () -> new SimpleParticleType(false));
 

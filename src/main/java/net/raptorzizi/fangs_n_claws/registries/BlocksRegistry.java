@@ -20,6 +20,9 @@ import net.raptorzizi.fangs_n_claws.block.PointedVermiciteBlock;
 import net.raptorzizi.fangs_n_claws.block.PurpleWormEggBlock;
 import net.raptorzizi.fangs_n_claws.block.PurpleWormSpawnerBlock;
 import net.raptorzizi.fangs_n_claws.block.VileLanternBlock;
+import net.raptorzizi.fangs_n_claws.block.cheese.CheeseBlock;
+import net.raptorzizi.fangs_n_claws.block.cheese.CheeseCauldronBlock;
+import net.raptorzizi.fangs_n_claws.block.cheese.MilkCauldronBlock;
 import net.raptorzizi.fangs_n_claws.block.coffin.CoffinBlock;
 import net.raptorzizi.fangs_n_claws.block.eye_receptacle.EyeReceptacleBlock;
 
@@ -39,6 +42,16 @@ public class BlocksRegistry {
 
     public static final DeferredHolder<Block, GhostBlock> GHOST_BLOCK =
             BLOCKS.register("ghost_block", GhostBlock::new);
+
+    // Cheese
+    public static final DeferredHolder<Block, CheeseBlock> CHEESE_BLOCK =
+            BLOCKS.register("cheese_block", CheeseBlock::new);
+
+    public static final DeferredHolder<Block, MilkCauldronBlock> MILK_CAULDRON =
+            BLOCKS.register("milk_cauldron", MilkCauldronBlock::new);
+
+    public static final DeferredHolder<Block, CheeseCauldronBlock> CHEESE_CAULDRON =
+            BLOCKS.register("cheese_cauldron", CheeseCauldronBlock::new);
 
     public static final DeferredHolder<Block, BearTrapBlock> BEAR_TRAP =
             BLOCKS.register("beartrap", BearTrapBlock::new);

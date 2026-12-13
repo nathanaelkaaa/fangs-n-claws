@@ -37,6 +37,8 @@ import net.raptorzizi.fangs_n_claws.item.armor.ScorpionArmorItem;
 import java.util.List;
 import java.util.function.Supplier;
 import net.minecraft.ChatFormatting;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
 
 public class ItemsRegistry {
@@ -104,6 +106,9 @@ public class ItemsRegistry {
 
     public static final Supplier<DeferredSpawnEggItem> WILD_WOLF_SPAWN_EGG = ITEMS.register("wild_wolf_spawn_egg",
             () -> new DeferredSpawnEggItem(EntityRegistry.WILD_WOLF, 0x848589, 0x535251, new Item.Properties().stacksTo(64)));
+
+    public static final Supplier<DeferredSpawnEggItem> RAT_SPAWN_EGG = ITEMS.register("rat_spawn_egg",
+            () -> new DeferredSpawnEggItem(EntityRegistry.RAT, 0x6E6A66, 0xE8A3A8, new Item.Properties().stacksTo(64)));
 
     public static final Supplier<DeferredSpawnEggItem> HYENA_SPAWN_EGG = ITEMS.register("hyena_spawn_egg",
             () -> new DeferredSpawnEggItem(EntityRegistry.HYENA, 0xB49A6E, 0x4C4034, new Item.Properties().stacksTo(64)));
@@ -184,6 +189,30 @@ public class ItemsRegistry {
             () -> new Item(new Item.Properties().food(
                     new FoodProperties.Builder()
                             .nutrition(4).saturationModifier(0.4f).build())));
+
+    public static final Supplier<Item> CHEESE = ITEMS.register("cheese",
+            () -> new Item(new Item.Properties().food(
+                    new FoodProperties.Builder()
+                            .nutrition(4).saturationModifier(0.6f).build())));
+
+    public static final Supplier<BlockItem> CHEESE_BLOCK = ITEMS.register("cheese_block",
+            () -> new BlockItem(BlocksRegistry.CHEESE_BLOCK.get(), new Item.Properties()));
+
+    public static final Supplier<Item> RAW_RAT = ITEMS.register("raw_rat",
+            () -> new Item(new Item.Properties().food(
+                    new FoodProperties.Builder()
+                            .nutrition(2).saturationModifier(0.3f)
+                            .effect(() -> new MobEffectInstance(MobEffects.HUNGER, 600, 0), 0.3F).build())));
+
+    public static final Supplier<Item> COOKED_RAT = ITEMS.register("cooked_rat",
+            () -> new Item(new Item.Properties().food(
+                    new FoodProperties.Builder()
+                            .nutrition(5).saturationModifier(0.6f).build())));
+
+    public static final Supplier<Item> RAT_BURGER = ITEMS.register("rat_burger",
+            () -> new Item(new Item.Properties().food(
+                    new FoodProperties.Builder()
+                            .nutrition(8).saturationModifier(0.8f).build())));
 
     public static final Supplier<Item> COOKED_OWLBEAR_MEAT = ITEMS.register("cooked_owlbear_meat",
             () -> new Item(new Item.Properties().food(

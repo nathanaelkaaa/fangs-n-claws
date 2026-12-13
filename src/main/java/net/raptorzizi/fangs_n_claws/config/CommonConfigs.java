@@ -38,6 +38,7 @@ public class CommonConfigs {
     public static final ModConfigSpec.BooleanValue ALLOW_SPAWN_NIGHTMARE_HORSE;
     public static final ModConfigSpec.BooleanValue ALLOW_SPAWN_WILD_WOLF;
     public static final ModConfigSpec.BooleanValue ALLOW_SPAWN_HYENA;
+    public static final ModConfigSpec.BooleanValue ALLOW_SPAWN_RAT;
     public static final ModConfigSpec.BooleanValue ALLOW_SPAWN_CARNIVOROUS_PLANT;
     public static final ModConfigSpec.BooleanValue ALLOW_SPAWN_FIRE_SKULL;
     public static final ModConfigSpec.BooleanValue ALLOW_SPAWN_ACID_SKULL;
@@ -171,6 +172,11 @@ public class CommonConfigs {
                 .comment("Allow Hyenas to spawn naturally (desert, savanna, badlands)")
                 .translation("fangs_n_claws.configuration.spawn_toggles.hyena")
                 .define("allow_hyena", true);
+
+        ALLOW_SPAWN_RAT = BUILDER
+                .comment("Allow Rats to spawn naturally (overworld, dark places without skylight)")
+                .translation("fangs_n_claws.configuration.spawn_toggles.rat")
+                .define("allow_rat", true);
 
         ALLOW_SPAWN_CARNIVOROUS_PLANT = BUILDER
                 .comment("Allow Carnivorous Plants to spawn naturally (jungle)")
