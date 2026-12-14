@@ -1,0 +1,68 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.5,
+  "downfall": 0.5,
+  "effects": {
+    "fog_color": 3809101,
+    "sky_color": 0,
+    "water_color": 6058042,
+    "water_fog_color": 2570768,
+    "mood_sound": {
+      "block_search_extent": 8,
+      "offset": 2.0,
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000
+    },
+    "music": {
+      "max_delay": 24000,
+      "min_delay": 6000,
+      "replace_current_music": true,
+      "sound": "minecraft:music.end"
+    }
+  },
+  "carvers": {
+    "air": [
+      "fangs_n_claws:end_cave",
+      "fangs_n_claws:end_cave_extra"
+    ]
+  },
+  "features": [
+    [],
+    [
+      "fangs_n_claws:lake_acid_end"
+    ],
+    [
+      "fangs_n_claws:large_vermicite"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+      "fangs_n_claws:vermicite_cluster",
+      "fangs_n_claws:pointed_vermicite",
+      "fangs_n_claws:ore_jade"
+    ],
+    [],
+    [],
+    []
+  ],
+  "spawn_costs": {},
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [
+      {
+        "type": "minecraft:enderman",
+        "maxCount": 4,
+        "minCount": 4,
+        "weight": 10
+      }
+    ],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  }
+}

@@ -1,5 +1,10 @@
 package net.raptorzizi.fangs_n_claws.entity.purple_worm;
 
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.raptorzizi.fangs_n_claws.registries.BlocksRegistry;
+import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -1250,6 +1255,27 @@ public class PurpleWormEntity extends Monster implements GeoEntity {
         super.die(cause);
         cancelTurn();
         this.triggerAnim("events_controller", "death");
+        if (this.level() instanceof ServerLevel serverLevel) layEgg(serverLevel);
+    }
+
+    // Egg : nearest air block resting on solid ground, never in acid
+    private static final int EGG_SEARCH_HORIZONTAL = 16;
+    private static final int EGG_SEARCH_VERTICAL = 12;
+
+    private void layEgg(ServerLevel level) {
+        BlockState egg = BlocksRegistry.PURPLE_WORM_EGG.get().defaultBlockState();
+        Optional<BlockPos> spot = BlockPos.findClosestMatch(this.blockPosition(),
+                EGG_SEARCH_HORIZONTAL, EGG_SEARCH_VERTICAL, pos -> {
+                    BlockPos below = pos.below();
+                    return level.getBlockState(pos).isAir()
+                            && level.getBlockState(below).isFaceSturdy(level, below, Direction.UP);
+                });
+        if (spot.isPresent()) {
+            level.setBlock(spot.get(), egg, Block.UPDATE_ALL);
+        } else {
+            // No room at all : drop it instead
+            this.spawnAtLocation(BlocksRegistry.PURPLE_WORM_EGG.get());
+        }
     }
 
     // Sons

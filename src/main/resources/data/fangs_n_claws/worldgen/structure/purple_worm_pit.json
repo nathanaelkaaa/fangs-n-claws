@@ -8,7 +8,7 @@
   "size": 1,
   "max_distance_from_center": 48,
   "start_height": {
-    "absolute": -57
+    "absolute": 14
   },
   "use_expansion_hack": false
 }

@@ -66,11 +66,13 @@ public class VermiciteClusterFeature extends Feature<DripstoneClusterConfigurati
         if (ceiling.isEmpty() && scannedFloor.isEmpty()) return;
 
         Column column;
+        boolean pool = false;
         if (random.nextFloat() < wetness && scannedFloor.isPresent()
                 && this.canPlacePool(level, pos.atY(scannedFloor.getAsInt()))) {
             int floorY = scannedFloor.getAsInt();
             column = scan.get().withFloor(OptionalInt.of(floorY - 1));
             level.setBlock(pos.atY(floorY), BlocksRegistry.ACID.get().defaultBlockState(), 2);
+            pool = true;
         } else {
             column = scan.get();
         }
@@ -90,7 +92,7 @@ public class VermiciteClusterFeature extends Feature<DripstoneClusterConfigurati
         }
 
         int stalagmite;
-        if (floor.isPresent() && random.nextDouble() < chance && !this.isLava(level, pos.atY(floor.getAsInt()))) {
+        if (!pool && floor.isPresent() && random.nextDouble() < chance && !this.isLava(level, pos.atY(floor.getAsInt()))) {
             int thickness = config.dripstoneBlockLayerThickness.sample(random);
             this.replaceBlocksWithVermicite(level, pos.atY(floor.getAsInt()), thickness, Direction.DOWN);
             stalagmite = ceiling.isPresent()
@@ -162,7 +164,7 @@ public class VermiciteClusterFeature extends Feature<DripstoneClusterConfigurati
 
     private boolean canBeAdjacentToPool(LevelAccessor level, BlockPos pos) {
         BlockState state = level.getBlockState(pos);
-        return state.is(BlockTags.BASE_STONE_OVERWORLD)
+        return state.is(VermiciteUtils.BASE_STONE)
                 || state.is(BlocksRegistry.VERMICITE.get())
                 || state.is(BlocksRegistry.ACID.get());
     }

@@ -11,6 +11,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.entity.PartEntity;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import net.raptorzizi.fangs_n_claws.FangsClawsMod;
@@ -67,7 +68,7 @@ public final class DaggerOffhandAttack {
         int ticker = last == null || player.tickCount < last ? FULLY_CHARGED : player.tickCount - last;
         if (targetId < 0) return;
 
-        Entity target = player.level().getEntity(targetId);
+        Entity target = player.serverLevel().getEntityOrPart(targetId);
         if (target == null || target == player || !target.isAlive() || !target.isAttackable()
                 || !player.canInteractWithEntity(target, REACH_BUFFER)) return;
 
@@ -94,7 +95,8 @@ public final class DaggerOffhandAttack {
     }
 
     private static void clearHurtCooldown(Entity target) {
-        if (target instanceof LivingEntity living) living.invulnerableTime = 0;
+        Entity hurt = target instanceof PartEntity<?> part ? part.getParent() : target;
+        if (hurt instanceof LivingEntity living) living.invulnerableTime = 0;
     }
 
     private static void swapModifiers(Player player, ItemStack removed, ItemStack added) {

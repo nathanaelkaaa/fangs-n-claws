@@ -51,7 +51,7 @@ public class PurpleWormEggBlock extends BaseEntityBlock {
     public PurpleWormEggBlock() {
         super(BlockBehaviour.Properties.of()
                 .strength(0.5F)
-                .sound(SoundType.SLIME_BLOCK)
+                .sound(SoundType.METAL)
                 .noOcclusion());
         this.registerDefaultState(this.stateDefinition.any().setValue(HATCH, 0));
     }

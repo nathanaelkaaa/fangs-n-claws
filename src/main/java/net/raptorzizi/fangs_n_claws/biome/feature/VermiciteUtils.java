@@ -2,7 +2,10 @@ package net.raptorzizi.fangs_n_claws.biome.feature;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.tags.BlockTags;
+import net.raptorzizi.fangs_n_claws.FangsClawsMod;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.tags.TagKey;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.WorldGenLevel;
@@ -15,6 +18,12 @@ import net.raptorzizi.fangs_n_claws.registries.BlocksRegistry;
 import java.util.function.Consumer;
 
 public final class VermiciteUtils {
+
+    public static final TagKey<Block> REPLACEABLE =
+            TagKey.create(Registries.BLOCK, FangsClawsMod.id("vermicite_replaceable"));
+    public static final TagKey<Block> BASE_STONE =
+            TagKey.create(Registries.BLOCK, FangsClawsMod.id("vermicite_base_stone"));
+
 
     private static final double HEIGHT_CONSTANT = 0.384;
     private static final float CIRCLE_SAMPLES = 6.0F;
@@ -82,6 +91,18 @@ public final class VermiciteUtils {
                                      int height, boolean mergeTip) {
         if (!isVermiciteBase(level.getBlockState(pos.relative(direction.getOpposite())))) return;
 
+        int room = 0;
+        BlockPos.MutableBlockPos probe = pos.mutable();
+        while (room < height && !touchesAcid(level, probe)) {
+            room++;
+            probe.move(direction);
+        }
+        if (room < height) {
+            height = room;
+            mergeTip = false;
+        }
+        if (height <= 0) return;
+
         BlockPos.MutableBlockPos cursor = pos.mutable();
         buildBaseToTipColumn(direction, height, mergeTip, state -> {
             if (state.is(BlocksRegistry.POINTED_VERMICITE.get())) {
@@ -92,8 +113,20 @@ public final class VermiciteUtils {
         });
     }
 
+    private static boolean touchesAcid(LevelAccessor level, BlockPos pos) {
+        if (isAcid(level, pos)) return true;
+        for (Direction side : Direction.Plane.HORIZONTAL) {
+            if (isAcid(level, pos.relative(side))) return true;
+        }
+        return false;
+    }
+
+    private static boolean isAcid(LevelAccessor level, BlockPos pos) {
+        return level.getBlockState(pos).is(BlocksRegistry.ACID.get());
+    }
+
     static boolean placeVermiciteBlockIfPossible(LevelAccessor level, BlockPos pos) {
-        if (level.getBlockState(pos).is(BlockTags.DRIPSTONE_REPLACEABLE)) {
+        if (level.getBlockState(pos).is(REPLACEABLE)) {
             level.setBlock(pos, BlocksRegistry.VERMICITE.get().defaultBlockState(), 2);
             return true;
         }
@@ -112,7 +145,7 @@ public final class VermiciteUtils {
     }
 
     public static boolean isVermiciteBase(BlockState state) {
-        return state.is(BlocksRegistry.VERMICITE.get()) || state.is(BlockTags.DRIPSTONE_REPLACEABLE);
+        return state.is(BlocksRegistry.VERMICITE.get()) || state.is(REPLACEABLE);
     }
 
     public static boolean isEmptyOrWater(BlockState state) {

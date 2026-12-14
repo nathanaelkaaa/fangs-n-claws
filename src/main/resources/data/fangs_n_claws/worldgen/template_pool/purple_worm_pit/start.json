@@ -5,7 +5,7 @@
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "fangs_n_claws:purple_worm_pit/purple_worm_pit",
-        "processors": "fangs_n_claws:purple_worm_pit_jade",
+        "processors": "fangs_n_claws:purple_worm_pit",
         "projection": "rigid"
       },
       "weight": 1

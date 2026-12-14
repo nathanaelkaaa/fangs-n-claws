@@ -8,9 +8,7 @@
     "JigsawPlacerMixin",
     "FeatureMixin",
     "LeavesBlockMixin",
-    "MultiNoiseBiomeSourceMixin",
-    "OverworldBiomeBuilderMixin",
-    "VanillaRegistriesMixin",
+    "TheEndBiomeSourceMixin",
     "CrossbowItemMixin",
     "LivingEntityAccessor"
   ],

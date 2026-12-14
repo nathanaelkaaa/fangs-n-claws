@@ -27,7 +27,7 @@ public class PurpleWormPitMapItem extends Item {
             TagKey.create(Registries.STRUCTURE, FangsClawsMod.id("purple_worm_pit"));
 
     // Search
-    private static final int SEARCH_RADIUS_CHUNKS = 150;
+    private static final int SEARCH_RADIUS_CHUNKS = 200;
     private static final boolean SKIP_EXISTING_CHUNKS = true;
 
     // Map
@@ -66,8 +66,11 @@ public class PurpleWormPitMapItem extends Item {
         return InteractionResultHolder.sidedSuccess(stack, false);
     }
 
+    /** Carte de l'End vers le Pit le plus proche, quelle que soit la dimension du joueur. */
     @Nullable
-    public static ItemStack create(ServerLevel level, BlockPos origin) {
+    public static ItemStack create(ServerLevel from, BlockPos origin) {
+        ServerLevel level = from.getServer().getLevel(Level.END);
+        if (level == null) return null;
         BlockPos pit = level.findNearestMapStructure(
                 PURPLE_WORM_PIT, origin, SEARCH_RADIUS_CHUNKS, SKIP_EXISTING_CHUNKS);
         if (pit == null) return null;

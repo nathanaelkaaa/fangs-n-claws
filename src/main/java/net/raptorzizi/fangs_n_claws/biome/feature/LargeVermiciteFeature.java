@@ -142,7 +142,7 @@ public class LargeVermiciteFeature extends Feature<LargeDripstoneConfiguration> 
                         if (VermiciteUtils.isEmptyOrWaterOrLava(level, pos)) {
                             started = true;
                             level.setBlock(pos, BlocksRegistry.VERMICITE.get().defaultBlockState(), 2);
-                        } else if (started && level.getBlockState(pos).is(BlockTags.BASE_STONE_OVERWORLD)) {
+                        } else if (started && level.getBlockState(pos).is(VermiciteUtils.BASE_STONE)) {
                             break;
                         }
 

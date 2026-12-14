@@ -15,6 +15,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TieredItem;
 import net.minecraft.world.item.UseAnim;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.level.ClipContext;
@@ -35,6 +36,7 @@ import net.neoforged.neoforge.client.event.RegisterItemDecorationsEvent;
 import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
 import net.neoforged.neoforge.client.event.RenderHandEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.entity.PartEntity;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.raptorzizi.fangs_n_claws.FangsClawsMod;
 import net.raptorzizi.fangs_n_claws.network.OffhandAttackPayload;
@@ -116,11 +118,13 @@ public final class DaggerOffhandClient {
         if (blockHit.getType() != HitResult.Type.MISS) end = blockHit.getLocation();
         AABB area = player.getBoundingBox().expandTowards(reach).inflate(1.0);
         EntityHitResult entityHit = ProjectileUtil.getEntityHitResult(player, eye, end, area,
-                entity -> entity instanceof LivingEntity && entity.isAlive() && entity.isPickable() && !entity.isSpectator(),
+                entity -> (entity instanceof LivingEntity || entity instanceof PartEntity<?> part && part.getParent() instanceof LivingEntity)
+                        && entity.isAlive() && entity.isPickable() && !entity.isSpectator(),
                 eye.distanceToSqr(end));
         if (entityHit == null) return false;
         player.swing(dagger == player.getMainHandItem() ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND);
-        PacketDistributor.sendToServer(new ShadowStepPayload(entityHit.getEntity().getId()));
+        Entity target = entityHit.getEntity() instanceof PartEntity<?> part ? part.getParent() : entityHit.getEntity();
+        PacketDistributor.sendToServer(new ShadowStepPayload(target.getId()));
         return true;
     }
 
