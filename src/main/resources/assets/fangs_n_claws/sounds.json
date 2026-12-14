@@ -936,5 +936,70 @@
         "weight": 1
       }
     ]
+  },
+  "watcher.ambient": {
+    "subtitle": "subtitles.entity.watcher.ambient",
+    "sounds": [
+      {
+        "name": "fangs_n_claws:watcher/watcher_idle1",
+        "weight": 1
+      },
+      {
+        "name": "fangs_n_claws:watcher/watcher_idle2",
+        "weight": 1
+      },
+      {
+        "name": "fangs_n_claws:watcher/watcher_idle3",
+        "weight": 1
+      },
+      {
+        "name": "fangs_n_claws:watcher/watcher_idle4",
+        "weight": 1
+      }
+    ]
+  },
+  "watcher.hurt": {
+    "subtitle": "subtitles.entity.watcher.hurt",
+    "sounds": [
+      {
+        "name": "fangs_n_claws:watcher/watcher_hurt1",
+        "weight": 1
+      },
+      {
+        "name": "fangs_n_claws:watcher/watcher_hurt2",
+        "weight": 1
+      },
+      {
+        "name": "fangs_n_claws:watcher/watcher_hurt3",
+        "weight": 1
+      }
+    ]
+  },
+  "watcher.death": {
+    "subtitle": "subtitles.entity.watcher.death",
+    "sounds": [
+      {
+        "name": "fangs_n_claws:watcher/watcher_death",
+        "weight": 1
+      }
+    ]
+  },
+  "watcher.stare": {
+    "subtitle": "subtitles.entity.watcher.stare",
+    "sounds": [
+      {
+        "name": "fangs_n_claws:watcher/watcher_eye_star",
+        "weight": 1
+      }
+    ]
+  },
+  "watcher.link": {
+    "subtitle": "subtitles.entity.watcher.link",
+    "sounds": [
+      {
+        "name": "fangs_n_claws:watcher/watcher_link",
+        "weight": 1
+      }
+    ]
   }
 }

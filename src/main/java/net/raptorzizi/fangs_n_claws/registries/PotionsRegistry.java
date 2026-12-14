@@ -45,6 +45,15 @@ public class PotionsRegistry {
             POTIONS.register("acid",
                     () -> new Potion(new MobEffectInstance(MobEffectsRegistry.ACID, 600, 0)));
 
+    public static final DeferredHolder<Potion, Potion> UNSEEN =
+            POTIONS.register("unseen",
+                    () -> new Potion(new MobEffectInstance(MobEffectsRegistry.UNSEEN, 3600, 0)));
+
+    public static final DeferredHolder<Potion, Potion> LONG_UNSEEN =
+            POTIONS.register("long_unseen",
+                    () -> new Potion("unseen",
+                            new MobEffectInstance(MobEffectsRegistry.UNSEEN, 9600, 0)));
+
     public static void register(IEventBus eventBus) {
         POTIONS.register(eventBus);
     }

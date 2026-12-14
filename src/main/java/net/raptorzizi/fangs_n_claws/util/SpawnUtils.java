@@ -10,6 +10,7 @@ import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.dimension.end.EndDragonFight;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.FluidTags;
@@ -29,6 +30,7 @@ import net.raptorzizi.fangs_n_claws.entity.nightmare_horse.NightmareHorseEntity;
 import net.raptorzizi.fangs_n_claws.entity.carnivorous_plant.CarnivorousPlantEntity;
 import net.raptorzizi.fangs_n_claws.entity.wild_wolf.WildWolfEntity;
 import net.raptorzizi.fangs_n_claws.entity.rat.RatEntity;
+import net.raptorzizi.fangs_n_claws.entity.watcher.WatcherEntity;
 import net.raptorzizi.fangs_n_claws.entity.imp.ImpEntity;
 import net.raptorzizi.fangs_n_claws.entity.ogre.OgreEntity;
 import net.raptorzizi.fangs_n_claws.entity.owlbear.OwlbearEntity;
@@ -185,6 +187,21 @@ public class SpawnUtils {
             ServerLevelAccessor level, MobSpawnType spawnType, BlockPos pos, RandomSource random) {
         if (level.getBrightness(LightLayer.SKY, pos) > 0) return false;
         return Monster.isDarkEnoughToSpawn(level, pos, random) && Mob.checkMobSpawnRules(type, level, spawnType, pos, random);
+    }
+
+    // Watcher
+    private static final int WATCHER_SPAWN_CHANCE = 10;
+    private static final double WATCHER_SPACING = 96.0;
+
+    public static boolean checkWatcherSpawnRules(EntityType<? extends WatcherEntity> type,
+            ServerLevelAccessor level, MobSpawnType spawnType, BlockPos pos, RandomSource random) {
+        if (!Monster.checkMonsterSpawnRules(type, level, spawnType, pos, random)) return false;
+        if (spawnType != MobSpawnType.NATURAL && spawnType != MobSpawnType.CHUNK_GENERATION) return true;
+
+        EndDragonFight fight = level.getLevel().getDragonFight();
+        if (fight != null && !fight.hasPreviouslyKilledDragon()) return false;
+        if (random.nextInt(WATCHER_SPAWN_CHANCE) != 0) return false;
+        return level.getEntitiesOfClass(WatcherEntity.class, new AABB(pos).inflate(WATCHER_SPACING)).isEmpty();
     }
 
     public static boolean checkWildWolfSpawnRules(EntityType<? extends WildWolfEntity> type,

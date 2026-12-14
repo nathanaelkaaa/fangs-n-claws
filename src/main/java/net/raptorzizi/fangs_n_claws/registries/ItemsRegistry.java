@@ -107,6 +107,9 @@ public class ItemsRegistry {
     public static final Supplier<DeferredSpawnEggItem> WILD_WOLF_SPAWN_EGG = ITEMS.register("wild_wolf_spawn_egg",
             () -> new DeferredSpawnEggItem(EntityRegistry.WILD_WOLF, 0x848589, 0x535251, new Item.Properties().stacksTo(64)));
 
+    public static final Supplier<DeferredSpawnEggItem> WATCHER_SPAWN_EGG = ITEMS.register("watcher_spawn_egg",
+            () -> new DeferredSpawnEggItem(EntityRegistry.WATCHER, 0x366D67, 0xB5E45A, new Item.Properties().stacksTo(64)));
+
     public static final Supplier<DeferredSpawnEggItem> RAT_SPAWN_EGG = ITEMS.register("rat_spawn_egg",
             () -> new DeferredSpawnEggItem(EntityRegistry.RAT, 0x6E6A66, 0xE8A3A8, new Item.Properties().stacksTo(64)));
 
@@ -247,6 +250,9 @@ public class ItemsRegistry {
             () -> new CoffinItem(BlocksRegistry.COFFIN.get(), new Item.Properties().stacksTo(1)));
 
     public static final Supplier<BloodCovenantItem> BLOOD_COVENANT = ITEMS.register("blood_covenant", BloodCovenantItem::new);
+
+    public static final Supplier<Item> ENDER_TEAR = ITEMS.register("ender_tear",
+            () -> new Item(new Item.Properties()));
 
     public static final Supplier<Item> SPECTRAL_ESSENCE = ITEMS.register("spectral_essence",
             () -> new Item(new Item.Properties().stacksTo(64)));

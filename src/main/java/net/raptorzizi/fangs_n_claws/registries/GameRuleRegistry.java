@@ -76,6 +76,9 @@ public class GameRuleRegistry {
     public static final GameRules.Key<GameRules.BooleanValue> ALLOW_SPAWN_RAT =
             GameRules.register("allowSpawnRat",             GameRules.Category.SPAWNING, GameRules.BooleanValue.create(true));
 
+    public static final GameRules.Key<GameRules.BooleanValue> ALLOW_SPAWN_WATCHER =
+            GameRules.register("allowSpawnWatcher",         GameRules.Category.SPAWNING, GameRules.BooleanValue.create(true));
+
     public static final GameRules.Key<GameRules.BooleanValue> ALLOW_SPAWN_CARNIVOROUS_PLANT =
             GameRules.register("allowSpawnCarnivorousPlant", GameRules.Category.SPAWNING, GameRules.BooleanValue.create(true));
 

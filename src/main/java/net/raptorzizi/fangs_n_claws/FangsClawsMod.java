@@ -73,6 +73,7 @@ import net.raptorzizi.fangs_n_claws.entity.skull.FireSkullEntity;
 import net.raptorzizi.fangs_n_claws.entity.skull.AcidSkullEntity;
 import net.raptorzizi.fangs_n_claws.entity.hyena.HyenaEntity;
 import net.raptorzizi.fangs_n_claws.entity.rat.RatEntity;
+import net.raptorzizi.fangs_n_claws.entity.watcher.WatcherEntity;
 import net.raptorzizi.fangs_n_claws.entity.wild_wolf.BabyWildWolfEntity;
 import net.raptorzizi.fangs_n_claws.entity.wild_wolf.WildWolfEntity;
 import net.raptorzizi.fangs_n_claws.entity.scorpion.DesertScorpionEntity;
@@ -219,6 +220,8 @@ public class FangsClawsMod {
         builder.addMix(Potions.AWKWARD, ItemsRegistry.VILE_FAT.get(), PotionsRegistry.NAUSEA);
         builder.addMix(PotionsRegistry.NAUSEA, Items.REDSTONE, PotionsRegistry.LONG_NAUSEA);
         builder.addMix(Potions.AWKWARD, ItemsRegistry.SPECTRAL_ESSENCE.get(), Potions.INVISIBILITY);
+        builder.addMix(Potions.AWKWARD, ItemsRegistry.ENDER_TEAR.get(), PotionsRegistry.UNSEEN);
+        builder.addMix(PotionsRegistry.UNSEEN, Items.REDSTONE, PotionsRegistry.LONG_UNSEEN);
     }
 
     @SubscribeEvent
@@ -467,6 +470,7 @@ public class FangsClawsMod {
             else if (event.getEntity() instanceof AcidSkullEntity  && !rules.getBoolean(GameRuleRegistry.ALLOW_SPAWN_ACID_SKULL))   cancel = true;
             else if (event.getEntity() instanceof HyenaEntity      && !rules.getBoolean(GameRuleRegistry.ALLOW_SPAWN_HYENA))       cancel = true;
             else if (event.getEntity() instanceof RatEntity        && !rules.getBoolean(GameRuleRegistry.ALLOW_SPAWN_RAT))         cancel = true;
+            else if (event.getEntity() instanceof WatcherEntity    && !rules.getBoolean(GameRuleRegistry.ALLOW_SPAWN_WATCHER))     cancel = true;
             else if (event.getEntity() instanceof WildWolfEntity   && !rules.getBoolean(GameRuleRegistry.ALLOW_SPAWN_WILD_WOLF))    cancel = true;
             else if (event.getEntity() instanceof SkeletonHorseMob && !rules.getBoolean(GameRuleRegistry.ALLOW_NATURAL_SPAWN_SKELETON_HORSE)) cancel = true;
             else if (event.getEntity() instanceof ZombieHorseMob   && !rules.getBoolean(GameRuleRegistry.ALLOW_NATURAL_SPAWN_ZOMBIE_HORSE))   cancel = true;

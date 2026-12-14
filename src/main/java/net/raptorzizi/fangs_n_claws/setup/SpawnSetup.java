@@ -167,6 +167,12 @@ public class SpawnSetup {
                 SpawnUtils::checkWildWolfSpawnRules,
                 RegisterSpawnPlacementsEvent.Operation.REPLACE);
 
+        event.register(EntityRegistry.WATCHER.get(),
+                SpawnPlacementTypes.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                SpawnUtils::checkWatcherSpawnRules,
+                RegisterSpawnPlacementsEvent.Operation.REPLACE);
+
         event.register(EntityRegistry.RAT.get(),
                 SpawnPlacementTypes.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,

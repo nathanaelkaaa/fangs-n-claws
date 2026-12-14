@@ -46,6 +46,7 @@ public class CreativeModeTabs {
                         entries.accept(ItemsRegistry.WILD_WOLF_SPAWN_EGG.get());
                         entries.accept(ItemsRegistry.HYENA_SPAWN_EGG.get());
                         entries.accept(ItemsRegistry.RAT_SPAWN_EGG.get());
+                        entries.accept(ItemsRegistry.WATCHER_SPAWN_EGG.get());
                         entries.accept(ItemsRegistry.CARNIVOROUS_PLANT_SPAWN_EGG.get());
                         entries.accept(ItemsRegistry.FIRE_SKULL_SPAWN_EGG.get());
                         entries.accept(ItemsRegistry.ACID_SKULL_SPAWN_EGG.get());
@@ -74,6 +75,7 @@ public class CreativeModeTabs {
                         entries.accept(ItemsRegistry.COFFIN.get());
                         entries.accept(ItemsRegistry.CLAW_HOOK.get());
                         entries.accept(ItemsRegistry.SPECTRAL_ESSENCE.get());
+                        entries.accept(ItemsRegistry.ENDER_TEAR.get());
                         entries.accept(ItemsRegistry.BLACK_HORN.get());
                         entries.accept(ItemsRegistry.CARNIVOROUS_PLANT_SPROUT.get());
                         entries.accept(ItemsRegistry.SCORPION_HELMET.get());

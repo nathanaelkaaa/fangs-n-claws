@@ -60,6 +60,7 @@ import net.raptorzizi.fangs_n_claws.entity.fire_pitchfork.HellFirePitchforkRende
 import net.raptorzizi.fangs_n_claws.entity.imp.ImpRenderer;
 import net.raptorzizi.fangs_n_claws.entity.minotaur.MinotaurRenderer;
 import net.raptorzizi.fangs_n_claws.entity.rat.RatRenderer;
+import net.raptorzizi.fangs_n_claws.entity.watcher.WatcherRenderer;
 import net.raptorzizi.fangs_n_claws.entity.hell_ogre.HellOgreRenderer;
 import net.raptorzizi.fangs_n_claws.entity.ogre.OgreRenderer;
 import net.raptorzizi.fangs_n_claws.client.OwlFlightState;
@@ -438,6 +439,7 @@ public class FangsClawsModClient {
         event.registerEntityRenderer(EntityRegistry.IMP.get(), ImpRenderer::new);
         event.registerEntityRenderer(EntityRegistry.MINOTAUR.get(), MinotaurRenderer::new);
         event.registerEntityRenderer(EntityRegistry.RAT.get(), RatRenderer::new);
+        event.registerEntityRenderer(EntityRegistry.WATCHER.get(), WatcherRenderer::new);
         event.registerEntityRenderer(EntityRegistry.FIRE_PITCHFORk_ENTITY.get(), FirePitchforkRenderer::new);
         event.registerEntityRenderer(EntityRegistry.HELLFIRE_PITCHFORK_ENTITY.get(), HellFirePitchforkRenderer::new);
         event.registerEntityRenderer(EntityRegistry.EVIL_EYE_PROJECTILE.get(), ThrownItemRenderer::new);

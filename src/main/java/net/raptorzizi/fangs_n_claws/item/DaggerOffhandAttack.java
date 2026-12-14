@@ -3,6 +3,7 @@ package net.raptorzizi.fangs_n_claws.item;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -51,6 +52,7 @@ public final class DaggerOffhandAttack {
     public static void onAttack(AttackEntityEvent event) {
         Player player = event.getEntity();
         if (player.level().isClientSide() || !isDagger(player.getMainHandItem())) return;
+        if (isDagger(player.getOffhandItem())) clearHurtCooldown(event.getTarget());
         LivingEntityAccessor accessor = (LivingEntityAccessor) player;
         if (accessor.fnc$getAttackStrengthTicker() >= player.getCurrentItemAttackStrengthDelay() - LATENCY_TICKS) {
             accessor.fnc$setAttackStrengthTicker(FULLY_CHARGED);
@@ -80,6 +82,7 @@ public final class DaggerOffhandAttack {
         inventory.offhand.set(0, mainhand);
         accessor.fnc$setAttackStrengthTicker(ticker);
 
+        clearHurtCooldown(target);
         player.attack(target);
 
         // Restore
@@ -88,6 +91,10 @@ public final class DaggerOffhandAttack {
         inventory.offhand.set(0, offhandAfter);
         swapModifiers(player, offhandAfter, mainhand);
         accessor.fnc$setAttackStrengthTicker(mainTicker);
+    }
+
+    private static void clearHurtCooldown(Entity target) {
+        if (target instanceof LivingEntity living) living.invulnerableTime = 0;
     }
 
     private static void swapModifiers(Player player, ItemStack removed, ItemStack added) {

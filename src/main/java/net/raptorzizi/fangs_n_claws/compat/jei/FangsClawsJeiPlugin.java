@@ -48,6 +48,7 @@ public class FangsClawsJeiPlugin implements IModPlugin {
         info(reg, "scorpion_sting",  ItemsRegistry.SCORPION_STING.get());
         info(reg, "black_horn",      ItemsRegistry.BLACK_HORN.get());
         info(reg, "spectral_essence", ItemsRegistry.SPECTRAL_ESSENCE.get());
+        info(reg, "ender_tear", ItemsRegistry.ENDER_TEAR.get());
         info(reg, "vile_fat",        ItemsRegistry.VILE_FAT.get());
         info(reg, "blood_bottle",    ItemsRegistry.BLOOD_BOTTLE.get());
         info(reg, "blood_covenant",  ItemsRegistry.BLOOD_COVENANT.get());

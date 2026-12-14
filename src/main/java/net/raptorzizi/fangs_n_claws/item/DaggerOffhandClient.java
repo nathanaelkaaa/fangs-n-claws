@@ -1,11 +1,15 @@
 package net.raptorzizi.fangs_n_claws.item;
 
+import com.mojang.blaze3d.platform.GlStateManager;
+import com.mojang.blaze3d.systems.RenderSystem;
+import net.minecraft.client.AttackIndicatorStatus;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
@@ -28,6 +32,9 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.client.event.RegisterItemDecorationsEvent;
+import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
+import net.neoforged.neoforge.client.event.RenderHandEvent;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.raptorzizi.fangs_n_claws.FangsClawsMod;
 import net.raptorzizi.fangs_n_claws.network.OffhandAttackPayload;
@@ -44,6 +51,16 @@ public final class DaggerOffhandClient {
     private static int lastAttackTick = Integer.MIN_VALUE;
     private static int bufferedAttackTick = NO_BUFFER;
     private static int bufferedUseTick = NO_BUFFER;
+
+    private static final ResourceLocation INDICATOR_BACKGROUND =
+            ResourceLocation.withDefaultNamespace("hud/crosshair_attack_indicator_background");
+    private static final ResourceLocation INDICATOR_PROGRESS =
+            ResourceLocation.withDefaultNamespace("hud/crosshair_attack_indicator_progress");
+    private static final int INDICATOR_GAP = 5;
+    private static final float HAND_DIP = -0.6F;
+    private static final float HAND_SPEED = 0.4F;
+    private static float offHandHeight = 1.0F;
+    private static float oOffHandHeight = 1.0F;
 
     private DaggerOffhandClient() { }
 
@@ -127,10 +144,55 @@ public final class DaggerOffhandClient {
         return since < 0 || since >= DaggerOffhandAttack.attackDelay(player, offhand);
     }
 
+    public static float offhandCharge(LocalPlayer player, float partialTick) {
+        ItemStack offhand = player.getOffhandItem();
+        if (!DaggerOffhandAttack.isDagger(offhand) || ModList.get().isLoaded("bettercombat")) return 1.0F;
+        float since = player.tickCount - lastAttackTick + partialTick;
+        if (since < 0.0F) return 1.0F;
+        return Mth.clamp(since / DaggerOffhandAttack.attackDelay(player, offhand), 0.0F, 1.0F);
+    }
+
+    @SubscribeEvent
+    public static void onRenderCrosshair(RenderGuiLayerEvent.Post event) {
+        if (!VanillaGuiLayers.CROSSHAIR.equals(event.getName())) return;
+        Minecraft mc = Minecraft.getInstance();
+        LocalPlayer player = mc.player;
+        if (player == null || mc.options.hideGui || !mc.options.getCameraType().isFirstPerson()
+                || player.isSpectator() || mc.options.attackIndicator().get() != AttackIndicatorStatus.CROSSHAIR) return;
+        float charge = offhandCharge(player, 0.0F);
+        if (charge >= 1.0F) return;
+
+        GuiGraphics graphics = event.getGuiGraphics();
+        int x = graphics.guiWidth() / 2 - 8;
+        int y = graphics.guiHeight() / 2 - 7 + 16;
+        if (player.getAttackStrengthScale(0.0F) < 1.0F) y += INDICATOR_GAP;
+        RenderSystem.enableBlend();
+        RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.ONE_MINUS_DST_COLOR, GlStateManager.DestFactor.ONE_MINUS_SRC_COLOR,
+                GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ZERO);
+        graphics.blitSprite(INDICATOR_BACKGROUND, x, y, 16, 4);
+        graphics.blitSprite(INDICATOR_PROGRESS, 16, 4, 0, 0, x, y, (int) (charge * 17.0F), 4);
+        RenderSystem.defaultBlendFunc();
+        RenderSystem.disableBlend();
+    }
+
+    @SubscribeEvent
+    public static void onRenderHand(RenderHandEvent event) {
+        if (event.getHand() != InteractionHand.OFF_HAND) return;
+        LocalPlayer player = Minecraft.getInstance().player;
+        if (player == null || !DaggerOffhandAttack.isDagger(player.getOffhandItem())) return;
+        float height = Mth.lerp(event.getPartialTick(), oOffHandHeight, offHandHeight);
+        event.getPoseStack().translate(0.0F, (1.0F - height) * HAND_DIP, 0.0F);
+    }
+
     @SubscribeEvent
     public static void onClientTick(ClientTickEvent.Pre event) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
+        oOffHandHeight = offHandHeight;
+        if (player != null) {
+            float charge = offhandCharge(player, 1.0F);
+            offHandHeight += Mth.clamp(charge * charge * charge - offHandHeight, -HAND_SPEED, HAND_SPEED);
+        }
         if (player == null || mc.screen != null) {
             bufferedAttackTick = NO_BUFFER;
             bufferedUseTick = NO_BUFFER;

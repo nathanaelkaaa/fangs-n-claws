@@ -42,6 +42,10 @@ public record SpawnWeightsBiomeModifier() implements BiomeModifier {
             ResourceKey.create(Registries.BIOME, ResourceLocation.withDefaultNamespace("nether_wastes"));
     private static final ResourceKey<Biome> SOUL_SAND_VALLEY =
             ResourceKey.create(Registries.BIOME, ResourceLocation.withDefaultNamespace("soul_sand_valley"));
+    private static final TagKey<Biome> IS_END =
+            TagKey.create(Registries.BIOME, ResourceLocation.withDefaultNamespace("is_end"));
+    private static final ResourceKey<Biome> THE_END =
+            ResourceKey.create(Registries.BIOME, ResourceLocation.withDefaultNamespace("the_end"));
     private static final TagKey<Biome> IS_NETHER =
             TagKey.create(Registries.BIOME, ResourceLocation.withDefaultNamespace("is_nether"));
     private static final ResourceKey<Biome> SNOWY_PLAINS =
@@ -94,6 +98,7 @@ public record SpawnWeightsBiomeModifier() implements BiomeModifier {
                     EntityRegistry.WILD_WOLF.get(),
                     EntityRegistry.HYENA.get(),
                     EntityRegistry.RAT.get(),
+                    EntityRegistry.WATCHER.get(),
                     EntityRegistry.CARNIVOROUS_PLANT.get(),
                     EntityRegistry.FIRE_SKULL.get(),
                     EntityRegistry.ACID_SKULL.get()
@@ -208,12 +213,16 @@ public record SpawnWeightsBiomeModifier() implements BiomeModifier {
                     add(spawns, MobCategory.MONSTER, EntityRegistry.NETHER_SCORPION.get(), ServerConfigs.NETHER_SCORPION_WEIGHT.get(),   1, 2);
             }
 
+            if (biome.is(IS_END) && !biome.is(THE_END)) {
+                if (CommonConfigs.ALLOW_SPAWN_WATCHER.get())
+                    add(spawns, MobCategory.MONSTER, EntityRegistry.WATCHER.get(), ServerConfigs.WATCHER_WEIGHT.get(), 1, 1);
+            }
+
             if (biome.is(IS_NETHER)) {
                 if (CommonConfigs.ALLOW_SPAWN_HELL_OGRE.get())
                     add(spawns, MobCategory.MONSTER, EntityRegistry.HELL_OGRE.get(), ServerConfigs.HELL_OGRE_WEIGHT.get(), 1, 1);
                 if (CommonConfigs.ALLOW_SPAWN_NIGHTMARE_HORSE.get())
                     add(spawns, MobCategory.MONSTER, EntityRegistry.NIGHTMARE_HORSE.get(), ServerConfigs.NIGHTMARE_HORSE_WEIGHT.get(), 1, 1);
-                // Poids nether reduit : la lave y est partout, la condition de spawn n'y filtre rien.
                 if (CommonConfigs.ALLOW_SPAWN_FIRE_SKULL.get())
                     add(spawns, MobCategory.MONSTER, EntityRegistry.FIRE_SKULL.get(), ServerConfigs.FIRE_SKULL_NETHER_WEIGHT.get(), 1, 2);
             }

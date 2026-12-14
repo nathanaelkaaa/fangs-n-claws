@@ -40,6 +40,7 @@ public class CommonConfigs {
     public static final ModConfigSpec.BooleanValue ALLOW_SPAWN_HYENA;
     public static final ModConfigSpec.BooleanValue ALLOW_SPAWN_RAT;
     public static final ModConfigSpec.BooleanValue ALLOW_SPAWN_CARNIVOROUS_PLANT;
+    public static final ModConfigSpec.BooleanValue ALLOW_SPAWN_WATCHER;
     public static final ModConfigSpec.BooleanValue ALLOW_SPAWN_FIRE_SKULL;
     public static final ModConfigSpec.BooleanValue ALLOW_SPAWN_ACID_SKULL;
     public static final ModConfigSpec.BooleanValue ALLOW_SPAWN_ENT;
@@ -177,6 +178,11 @@ public class CommonConfigs {
                 .comment("Allow Rats to spawn naturally (overworld, dark places without skylight)")
                 .translation("fangs_n_claws.configuration.spawn_toggles.rat")
                 .define("allow_rat", true);
+
+        ALLOW_SPAWN_WATCHER = BUILDER
+                .comment("Allow Watchers to spawn naturally (End outer islands)")
+                .translation("fangs_n_claws.configuration.spawn_toggles.watcher")
+                .define("allow_watcher", true);
 
         ALLOW_SPAWN_CARNIVOROUS_PLANT = BUILDER
                 .comment("Allow Carnivorous Plants to spawn naturally (jungle)")

@@ -157,6 +157,17 @@ public class SoundsRegistry {
     public static final Supplier<SoundEvent> RAT_DEATH =
             register("rat.death");
 
+    public static final Supplier<SoundEvent> WATCHER_AMBIENT =
+            register("watcher.ambient");
+    public static final Supplier<SoundEvent> WATCHER_HURT =
+            register("watcher.hurt");
+    public static final Supplier<SoundEvent> WATCHER_DEATH =
+            register("watcher.death");
+    public static final Supplier<SoundEvent> WATCHER_STARE =
+            register("watcher.stare");
+    public static final Supplier<SoundEvent> WATCHER_LINK =
+            register("watcher.link");
+
     public static final Supplier<SoundEvent> PURPLE_GRUB_BITE =
             register("purple_grub.bite");
     public static final Supplier<SoundEvent> PURPLE_SERAPH_FLY =
