@@ -41,6 +41,7 @@ public class CommonConfigs {
     public static final ModConfigSpec.BooleanValue ALLOW_SPAWN_RAT;
     public static final ModConfigSpec.BooleanValue ALLOW_SPAWN_CARNIVOROUS_PLANT;
     public static final ModConfigSpec.BooleanValue ALLOW_SPAWN_WATCHER;
+    public static final ModConfigSpec.BooleanValue ALLOW_SPAWN_END_BEETLE;
     public static final ModConfigSpec.BooleanValue ALLOW_SPAWN_FIRE_SKULL;
     public static final ModConfigSpec.BooleanValue ALLOW_SPAWN_ACID_SKULL;
     public static final ModConfigSpec.BooleanValue ALLOW_SPAWN_ENT;
@@ -183,6 +184,11 @@ public class CommonConfigs {
                 .comment("Allow Watchers to spawn naturally (End outer islands)")
                 .translation("fangs_n_claws.configuration.spawn_toggles.watcher")
                 .define("allow_watcher", true);
+
+        ALLOW_SPAWN_END_BEETLE = BUILDER
+                .comment("Allow End Beetles to spawn naturally (End vermicite caves)")
+                .translation("fangs_n_claws.configuration.spawn_toggles.end_beetle")
+                .define("allow_end_beetle", true);
 
         ALLOW_SPAWN_CARNIVOROUS_PLANT = BUILDER
                 .comment("Allow Carnivorous Plants to spawn naturally (jungle)")

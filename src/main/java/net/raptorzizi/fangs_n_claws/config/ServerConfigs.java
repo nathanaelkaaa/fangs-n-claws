@@ -35,6 +35,7 @@ public class ServerConfigs {
     public static final ModConfigSpec.IntValue RAT_WEIGHT;
     public static final ModConfigSpec.IntValue CARNIVOROUS_PLANT_WEIGHT;
     public static final ModConfigSpec.IntValue WATCHER_WEIGHT;
+    public static final ModConfigSpec.IntValue END_BEETLE_WEIGHT;
     public static final ModConfigSpec.IntValue FIRE_SKULL_WEIGHT;
     public static final ModConfigSpec.IntValue FIRE_SKULL_NETHER_WEIGHT;
     public static final ModConfigSpec.IntValue ACID_SKULL_WEIGHT;
@@ -134,6 +135,9 @@ public class ServerConfigs {
         WATCHER_WEIGHT           = BUILDER.comment("Watcher (End outer islands, very rare: 1 in 10 spawn attempts pass, never two within 96 blocks) — default: 2")
                                         .translation("fangs_n_claws.configuration.spawn_weights.watcher")
                                         .defineInRange("watcher",           2, 0, 500);
+        END_BEETLE_WEIGHT        = BUILDER.comment("End Beetle (End vermicite caves) — default: 10")
+                                        .translation("fangs_n_claws.configuration.spawn_weights.end_beetle")
+                                        .defineInRange("end_beetle",        10, 0, 500);
         CARNIVOROUS_PLANT_WEIGHT = BUILDER.comment("Carnivorous Plant (jungle) — default: 20")
                                         .translation("fangs_n_claws.configuration.spawn_weights.carnivorous_plant")
                                         .defineInRange("carnivorous_plant", 20, 0, 500);

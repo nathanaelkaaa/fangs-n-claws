@@ -109,6 +109,8 @@ public class ItemsRegistry {
 
     public static final Supplier<DeferredSpawnEggItem> WATCHER_SPAWN_EGG = ITEMS.register("watcher_spawn_egg",
             () -> new DeferredSpawnEggItem(EntityRegistry.WATCHER, 0x366D67, 0xB5E45A, new Item.Properties().stacksTo(64)));
+    public static final Supplier<DeferredSpawnEggItem> END_BEETLE_SPAWN_EGG = ITEMS.register("end_beetle_spawn_egg",
+            () -> new DeferredSpawnEggItem(EntityRegistry.END_BEETLE, 0x2B2342, 0x8A6BBE, new Item.Properties().stacksTo(64)));
 
     public static final Supplier<DeferredSpawnEggItem> RAT_SPAWN_EGG = ITEMS.register("rat_spawn_egg",
             () -> new DeferredSpawnEggItem(EntityRegistry.RAT, 0x6E6A66, 0xE8A3A8, new Item.Properties().stacksTo(64)));
@@ -216,6 +218,11 @@ public class ItemsRegistry {
             () -> new Item(new Item.Properties().food(
                     new FoodProperties.Builder()
                             .nutrition(8).saturationModifier(0.8f).build())));
+
+    public static final Supplier<Item> END_BEETLE_MEAT = ITEMS.register("end_beetle_meat",
+            () -> new Item(new Item.Properties().food(
+                    new FoodProperties.Builder()
+                            .nutrition(6).saturationModifier(0.3f).build())));
 
     public static final Supplier<Item> COOKED_OWLBEAR_MEAT = ITEMS.register("cooked_owlbear_meat",
             () -> new Item(new Item.Properties().food(

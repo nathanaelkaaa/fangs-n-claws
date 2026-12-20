@@ -24,6 +24,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.raptorzizi.fangs_n_claws.entity.tame.TamableCreature;
 import net.raptorzizi.fangs_n_claws.entity.tame.TamedData;
+import net.raptorzizi.fangs_n_claws.registries.ItemsRegistry;
 import net.raptorzizi.fangs_n_claws.registries.SoundsRegistry;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -38,8 +39,7 @@ public abstract class PurpleFamiliarEntity extends PathfinderMob implements GeoE
 
     // Taming
     private static final int TAME_CHANCE = 3;
-    private static final float SPIDER_EYE_HEAL = 20.0F;
-    private static final float FERMENTED_SPIDER_EYE_HEAL = 40.0F;
+    private static final float END_BEETLE_MEAT_HEAL = 30.0F;
 
     // Follow owner
     protected static final double FOLLOW_SPEED = 1.2;
@@ -151,7 +151,7 @@ public abstract class PurpleFamiliarEntity extends PathfinderMob implements GeoE
         if (stack.is(Items.GOAT_HORN)) return InteractionResult.PASS;
 
         if (!isTamed()) {
-            if (!stack.is(Items.FERMENTED_SPIDER_EYE)) return super.mobInteract(player, hand);
+            if (!stack.is(ItemsRegistry.END_BEETLE_MEAT.get())) return super.mobInteract(player, hand);
             if (!this.level().isClientSide()) tryTame(player, stack);
             return InteractionResult.sidedSuccess(this.level().isClientSide());
         }
@@ -190,9 +190,7 @@ public abstract class PurpleFamiliarEntity extends PathfinderMob implements GeoE
     }
 
     private float healAmount(ItemStack stack) {
-        if (stack.is(Items.SPIDER_EYE)) return SPIDER_EYE_HEAL;
-        if (stack.is(Items.FERMENTED_SPIDER_EYE)) return FERMENTED_SPIDER_EYE_HEAL;
-        return 0.0F;
+        return stack.is(ItemsRegistry.END_BEETLE_MEAT.get()) ? END_BEETLE_MEAT_HEAL : 0.0F;
     }
 
     private void spawnParticles(ParticleOptions particle) {

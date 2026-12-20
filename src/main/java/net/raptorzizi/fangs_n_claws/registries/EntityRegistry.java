@@ -30,6 +30,7 @@ import net.raptorzizi.fangs_n_claws.entity.imp.ImpEntity;
 import net.raptorzizi.fangs_n_claws.entity.minotaur.MinotaurEntity;
 import net.raptorzizi.fangs_n_claws.entity.rat.RatEntity;
 import net.raptorzizi.fangs_n_claws.entity.watcher.WatcherEntity;
+import net.raptorzizi.fangs_n_claws.entity.end_beetle.EndBeetleEntity;
 import net.raptorzizi.fangs_n_claws.entity.ent.BirchEntEntity;
 import net.raptorzizi.fangs_n_claws.entity.ent.EntEntity;
 import net.raptorzizi.fangs_n_claws.entity.golem.GolemEntity;
@@ -251,6 +252,13 @@ public class EntityRegistry {
                     .eyeHeight(WatcherEntity.EYE_HEIGHT)
                     .clientTrackingRange(10)
                     .build("watcher"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<EndBeetleEntity>> END_BEETLE =
+            ENTITIES.register("end_beetle", () -> EntityType.Builder.of(EndBeetleEntity::new, MobCategory.AMBIENT)
+                    .sized(EndBeetleEntity.SIZE, EndBeetleEntity.SIZE)
+                    .eyeHeight(EndBeetleEntity.SIZE / 2.0F)
+                    .clientTrackingRange(8)
+                    .build("end_beetle"));
 
     public static final DeferredHolder<EntityType<?>, EntityType<MinotaurEntity>> MINOTAUR =
             ENTITIES.register("minotaur", () -> EntityType.Builder.of(MinotaurEntity::new, MobCategory.MONSTER)

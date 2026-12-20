@@ -65,6 +65,10 @@ public class WerewolfEntity extends Monster implements GeoEntity {
 
     private static final EntityDataAccessor<Boolean> IS_RUNNING =
             SynchedEntityData.defineId(WerewolfEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final int VARIANT_WHITE = 2;
+    private static final int[] COMMON_VARIANTS = {0, 1, 3, 4};
+    private static final float WHITE_CHANCE = 0.05F;
+
     private static final EntityDataAccessor<Integer> VARIANT =
             SynchedEntityData.defineId(WerewolfEntity.class, EntityDataSerializers.INT);
 
@@ -154,10 +158,9 @@ public class WerewolfEntity extends Monster implements GeoEntity {
     @Override
     public SpawnGroupData finalizeSpawn(@NotNull ServerLevelAccessor level, @NotNull DifficultyInstance difficulty,
             @NotNull MobSpawnType spawnType, @Nullable SpawnGroupData spawnData) {
-        float r = this.random.nextFloat();
-        if      (r < 0.50f) setVariant(0);
-        else if (r < 0.85f) setVariant(1);
-        else                setVariant(2);
+        setVariant(this.random.nextFloat() < WHITE_CHANCE
+                ? VARIANT_WHITE
+                : COMMON_VARIANTS[this.random.nextInt(COMMON_VARIANTS.length)]);
         return super.finalizeSpawn(level, difficulty, spawnType, spawnData);
     }
 

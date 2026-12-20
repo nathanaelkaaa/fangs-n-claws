@@ -16,6 +16,7 @@ import net.neoforged.neoforge.common.world.BiomeModifier;
 import net.neoforged.neoforge.common.world.ModifiableBiomeInfo;
 import net.neoforged.neoforge.common.world.MobSpawnSettingsBuilder;
 import net.raptorzizi.fangs_n_claws.FangsClawsMod;
+import net.raptorzizi.fangs_n_claws.biome.FncBiomes;
 import net.raptorzizi.fangs_n_claws.config.CommonConfigs;
 import net.raptorzizi.fangs_n_claws.config.ServerConfigs;
 import net.raptorzizi.fangs_n_claws.registries.EntityRegistry;
@@ -99,6 +100,7 @@ public record SpawnWeightsBiomeModifier() implements BiomeModifier {
                     EntityRegistry.HYENA.get(),
                     EntityRegistry.RAT.get(),
                     EntityRegistry.WATCHER.get(),
+                    EntityRegistry.END_BEETLE.get(),
                     EntityRegistry.CARNIVOROUS_PLANT.get(),
                     EntityRegistry.FIRE_SKULL.get(),
                     EntityRegistry.ACID_SKULL.get()
@@ -212,6 +214,9 @@ public record SpawnWeightsBiomeModifier() implements BiomeModifier {
                 if (CommonConfigs.ALLOW_SPAWN_NETHER_SCORPION.get())
                     add(spawns, MobCategory.MONSTER, EntityRegistry.NETHER_SCORPION.get(), ServerConfigs.NETHER_SCORPION_WEIGHT.get(),   1, 2);
             }
+
+            if (biome.is(FncBiomes.END_VERMICITE_CAVE) && CommonConfigs.ALLOW_SPAWN_END_BEETLE.get())
+                add(spawns, MobCategory.AMBIENT, EntityRegistry.END_BEETLE.get(), ServerConfigs.END_BEETLE_WEIGHT.get(), 1, 3);
 
             if (biome.is(IS_END) && !biome.is(THE_END)) {
                 if (CommonConfigs.ALLOW_SPAWN_WATCHER.get())
