@@ -6,6 +6,7 @@ import net.minecraft.world.entity.MobCategory;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.raptorzizi.fangs_n_claws.entity.chimera_shield.ChimeraShieldSnakeEntity;
 import net.raptorzizi.fangs_n_claws.FangsClawsMod;
 import net.raptorzizi.fangs_n_claws.entity.evil_bat.EvilBatEntity;
 import net.raptorzizi.fangs_n_claws.entity.evil_eye.EvilEyeProjectile;
@@ -285,6 +286,17 @@ public class EntityRegistry {
                     .clientTrackingRange(8)
                     .updateInterval(2)
                     .build("chimera_fireball"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<ChimeraShieldSnakeEntity>> CHIMERA_SHIELD_SNAKE =
+            ENTITIES.register("chimera_shield_snake", () -> EntityType.Builder
+                    .<ChimeraShieldSnakeEntity>of(ChimeraShieldSnakeEntity::new, MobCategory.MISC)
+                    .sized(0.25F, 0.25F)
+                    .fireImmune()
+                    .noSave()
+                    .noSummon()
+                    .clientTrackingRange(8)
+                    .updateInterval(1)
+                    .build("chimera_shield_snake"));
 
     public static final DeferredHolder<EntityType<?>, EntityType<MinotaurEntity>> MINOTAUR =
             ENTITIES.register("minotaur", () -> EntityType.Builder.of(MinotaurEntity::new, MobCategory.MONSTER)

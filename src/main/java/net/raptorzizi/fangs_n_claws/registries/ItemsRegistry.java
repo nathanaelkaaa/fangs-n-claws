@@ -11,6 +11,7 @@ import net.minecraft.world.item.SmithingTemplateItem;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.raptorzizi.fangs_n_claws.item.chimera_shield.ChimeraShieldItem;
 import net.raptorzizi.fangs_n_claws.FangsClawsMod;
 import net.raptorzizi.fangs_n_claws.item.PurpleWormPitMapItem;
 import net.raptorzizi.fangs_n_claws.item.amulet.AmuletCategory;
@@ -277,6 +278,7 @@ public class ItemsRegistry {
     public static final Supplier<BlowgunItem>           BLOWGUN            = ITEMS.register("blowgun",            BlowgunItem::new);
     public static final Supplier<FangDaggerItem>        FANG_DAGGER        = ITEMS.register("fang_dagger",        FangDaggerItem::new);
     public static final Supplier<GrapplingClawItem> GRAPPLING_CLAW = ITEMS.register("grappling_claw", GrapplingClawItem::new);
+    public static final Supplier<ChimeraShieldItem> CHIMERA_SHIELD = ITEMS.register("chimera_shield", ChimeraShieldItem::new);
     public static final Supplier<Item> CLAW_HOOK = ITEMS.register("claw_hook", () -> new Item(new Item.Properties()));
 
     public static final Supplier<SilverSwordItem>       SILVER_SWORD       = ITEMS.register("silver_sword",       SilverSwordItem::new);

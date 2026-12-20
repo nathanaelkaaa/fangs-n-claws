@@ -57,6 +57,7 @@ public class FangsClawsJeiPlugin implements IModPlugin {
         info(reg, "poisonous_dart",   ItemsRegistry.POISONOUS_DART.get());
         info(reg, "fang_dagger",      ItemsRegistry.FANG_DAGGER.get());
         info(reg, "grappling_claw",   ItemsRegistry.GRAPPLING_CLAW.get());
+        info(reg, "chimera_shield",   ItemsRegistry.CHIMERA_SHIELD.get());
         info(reg, "silver_sword",     ItemsRegistry.SILVER_SWORD.get());
         info(reg, "fire_pitchfork",   ItemsRegistry.FIRE_PITCHFORK.get());
         info(reg, "hellfire_pitchfork", ItemsRegistry.HELLFIRE_PITCHFORK.get());

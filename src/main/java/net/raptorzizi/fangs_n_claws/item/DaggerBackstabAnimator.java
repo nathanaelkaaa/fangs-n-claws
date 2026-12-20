@@ -11,6 +11,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.raptorzizi.fangs_n_claws.registries.DataComponentsRegistry;
 import net.raptorzizi.fangs_n_claws.FangsClawsMod;
 
 import java.util.HashMap;
@@ -74,7 +75,7 @@ public final class DaggerBackstabAnimator {
     }
 
     private static boolean isBackstabReady(Player player, ItemStack stack) {
-        if (BackstabCooldown.isActive(stack, player.level())) return false;
+        if (AbilityCooldown.isActive(stack, player.level(), DataComponentsRegistry.BACKSTAB_COOLDOWN)) return false;
         AABB box = player.getBoundingBox().inflate(SCAN_RADIUS);
         for (LivingEntity target : player.level().getEntitiesOfClass(LivingEntity.class, box,
                 e -> e != player && e.isAlive())) {

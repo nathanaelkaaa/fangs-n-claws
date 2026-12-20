@@ -21,6 +21,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.common.ItemAbility;
+import net.raptorzizi.fangs_n_claws.registries.DataComponentsRegistry;
 import net.raptorzizi.fangs_n_claws.advancement.FncAdvancements;
 import net.raptorzizi.fangs_n_claws.registries.EnchantmentsRegistry;
 import net.raptorzizi.fangs_n_claws.registries.MobEffectsRegistry;
@@ -61,7 +62,7 @@ public class FangDaggerItem extends SwordItem {
         boolean result = super.hurtEnemy(stack, target, attacker);
 
         if (!attacker.level().isClientSide() && attacker instanceof Player player) {
-            if (isBackstab(player, target) && !BackstabCooldown.isActive(stack, player.level())) {
+            if (isBackstab(player, target) && !AbilityCooldown.isActive(stack, player.level(), DataComponentsRegistry.BACKSTAB_COOLDOWN)) {
 
                 int qkLevel = EnchantmentsRegistry.getLevel(stack, attacker.level(), EnchantmentsRegistry.QUICK_KILLER);
                 float cooldownMultiplier = qkLevel == 1 ? 0.75f : qkLevel == 2 ? 0.50f : 1.0f;
@@ -71,7 +72,7 @@ public class FangDaggerItem extends SwordItem {
                 if (player instanceof ServerPlayer sp) {
                     FncAdvancements.grant(sp, "hunt/root");
                 }
-                BackstabCooldown.start(stack, player.level(), cooldown);
+                AbilityCooldown.start(stack, player.level(), cooldown, DataComponentsRegistry.BACKSTAB_COOLDOWN);
                 target.level().playSound(null,
                         target.getX(), target.getY(), target.getZ(),
                         SoundsRegistry.BACKSTAB_IMPACT.get(), SoundSource.PLAYERS,
@@ -105,7 +106,7 @@ public class FangDaggerItem extends SwordItem {
     @Override
     public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
         super.inventoryTick(stack, level, entity, slot, selected);
-        BackstabCooldown.clearExpired(stack, level);
+        AbilityCooldown.clearExpired(stack, level);
     }
 
     @Override

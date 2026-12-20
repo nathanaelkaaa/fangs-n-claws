@@ -5,10 +5,8 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.AttackIndicatorStatus;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
@@ -24,7 +22,6 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.raptorzizi.fangs_n_claws.network.ShadowStepPayload;
-import net.raptorzizi.fangs_n_claws.registries.DataComponentsRegistry;
 import net.minecraft.world.phys.HitResult;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -32,7 +29,6 @@ import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
-import net.neoforged.neoforge.client.event.RegisterItemDecorationsEvent;
 import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
 import net.neoforged.neoforge.client.event.RenderHandEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
@@ -40,12 +36,9 @@ import net.neoforged.neoforge.entity.PartEntity;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.raptorzizi.fangs_n_claws.FangsClawsMod;
 import net.raptorzizi.fangs_n_claws.network.OffhandAttackPayload;
-import net.raptorzizi.fangs_n_claws.registries.ItemsRegistry;
 
 @EventBusSubscriber(modid = FangsClawsMod.MOD_ID, value = Dist.CLIENT)
 public final class DaggerOffhandClient {
-
-    private static final int SHADOW_STEP_BAR_COLOR = 0xFF8A3FD1;
 
     private static final int BUFFER_TICKS = 5;
     private static final int NO_BUFFER = Integer.MIN_VALUE;
@@ -218,38 +211,5 @@ public final class DaggerOffhandClient {
 
     private static boolean isExpired(LocalPlayer player, int bufferedTick) {
         return bufferedTick == NO_BUFFER || player.tickCount - bufferedTick > BUFFER_TICKS || player.tickCount < bufferedTick;
-    }
-
-    // Cooldown overlay
-    public static void registerDecorations(RegisterItemDecorationsEvent event) {
-        event.register(ItemsRegistry.FANG_DAGGER.get(), DaggerOffhandClient::renderCooldown);
-    }
-
-    private static boolean renderShadowStepBar(GuiGraphics graphics, ItemStack stack, int x, int y, Minecraft mc, float partialTick) {
-        float percent = BackstabCooldown.getPercent(stack, mc.level, partialTick, DataComponentsRegistry.SHADOW_STEP_COOLDOWN);
-        if (percent <= 0.0F) return false;
-        graphics.pose().pushPose();
-        graphics.pose().translate(0.0F, 0.0F, 200.0F);
-        graphics.fill(RenderType.guiOverlay(), x + 2, y, x + 15, y + 2, 0xFF000000);
-        graphics.fill(RenderType.guiOverlay(), x + 2, y, x + 2 + Math.round(13.0F * percent), y + 1, SHADOW_STEP_BAR_COLOR);
-        graphics.pose().popPose();
-        return true;
-    }
-
-    private static boolean renderCooldown(GuiGraphics graphics, Font font,
-                                          ItemStack stack, int x, int y) {
-        Minecraft mc = Minecraft.getInstance();
-        if (mc.level == null) return false;
-        float partialTick = mc.getTimer().getGameTimeDeltaPartialTick(true);
-        boolean drawn = renderShadowStepBar(graphics, stack, x, y, mc, partialTick);
-        float percent = BackstabCooldown.getPercent(stack, mc.level, partialTick);
-        if (percent <= 0.0F) return drawn;
-        int top = y + Mth.floor(16.0F * (1.0F - percent));
-        int bottom = top + Mth.ceil(16.0F * percent);
-        graphics.pose().pushPose();
-        graphics.pose().translate(0.0F, 0.0F, 200.0F);
-        graphics.fill(RenderType.guiOverlay(), x, top, x + 16, bottom, Integer.MAX_VALUE);
-        graphics.pose().popPose();
-        return true;
     }
 }

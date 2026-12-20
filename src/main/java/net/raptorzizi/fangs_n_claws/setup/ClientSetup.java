@@ -34,7 +34,9 @@ import net.raptorzizi.fangs_n_claws.entity.projectile.BlockProjectileRenderer;
 import net.raptorzizi.fangs_n_claws.entity.velocity_arrow.VelocityArrowRenderer;
 import net.raptorzizi.fangs_n_claws.entity.crossbow_ammo.CrossbowAmmoRenderer;
 import net.neoforged.neoforge.client.event.ModelEvent;
-import net.raptorzizi.fangs_n_claws.item.DaggerOffhandClient;
+import net.raptorzizi.fangs_n_claws.item.AbilityCooldownClient;
+import net.raptorzizi.fangs_n_claws.registries.DataComponentsRegistry;
+import net.raptorzizi.fangs_n_claws.registries.ItemsRegistry;
 import net.raptorzizi.fangs_n_claws.item.DaggerPoseModel;
 import net.neoforged.neoforge.client.event.RegisterItemDecorationsEvent;
 import net.raptorzizi.fangs_n_claws.entity.projectile.FeatherProjectileRenderer;
@@ -83,6 +85,7 @@ import net.raptorzizi.fangs_n_claws.particle.AcidJetParticle;
 import net.raptorzizi.fangs_n_claws.particle.AcidSwirlParticle;
 import net.raptorzizi.fangs_n_claws.particle.AcidCloudParticle;
 import net.raptorzizi.fangs_n_claws.particle.AcidSplashParticle;
+import net.raptorzizi.fangs_n_claws.particle.HornSweepParticle;
 
 @EventBusSubscriber(
         modid = FangsClawsMod.MOD_ID,
@@ -102,7 +105,10 @@ public class ClientSetup {
 
     @SubscribeEvent
     public static void registerItemDecorations(RegisterItemDecorationsEvent event) {
-        DaggerOffhandClient.registerDecorations(event);
+        AbilityCooldownClient.register(event, ItemsRegistry.FANG_DAGGER.get(),
+                DataComponentsRegistry.SHADOW_STEP_COOLDOWN, DataComponentsRegistry.BACKSTAB_COOLDOWN);
+        AbilityCooldownClient.register(event, ItemsRegistry.CHIMERA_SHIELD.get(),
+                DataComponentsRegistry.CHIMERA_SHIELD_COOLDOWN, null);
     }
 
     @SubscribeEvent
@@ -245,5 +251,6 @@ public class ClientSetup {
                 AcidBubbleParticle.TrailProvider::new);
         event.registerSpriteSet(ParticlesRegistry.ACID_JET.get(), AcidJetParticle.Provider::new);
         event.registerSpriteSet(ParticlesRegistry.ACID_SWIRL.get(), AcidSwirlParticle.Provider::new);
+        event.registerSpriteSet(ParticlesRegistry.HORN_SWEEP.get(), HornSweepParticle.Provider::new);
     }
 }

@@ -43,7 +43,7 @@ public final class ShadowStep {
         for (InteractionHand hand : InteractionHand.values()) {
             ItemStack stack = player.getItemInHand(hand);
             if (DaggerOffhandAttack.isDagger(stack) && level(stack, player.level()) > 0
-                    && !BackstabCooldown.isActive(stack, player.level(), DataComponentsRegistry.SHADOW_STEP_COOLDOWN)) {
+                    && !AbilityCooldown.isActive(stack, player.level(), DataComponentsRegistry.SHADOW_STEP_COOLDOWN)) {
                 return stack;
             }
         }
@@ -68,7 +68,7 @@ public final class ShadowStep {
         float yaw = (float) (Mth.atan2(toTarget.z, toTarget.x) * Mth.RAD_TO_DEG) - 90.0F;
         player.teleportTo(level, destination.x, destination.y, destination.z, yaw, player.getXRot());
         player.resetFallDistance();
-        BackstabCooldown.start(dagger, level, COOLDOWN_TICKS, DataComponentsRegistry.SHADOW_STEP_COOLDOWN);
+        AbilityCooldown.start(dagger, level, COOLDOWN_TICKS, DataComponentsRegistry.SHADOW_STEP_COOLDOWN);
 
         // Effects
         spawnSmoke(level, origin);

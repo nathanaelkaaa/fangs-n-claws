@@ -9,6 +9,8 @@ import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ChargedProjectiles;
 import net.minecraft.world.item.Items;
+import net.raptorzizi.fangs_n_claws.entity.chimera_shield.ChimeraShieldSnakeRenderer;
+import net.raptorzizi.fangs_n_claws.item.chimera_shield.ChimeraShieldClient;
 import net.raptorzizi.fangs_n_claws.entity.grappling_claw.GrapplingClawEntity;
 import net.raptorzizi.fangs_n_claws.item.BloodCovenantItem;
 import com.mojang.blaze3d.platform.InputConstants;
@@ -300,6 +302,8 @@ public class FangsClawsModClient {
                     return 0f;
                 });
 
+            ChimeraShieldClient.registerProperties();
+
             ItemProperties.register(ItemsRegistry.GRAPPLING_CLAW.get(),
                 FangsClawsMod.id("cast"),
                 (stack, level, entity, seed) -> {
@@ -447,6 +451,7 @@ public class FangsClawsModClient {
         event.registerEntityRenderer(EntityRegistry.CHIMERA.get(), ChimeraRenderer::new);
         event.registerEntityRenderer(EntityRegistry.SOUL_CHIMERA.get(), ChimeraRenderer::new);
         event.registerEntityRenderer(EntityRegistry.CHIMERA_FIREBALL.get(), ChimeraFireballRenderer::new);
+        event.registerEntityRenderer(EntityRegistry.CHIMERA_SHIELD_SNAKE.get(), ChimeraShieldSnakeRenderer::new);
         event.registerEntityRenderer(EntityRegistry.FIRE_PITCHFORk_ENTITY.get(), FirePitchforkRenderer::new);
         event.registerEntityRenderer(EntityRegistry.HELLFIRE_PITCHFORK_ENTITY.get(), HellFirePitchforkRenderer::new);
         event.registerEntityRenderer(EntityRegistry.EVIL_EYE_PROJECTILE.get(), ThrownItemRenderer::new);

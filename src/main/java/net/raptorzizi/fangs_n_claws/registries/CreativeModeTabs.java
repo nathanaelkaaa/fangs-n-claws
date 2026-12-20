@@ -106,6 +106,7 @@ public class CreativeModeTabs {
                         // Weapons
                         entries.accept(ItemsRegistry.SILVER_SWORD.get());
                         entries.accept(ItemsRegistry.FANG_DAGGER.get());
+                        entries.accept(ItemsRegistry.CHIMERA_SHIELD.get());
                         entries.accept(ItemsRegistry.FIRE_PITCHFORK.get());
                         entries.accept(ItemsRegistry.HELLFIRE_PITCHFORK.get());
                         entries.accept(ItemsRegistry.BLOWGUN.get());
