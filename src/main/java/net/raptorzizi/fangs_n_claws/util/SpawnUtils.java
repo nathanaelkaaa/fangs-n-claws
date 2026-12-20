@@ -31,6 +31,7 @@ import net.raptorzizi.fangs_n_claws.entity.carnivorous_plant.CarnivorousPlantEnt
 import net.raptorzizi.fangs_n_claws.entity.wild_wolf.WildWolfEntity;
 import net.raptorzizi.fangs_n_claws.entity.rat.RatEntity;
 import net.raptorzizi.fangs_n_claws.entity.watcher.WatcherEntity;
+import net.raptorzizi.fangs_n_claws.entity.chimera.ChimeraEntity;
 import net.raptorzizi.fangs_n_claws.entity.imp.ImpEntity;
 import net.raptorzizi.fangs_n_claws.entity.ogre.OgreEntity;
 import net.raptorzizi.fangs_n_claws.entity.owlbear.OwlbearEntity;
@@ -202,6 +203,18 @@ public class SpawnUtils {
         if (fight != null && !fight.hasPreviouslyKilledDragon()) return false;
         if (random.nextInt(WATCHER_SPAWN_CHANCE) != 0) return false;
         return level.getEntitiesOfClass(WatcherEntity.class, new AABB(pos).inflate(WATCHER_SPACING)).isEmpty();
+    }
+
+    // Chimera
+    private static final int CHIMERA_SPAWN_CHANCE = 5;
+    private static final double CHIMERA_SPACING = 96.0;
+
+    public static boolean checkChimeraSpawnRules(EntityType<? extends ChimeraEntity> type,
+            ServerLevelAccessor level, MobSpawnType spawnType, BlockPos pos, RandomSource random) {
+        if (!Monster.checkMonsterSpawnRules(type, level, spawnType, pos, random)) return false;
+        if (spawnType != MobSpawnType.NATURAL && spawnType != MobSpawnType.CHUNK_GENERATION) return true;
+        if (random.nextInt(CHIMERA_SPAWN_CHANCE) != 0) return false;
+        return level.getEntitiesOfClass(ChimeraEntity.class, new AABB(pos).inflate(CHIMERA_SPACING)).isEmpty();
     }
 
     public static boolean checkWildWolfSpawnRules(EntityType<? extends WildWolfEntity> type,

@@ -36,6 +36,8 @@ public class ServerConfigs {
     public static final ModConfigSpec.IntValue CARNIVOROUS_PLANT_WEIGHT;
     public static final ModConfigSpec.IntValue WATCHER_WEIGHT;
     public static final ModConfigSpec.IntValue END_BEETLE_WEIGHT;
+    public static final ModConfigSpec.IntValue CHIMERA_WEIGHT;
+    public static final ModConfigSpec.IntValue SOUL_CHIMERA_WEIGHT;
     public static final ModConfigSpec.IntValue FIRE_SKULL_WEIGHT;
     public static final ModConfigSpec.IntValue FIRE_SKULL_NETHER_WEIGHT;
     public static final ModConfigSpec.IntValue ACID_SKULL_WEIGHT;
@@ -138,6 +140,12 @@ public class ServerConfigs {
         END_BEETLE_WEIGHT        = BUILDER.comment("End Beetle (End vermicite caves) — default: 10")
                                         .translation("fangs_n_claws.configuration.spawn_weights.end_beetle")
                                         .defineInRange("end_beetle",        10, 0, 500);
+        CHIMERA_WEIGHT           = BUILDER.comment("Chimera (warped forest, rare: 1 in 5 spawn attempts pass, never two within 96 blocks) — default: 2")
+                                        .translation("fangs_n_claws.configuration.spawn_weights.chimera")
+                                        .defineInRange("chimera", 2, 0, 500);
+        SOUL_CHIMERA_WEIGHT      = BUILDER.comment("Soul Chimera (soul sand valley, rare: 1 in 5 spawn attempts pass, never two within 96 blocks) — default: 5")
+                                        .translation("fangs_n_claws.configuration.spawn_weights.soul_chimera")
+                                        .defineInRange("soul_chimera", 5, 0, 500);
         CARNIVOROUS_PLANT_WEIGHT = BUILDER.comment("Carnivorous Plant (jungle) — default: 20")
                                         .translation("fangs_n_claws.configuration.spawn_weights.carnivorous_plant")
                                         .defineInRange("carnivorous_plant", 20, 0, 500);

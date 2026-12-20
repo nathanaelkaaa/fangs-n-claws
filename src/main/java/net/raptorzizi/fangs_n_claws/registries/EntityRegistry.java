@@ -31,6 +31,9 @@ import net.raptorzizi.fangs_n_claws.entity.minotaur.MinotaurEntity;
 import net.raptorzizi.fangs_n_claws.entity.rat.RatEntity;
 import net.raptorzizi.fangs_n_claws.entity.watcher.WatcherEntity;
 import net.raptorzizi.fangs_n_claws.entity.end_beetle.EndBeetleEntity;
+import net.raptorzizi.fangs_n_claws.entity.chimera.ChimeraEntity;
+import net.raptorzizi.fangs_n_claws.entity.chimera.SoulChimeraEntity;
+import net.raptorzizi.fangs_n_claws.entity.projectile.ChimeraFireballProjectile;
 import net.raptorzizi.fangs_n_claws.entity.ent.BirchEntEntity;
 import net.raptorzizi.fangs_n_claws.entity.ent.EntEntity;
 import net.raptorzizi.fangs_n_claws.entity.golem.GolemEntity;
@@ -259,6 +262,29 @@ public class EntityRegistry {
                     .eyeHeight(EndBeetleEntity.SIZE / 2.0F)
                     .clientTrackingRange(8)
                     .build("end_beetle"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<ChimeraEntity>> CHIMERA =
+            ENTITIES.register("chimera", () -> EntityType.Builder.of(ChimeraEntity::new, MobCategory.MONSTER)
+                    .sized(1.95F, 2.1F)
+                    .fireImmune()
+                    .clientTrackingRange(10)
+                    .build("chimera"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<SoulChimeraEntity>> SOUL_CHIMERA =
+            ENTITIES.register("soul_chimera", () -> EntityType.Builder.of(SoulChimeraEntity::new, MobCategory.MONSTER)
+                    .sized(1.95F, 2.1F)
+                    .fireImmune()
+                    .clientTrackingRange(10)
+                    .build("soul_chimera"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<ChimeraFireballProjectile>> CHIMERA_FIREBALL =
+            ENTITIES.register("chimera_fireball", () -> EntityType.Builder
+                    .<ChimeraFireballProjectile>of(ChimeraFireballProjectile::new, MobCategory.MISC)
+                    .sized(0.75F, 0.75F)
+                    .fireImmune()
+                    .clientTrackingRange(8)
+                    .updateInterval(2)
+                    .build("chimera_fireball"));
 
     public static final DeferredHolder<EntityType<?>, EntityType<MinotaurEntity>> MINOTAUR =
             ENTITIES.register("minotaur", () -> EntityType.Builder.of(MinotaurEntity::new, MobCategory.MONSTER)

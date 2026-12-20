@@ -7,7 +7,6 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -21,6 +20,7 @@ import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.Vec3;
 import net.raptorzizi.fangs_n_claws.registries.FluidRegistry;
 import net.raptorzizi.fangs_n_claws.registries.MobEffectsRegistry;
+import net.raptorzizi.fangs_n_claws.registries.SoundsRegistry;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix3f;
@@ -51,6 +51,12 @@ public class EndBeetleEntity extends PathfinderMob implements GeoEntity {
     private static final int MAX_PAUSE = 100;
     private static final int PANIC_TICKS = 60;
 
+    // Sounds
+    private static final double STEP_SOUND_DISTANCE = 0.4;
+    private static final float STEP_VOLUME = 0.3F;
+    private static final float AMBIENT_VOLUME = 0.6F;
+    private static final int AMBIENT_INTERVAL = 160;
+
     private static final float ROT_SMOOTHING = 0.35F;
     public static final float MODEL_YAW = 90.0F;
 
@@ -73,6 +79,7 @@ public class EndBeetleEntity extends PathfinderMob implements GeoEntity {
     private int walkTicks;
     private int pauseTicks;
     private int panicTicks;
+    private double stepSoundDistance;
 
     private final Quaternionf renderRot = new Quaternionf();
     private final Quaternionf prevRenderRot = new Quaternionf();
@@ -173,7 +180,9 @@ public class EndBeetleEntity extends PathfinderMob implements GeoEntity {
         boolean moving = wander();
         this.entityData.set(CRAWLING, moving);
         if (moving) {
-            step(surface, cell, this.panicTicks > 0 ? PANIC_SPEED : CRAWL_SPEED);
+            double speed = this.panicTicks > 0 ? PANIC_SPEED : CRAWL_SPEED;
+            step(surface, cell, speed);
+            tickStepSound(speed);
         }
         placeOnAnchor();
     }
@@ -461,9 +470,21 @@ public class EndBeetleEntity extends PathfinderMob implements GeoEntity {
 
     // Sounds
 
-    @Override protected SoundEvent getHurtSound(@NotNull DamageSource source) { return SoundEvents.SILVERFISH_HURT; }
-    @Override protected SoundEvent getDeathSound()                            { return SoundEvents.SILVERFISH_DEATH; }
-    @Override public float getVoicePitch()                                    { return 0.7F; }
+    private void tickStepSound(double distance) {
+        this.stepSoundDistance += distance;
+        if (this.stepSoundDistance < STEP_SOUND_DISTANCE) return;
+        this.stepSoundDistance = 0.0;
+        this.playSound(SoundsRegistry.END_BEETLE_STEP.get(), STEP_VOLUME, 0.9F + this.random.nextFloat() * 0.2F);
+    }
+
+    @Override
+    public void playAmbientSound() {
+        this.playSound(SoundsRegistry.END_BEETLE_AMBIENT.get(), AMBIENT_VOLUME, getVoicePitch());
+    }
+
+    @Override public int getAmbientSoundInterval() { return AMBIENT_INTERVAL; }
+    @Override protected SoundEvent getHurtSound(@NotNull DamageSource source) { return SoundsRegistry.END_BEETLE_HURT.get(); }
+    @Override protected SoundEvent getDeathSound()                            { return SoundsRegistry.END_BEETLE_DEATH.get(); }
 
     // GeckoLib
 

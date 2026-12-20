@@ -813,6 +813,178 @@
       }
     ]
   },
+  "chimera.ambient": {
+    "subtitle": "subtitles.entity.chimera.ambient",
+    "sounds": [
+      {
+        "name": "fangs_n_claws:chimera/chimera_idle1",
+        "weight": 1
+      },
+      {
+        "name": "fangs_n_claws:chimera/chimera_idle2",
+        "weight": 1
+      },
+      {
+        "name": "fangs_n_claws:chimera/chimera_idle3",
+        "weight": 1
+      },
+      {
+        "name": "fangs_n_claws:chimera/chimera_idle4",
+        "weight": 1
+      }
+    ]
+  },
+  "chimera.hurt": {
+    "subtitle": "subtitles.entity.chimera.hurt",
+    "sounds": [
+      {
+        "name": "fangs_n_claws:chimera/chimera_hurt1",
+        "weight": 1
+      },
+      {
+        "name": "fangs_n_claws:chimera/chimera_hurt2",
+        "weight": 1
+      },
+      {
+        "name": "fangs_n_claws:chimera/chimera_hurt3",
+        "weight": 1
+      }
+    ]
+  },
+  "chimera.death": {
+    "subtitle": "subtitles.entity.chimera.death",
+    "sounds": [
+      {
+        "name": "fangs_n_claws:chimera/chimera_death",
+        "weight": 1
+      }
+    ]
+  },
+  "chimera.sleep": {
+    "subtitle": "subtitles.entity.chimera.sleep",
+    "sounds": [
+      {
+        "name": "fangs_n_claws:chimera/chimera_sleep1",
+        "weight": 1
+      },
+      {
+        "name": "fangs_n_claws:chimera/chimera_sleep2",
+        "weight": 1
+      },
+      {
+        "name": "fangs_n_claws:chimera/chimera_sleep3",
+        "weight": 1
+      }
+    ]
+  },
+  "chimera.horn": {
+    "subtitle": "subtitles.entity.chimera.horn",
+    "sounds": [
+      {
+        "name": "fangs_n_claws:chimera/chimera_attack_horn",
+        "weight": 1
+      }
+    ]
+  },
+  "chimera.snake_bite": {
+    "subtitle": "subtitles.entity.chimera.snake_bite",
+    "sounds": [
+      {
+        "name": "fangs_n_claws:chimera/chimera_attack_snake_bite1",
+        "weight": 1
+      },
+      {
+        "name": "fangs_n_claws:chimera/chimera_attack_snake_bite2",
+        "weight": 1
+      }
+    ]
+  },
+  "chimera.fire_ball": {
+    "subtitle": "subtitles.entity.chimera.fire_ball",
+    "sounds": [
+      {
+        "name": "fangs_n_claws:chimera/chimera_attack_fire_ball",
+        "weight": 1
+      }
+    ]
+  },
+  "chimera.soul_fire_ball": {
+    "subtitle": "subtitles.entity.chimera.soul_fire_ball",
+    "sounds": [
+      {
+        "name": "fangs_n_claws:chimera/chimera_attack_soul_fire_ball",
+        "weight": 1
+      }
+    ]
+  },
+  "end_beetle.ambient": {
+    "subtitle": "subtitles.entity.end_beetle.ambient",
+    "sounds": [
+      {
+        "name": "fangs_n_claws:end_beetle/end_beetle_idle1",
+        "weight": 1
+      },
+      {
+        "name": "fangs_n_claws:end_beetle/end_beetle_idle2",
+        "weight": 1
+      },
+      {
+        "name": "fangs_n_claws:end_beetle/end_beetle_idle3",
+        "weight": 1
+      }
+    ]
+  },
+  "end_beetle.hurt": {
+    "subtitle": "subtitles.entity.end_beetle.hurt",
+    "sounds": [
+      {
+        "name": "fangs_n_claws:end_beetle/end_beetle_hurt1",
+        "weight": 1
+      },
+      {
+        "name": "fangs_n_claws:end_beetle/end_beetle_hurt2",
+        "weight": 1
+      },
+      {
+        "name": "fangs_n_claws:end_beetle/end_beetle_hurt3",
+        "weight": 1
+      }
+    ]
+  },
+  "end_beetle.death": {
+    "subtitle": "subtitles.entity.end_beetle.death",
+    "sounds": [
+      {
+        "name": "fangs_n_claws:end_beetle/end_beetle_death1",
+        "weight": 1
+      },
+      {
+        "name": "fangs_n_claws:end_beetle/end_beetle_death2",
+        "weight": 1
+      }
+    ]
+  },
+  "end_beetle.step": {
+    "subtitle": "subtitles.entity.end_beetle.step",
+    "sounds": [
+      {
+        "name": "fangs_n_claws:end_beetle/end_beetle_step1",
+        "weight": 1
+      },
+      {
+        "name": "fangs_n_claws:end_beetle/end_beetle_step2",
+        "weight": 1
+      },
+      {
+        "name": "fangs_n_claws:end_beetle/end_beetle_step3",
+        "weight": 1
+      },
+      {
+        "name": "fangs_n_claws:end_beetle/end_beetle_step4",
+        "weight": 1
+      }
+    ]
+  },
   "minotaur.ambient": {
     "subtitle": "subtitles.entity.minotaur.ambient",
     "sounds": [

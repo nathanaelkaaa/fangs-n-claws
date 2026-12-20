@@ -142,6 +142,32 @@ public class SoundsRegistry {
             register("purple_grub.death");
     public static final Supplier<SoundEvent> PURPLE_GRUB_SPLIT =
             register("purple_grub.split");
+    public static final Supplier<SoundEvent> CHIMERA_AMBIENT =
+            register("chimera.ambient");
+    public static final Supplier<SoundEvent> CHIMERA_HURT =
+            register("chimera.hurt");
+    public static final Supplier<SoundEvent> CHIMERA_DEATH =
+            register("chimera.death");
+    public static final Supplier<SoundEvent> CHIMERA_SLEEP =
+            register("chimera.sleep");
+    public static final Supplier<SoundEvent> CHIMERA_HORN =
+            register("chimera.horn");
+    public static final Supplier<SoundEvent> CHIMERA_SNAKE_BITE =
+            register("chimera.snake_bite");
+    public static final Supplier<SoundEvent> CHIMERA_FIRE_BALL =
+            register("chimera.fire_ball");
+    public static final Supplier<SoundEvent> CHIMERA_SOUL_FIRE_BALL =
+            register("chimera.soul_fire_ball");
+
+    public static final Supplier<SoundEvent> END_BEETLE_AMBIENT =
+            register("end_beetle.ambient");
+    public static final Supplier<SoundEvent> END_BEETLE_HURT =
+            register("end_beetle.hurt");
+    public static final Supplier<SoundEvent> END_BEETLE_DEATH =
+            register("end_beetle.death");
+    public static final Supplier<SoundEvent> END_BEETLE_STEP =
+            register("end_beetle.step");
+
     public static final Supplier<SoundEvent> MINOTAUR_AMBIENT =
             register("minotaur.ambient");
     public static final Supplier<SoundEvent> MINOTAUR_HURT =

@@ -34,6 +34,8 @@ public class CreativeModeTabs {
                         entries.accept(ItemsRegistry.WILD_WOLF_SPAWN_EGG.get());
                         entries.accept(ItemsRegistry.HYENA_SPAWN_EGG.get());
                         entries.accept(ItemsRegistry.RAT_SPAWN_EGG.get());
+                        entries.accept(ItemsRegistry.CHIMERA_SPAWN_EGG.get());
+                        entries.accept(ItemsRegistry.SOUL_CHIMERA_SPAWN_EGG.get());
 
                         entries.accept(ItemsRegistry.WEREWOLF_SPAWN_EGG.get());
                         entries.accept(ItemsRegistry.WEREVILLAGER_SPAWN_EGG.get());

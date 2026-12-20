@@ -75,6 +75,7 @@ import net.raptorzizi.fangs_n_claws.entity.hyena.HyenaEntity;
 import net.raptorzizi.fangs_n_claws.entity.rat.RatEntity;
 import net.raptorzizi.fangs_n_claws.entity.watcher.WatcherEntity;
 import net.raptorzizi.fangs_n_claws.entity.end_beetle.EndBeetleEntity;
+import net.raptorzizi.fangs_n_claws.entity.chimera.ChimeraEntity;
 import net.raptorzizi.fangs_n_claws.entity.wild_wolf.BabyWildWolfEntity;
 import net.raptorzizi.fangs_n_claws.entity.wild_wolf.WildWolfEntity;
 import net.raptorzizi.fangs_n_claws.entity.scorpion.DesertScorpionEntity;
@@ -473,6 +474,7 @@ public class FangsClawsMod {
             else if (event.getEntity() instanceof RatEntity        && !rules.getBoolean(GameRuleRegistry.ALLOW_SPAWN_RAT))         cancel = true;
             else if (event.getEntity() instanceof WatcherEntity    && !rules.getBoolean(GameRuleRegistry.ALLOW_SPAWN_WATCHER))     cancel = true;
             else if (event.getEntity() instanceof EndBeetleEntity  && !rules.getBoolean(GameRuleRegistry.ALLOW_SPAWN_END_BEETLE))  cancel = true;
+            else if (event.getEntity() instanceof ChimeraEntity    && !rules.getBoolean(GameRuleRegistry.ALLOW_SPAWN_CHIMERA))     cancel = true;
             else if (event.getEntity() instanceof WildWolfEntity   && !rules.getBoolean(GameRuleRegistry.ALLOW_SPAWN_WILD_WOLF))    cancel = true;
             else if (event.getEntity() instanceof SkeletonHorseMob && !rules.getBoolean(GameRuleRegistry.ALLOW_NATURAL_SPAWN_SKELETON_HORSE)) cancel = true;
             else if (event.getEntity() instanceof ZombieHorseMob   && !rules.getBoolean(GameRuleRegistry.ALLOW_NATURAL_SPAWN_ZOMBIE_HORSE))   cancel = true;

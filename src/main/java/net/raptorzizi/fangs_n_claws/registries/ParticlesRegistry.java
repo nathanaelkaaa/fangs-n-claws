@@ -37,6 +37,12 @@ public class ParticlesRegistry {
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> FIRE =
             PARTICLES.register("fire", () -> new SimpleParticleType(false));
 
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> SOUL_FIRE =
+            PARTICLES.register("soul_fire", () -> new SimpleParticleType(false));
+
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> SOUL_FIRE_EXPLOSION =
+            PARTICLES.register("soul_fire_explosion", () -> new SimpleParticleType(false));
+
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> ORANGE_SMOKE =
             PARTICLES.register("orange_smoke", () -> new SimpleParticleType(false));
 

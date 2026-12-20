@@ -101,6 +101,8 @@ public record SpawnWeightsBiomeModifier() implements BiomeModifier {
                     EntityRegistry.RAT.get(),
                     EntityRegistry.WATCHER.get(),
                     EntityRegistry.END_BEETLE.get(),
+                    EntityRegistry.CHIMERA.get(),
+                    EntityRegistry.SOUL_CHIMERA.get(),
                     EntityRegistry.CARNIVOROUS_PLANT.get(),
                     EntityRegistry.FIRE_SKULL.get(),
                     EntityRegistry.ACID_SKULL.get()
@@ -235,6 +237,13 @@ public record SpawnWeightsBiomeModifier() implements BiomeModifier {
             if (biome.is(SOUL_SAND_VALLEY)) {
                 if (CommonConfigs.ALLOW_SPAWN_GHOST.get())
                     add(spawns, MobCategory.MONSTER, EntityRegistry.GHOST.get(), ServerConfigs.GHOST_NETHER_WEIGHT.get(), 1, 3);
+                if (CommonConfigs.ALLOW_SPAWN_CHIMERA.get())
+                    add(spawns, MobCategory.MONSTER, EntityRegistry.SOUL_CHIMERA.get(), ServerConfigs.SOUL_CHIMERA_WEIGHT.get(), 1, 1);
+            }
+
+            if (biome.is(Biomes.WARPED_FOREST)) {
+                if (CommonConfigs.ALLOW_SPAWN_CHIMERA.get())
+                    add(spawns, MobCategory.MONSTER, EntityRegistry.CHIMERA.get(), ServerConfigs.CHIMERA_WEIGHT.get(), 1, 1);
             }
 
             addTwilightForestSpawns(biome, spawns);

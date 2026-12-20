@@ -82,6 +82,9 @@ public class GameRuleRegistry {
     public static final GameRules.Key<GameRules.BooleanValue> ALLOW_SPAWN_END_BEETLE =
             GameRules.register("allowSpawnEndBeetle",       GameRules.Category.SPAWNING, GameRules.BooleanValue.create(true));
 
+    public static final GameRules.Key<GameRules.BooleanValue> ALLOW_SPAWN_CHIMERA =
+            GameRules.register("allowSpawnChimera",         GameRules.Category.SPAWNING, GameRules.BooleanValue.create(true));
+
     public static final GameRules.Key<GameRules.BooleanValue> ALLOW_SPAWN_CARNIVOROUS_PLANT =
             GameRules.register("allowSpawnCarnivorousPlant", GameRules.Category.SPAWNING, GameRules.BooleanValue.create(true));
 

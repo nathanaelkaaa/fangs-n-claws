@@ -232,6 +232,8 @@ public class ClientSetup {
         event.registerSpriteSet(ParticlesRegistry.BLACK_FOG.get(),        BlackFogParticle.Provider::new);
         event.registerSpriteSet(ParticlesRegistry.FIRE_EXPLOSION.get(),  FireExplosionParticle.Provider::new);
         event.registerSpriteSet(ParticlesRegistry.FIRE.get(),            FireParticle.Provider::new);
+        event.registerSpriteSet(ParticlesRegistry.SOUL_FIRE.get(),       FireParticle.Provider::new);
+        event.registerSpriteSet(ParticlesRegistry.SOUL_FIRE_EXPLOSION.get(), FireExplosionParticle.Provider::new);
         event.registerSpriteSet(ParticlesRegistry.ORANGE_SMOKE.get(),    OrangeSmokeParticle.Provider::new);
         event.registerSpriteSet(ParticlesRegistry.ACID_SPLASH.get(),
                 AcidSplashParticle.Provider::new);

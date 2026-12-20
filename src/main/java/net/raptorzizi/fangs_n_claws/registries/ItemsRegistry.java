@@ -111,6 +111,10 @@ public class ItemsRegistry {
             () -> new DeferredSpawnEggItem(EntityRegistry.WATCHER, 0x366D67, 0xB5E45A, new Item.Properties().stacksTo(64)));
     public static final Supplier<DeferredSpawnEggItem> END_BEETLE_SPAWN_EGG = ITEMS.register("end_beetle_spawn_egg",
             () -> new DeferredSpawnEggItem(EntityRegistry.END_BEETLE, 0x2B2342, 0x8A6BBE, new Item.Properties().stacksTo(64)));
+    public static final Supplier<DeferredSpawnEggItem> CHIMERA_SPAWN_EGG = ITEMS.register("chimera_spawn_egg",
+            () -> new DeferredSpawnEggItem(EntityRegistry.CHIMERA, 0x4A2A14, 0xD9982B, new Item.Properties().stacksTo(64)));
+    public static final Supplier<DeferredSpawnEggItem> SOUL_CHIMERA_SPAWN_EGG = ITEMS.register("soul_chimera_spawn_egg",
+            () -> new DeferredSpawnEggItem(EntityRegistry.SOUL_CHIMERA, 0xE9DFC9, 0x2F4A57, new Item.Properties().stacksTo(64)));
 
     public static final Supplier<DeferredSpawnEggItem> RAT_SPAWN_EGG = ITEMS.register("rat_spawn_egg",
             () -> new DeferredSpawnEggItem(EntityRegistry.RAT, 0x6E6A66, 0xE8A3A8, new Item.Properties().stacksTo(64)));
